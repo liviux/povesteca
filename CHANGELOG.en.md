@@ -2,6 +2,14 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.51.0] - 2026-12-07
+
+### Added
+- A cast button in the player: send the story to a Google Nest or Chromecast speaker and the phone stays the remote — pause, skips, volume and a stop that takes the story back on the phone where you left off. YouTube-only stories go to YouTube Music. Works in Chrome and Edge, on the phone or on a desktop.
+
+### Fixed
+- The note under the player for YouTube stories showed Romanian text in the English interface.
+
 ## [1.50.2] - 2026-12-06
 
 ### Fixed

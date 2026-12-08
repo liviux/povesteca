@@ -2,6 +2,14 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.51.0] - 2026-12-07
+
+### Added
+- Buton de difuzare în player: trimiți povestea pe un difuzor Google Nest sau Chromecast, iar telefonul rămâne telecomanda — pauză, sărituri, volum și oprire, care ia povestea înapoi de unde ai rămas. Poveștile care există doar pe YouTube se trimit în YouTube Music. Merge în Chrome și Edge, pe telefon sau desktop.
+
+### Fixed
+- Nota de sub player pentru poveștile de pe YouTube afișa text în română și în interfața în engleză.
+
 ## [1.50.2] - 2026-12-06
 
 ### Fixed
