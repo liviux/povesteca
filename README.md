@@ -67,6 +67,7 @@ O poveste poate avea mai multe înregistrări, iar pe pagina poveștii le compar
 - **Filtrezi** după gen, origine, tipul producției, voci, efecte sonore, muzică, atmosferă, durată, autor, personaj, distribuție și regie (cine citește, cine joacă, cine regizează), sursă și disc sau colecție, apoi ordonezi rezultatele. În listele lungi, cum e cea de autori, scrii câteva litere și rămân doar numele potrivite. Rezultatele arată întâi poveștile, apoi înregistrările lor; poți alege să vezi doar una dintre ele. La prima deschidere apar la întâmplare, în altă ordine la fiecare vizită.
 - **Pagină pentru fiecare autor**: apasă pe numele autorului pe pagina poveștii sau a înregistrării ca să îi vezi toate poveștile.
 - **Asculți în pagină.** Playerul rămâne jos cât timp navighezi și ține minte unde ai rămas. Viteza se schimbă de la 0,5× la 2×.
+- **Trimite la difuzor**: butonul Cast din player pune povestea pe un difuzor Google Nest sau Chromecast, iar telefonul rămâne telecomanda — pauză, sărituri de 15 și 30 de secunde, volum și oprire. Poveștile care există doar pe YouTube se trimit în YouTube Music, căreia i se permite să le redea.
 - **„Surprinde-mă!”** alege o poveste la întâmplare și nu o repetă până nu le-a dat pe toate. În Explorează alege doar dintre rezultatele filtrelor tale.
 - **Noapte bună**: ecran întunecat și temporizator de 10, 20 sau 30 de minute sau până la finalul poveștii. Nu pornește singur povestea următoare.
 - **Ale mele**: poveștile, înregistrările, oamenii, sursele și discurile puse la favorite și istoricul, toate păstrate doar în browser, fără cont. Butonul „Surprinde-mă din favorite” pornește o înregistrare la întâmplare din tot ce ai acolo.
@@ -89,6 +90,8 @@ Ce s-a schimbat de la o versiune la alta e în [CHANGELOG.md](CHANGELOG.md) (în
 | YouTube | Playerul oficial YouTube, vizibil în pagină: pauză, derulare, viteză, poziția salvată, temporizator. Pe telefon, YouTube se oprește când blochezi ecranul. E regula lor și aplicația n-o ocolește. |
 
 Când o înregistrare are mai multe linkuri, alegi din player pe care îl asculți. Dacă un link nu mai pornește, playerul încearcă alt link al aceleiași înregistrări. Când nu mai are niciunul, arată butonul spre sursă.
+
+Butonul Cast trimite difuzorului doar adresa fișierului audio, iar difuzorul o descarcă și o redă singur; telefonul rămâne telecomanda și își ține poziția, ca să ia povestea înapoi de unde ai rămas când oprești difuzarea. Merge în Google Chrome și Microsoft Edge, pe telefon sau desktop; în Chrome de pe Linux butonul apare, dar difuzarea nu pornește — Chrome îi lipsește componenta de Cast, aplicația îți spune asta și povestea rămâne pe telefon. Cât timp auzi povestea pe difuzor, viteza de redare nu se schimbă: ea ține de playerul telefonului, nu de cel al difuzorului.
 
 ## Ce date se păstrează
 
