@@ -2,6 +2,22 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.53.0] - 2026-12-13
+
+### Added
+- Minimum age filter in Browse, making it easier to find stories for older children.
+- New Settings toggle (“Hide YouTube”): hides YouTube-only stories so everything plays with the screen locked, while keeping non-YouTube sources on multi-link recordings.
+- Topic filter in Browse; clicking a topic tag on a story page now filters directly by that topic.
+- “Similar stories” shelf on story and recording pages.
+- Installable web app support (PWA) and an RSS feed (`/feed.xml`) of the latest additions.
+
+### Changed
+- Faster startup: the main catalogue is compacted and loads without blocking the page, and each theme's styles load only when selected.
+- Shared links now carry per-page previews and structured metadata for stories, recordings, people, sources, and collections, and the sitemap now lists every author, actor, and crew member.
+
+### Fixed
+- Added the missing type (`disc` or `series`) to 16 collections and updated the catalogue counts.
+
 ## [1.52.1] - 2026-12-13
 
 ### Changed

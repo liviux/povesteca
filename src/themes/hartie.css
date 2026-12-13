@@ -1,0 +1,74 @@
+/* =====================================================================================================
+   Hârtie · Hallmark, the "Hum" theme (kids, family, learning): cut paper made by hand. Cream paper,
+   sheets with a torn edge, card-stock buttons that press down, all lit from the top left, a round
+   friendly face for the titles, three colours that never blend: pear for actions, blue for links,
+   coral for one loud moment, plus mint for progress. No labels in capitals.
+   Layout: a heavy yellow bar on top with a torn edge, the shelves are paper sheets lying side by side on
+   the desk, each with a few stories.
+   ===================================================================================================== */
+[data-theme='hartie'] {
+  --bg: oklch(96.5% .014 95); --surface: oklch(99% .006 95); --surface-2: oklch(93.5% .02 95); --ink: oklch(22% .02 255); --muted: oklch(45% .016 255); --line: oklch(87% .02 95);
+  --primary: oklch(48% .17 250); --primary-ink: oklch(99% .005 95); --accent: oklch(87% .175 96); --accent-ink: oklch(22% .02 255); --focus: oklch(48% .17 250);
+  --press-primary: oklch(36% .14 250); --press-accent: oklch(70% .15 92); --press: oklch(82% .04 88);
+  --coral: oklch(72% .17 28); --press-coral: oklch(56% .16 28); --mint: oklch(62% .14 155);
+  --radius: 6px; --radius-sm: 6px; --btn-radius: 12px; --cover-radius: 4px;
+  --shadow: -1px -1px 0 rgb(255 255 255 / 80%), 2px 3px 0 oklch(84% .035 88), 4px 10px 16px -8px oklch(22% .02 255 / 25%);
+  --shadow-hover: -1px -1px 0 rgb(255 255 255 / 80%), 3px 5px 0 oklch(84% .035 88), 6px 16px 22px -10px oklch(22% .02 255 / 30%);
+  --cover-bg: linear-gradient(140deg, oklch(86% .12 155), oklch(68% .13 160));
+  --font-head: 'Grandstander', 'Baloo 2', Nunito, sans-serif;
+  --torn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 12' preserveAspectRatio='none'%3E%3Cpath d='M0 0H240V7L228 10L215 6L203 11L190 7L176 9L165 5L150 10L139 7L126 11L112 6L99 9L86 5L73 10L60 7L47 11L34 6L21 9L10 6L0 8Z'/%3E%3C/svg%3E");
+  --sheet-1: oklch(99% .006 95); --sheet-2: oklch(95.5% .03 118); --sheet-3: oklch(95% .025 236);
+}
+[data-dark][data-theme='hartie'] {
+  --bg: oklch(23% .02 255); --surface: oklch(28% .022 255); --surface-2: oklch(33% .024 255); --ink: oklch(95% .012 95); --muted: oklch(80% .02 95); --line: oklch(39% .025 255);
+  --primary: oklch(78% .11 250); --primary-ink: oklch(20% .03 255); --accent: oklch(87% .175 96); --accent-ink: oklch(22% .02 255); --focus: oklch(82% .11 250);
+  --press-primary: oklch(58% .12 250); --press: oklch(17% .02 255); --mint: oklch(75% .14 155);
+  --shadow: 2px 3px 0 oklch(17% .02 255), 4px 12px 18px -8px rgb(0 0 0 / 55%); --shadow-hover: 3px 5px 0 oklch(17% .02 255), 6px 16px 22px -10px rgb(0 0 0 / 65%);
+  --cover-bg: linear-gradient(140deg, oklch(55% .1 155), oklch(42% .09 160));
+  --sheet-1: oklch(28% .022 255); --sheet-2: oklch(29% .03 140); --sheet-3: oklch(29% .03 236);
+}
+[data-theme='hartie'] :is(h1, h2, h3) { font-weight: 800; letter-spacing: 0; }
+/* no labels in capitals */
+[data-theme='hartie'] :is(.eyebrow, .card-kind, .release h4) { text-transform: none; letter-spacing: 0; font-size: 14.5px; }
+/* a heavy yellow bar, torn along the bottom */
+[data-theme='hartie'] .site-head { position: relative; background: var(--accent); color: var(--accent-ink); margin-bottom: 12px; }
+[data-theme='hartie'] .site-head::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 12px; background: var(--accent); -webkit-mask: var(--torn) 0 0 / 240px 12px repeat-x; mask: var(--torn) 0 0 / 240px 12px repeat-x; }
+[data-theme='hartie'] .brand img:first-child { background: none; padding: 0; }
+[data-theme='hartie'] .wordmark { filter: none; }
+[data-theme='hartie'] :is(.nav-link, .theme-menu > .icon-btn):hover { background: rgb(255 255 255 / 40%); }
+/* the header is the accent yellow already: "Surprinde-mă!" gets a soft paper tint instead */
+[data-theme='hartie'] .head-nav .nav-surprise { background: rgb(255 255 255 / 30%); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--ink) 22%, transparent); }
+[data-theme='hartie'] .nav-link[aria-current='page'] { color: var(--accent-ink); background: var(--surface); box-shadow: 2px 3px 0 var(--press-accent); }
+[data-theme='hartie'] :focus-visible { outline-color: var(--focus); }
+/* card-stock buttons: they sit on a paper edge and press down onto it */
+[data-theme='hartie'] .btn { box-shadow: 0 4px 0 var(--press); transition: transform .1s ease, box-shadow .1s ease; }
+[data-theme='hartie'] .btn.primary { box-shadow: 0 4px 0 var(--press-primary); }
+[data-theme='hartie'] .btn.accent { box-shadow: 0 4px 0 var(--press-accent); }
+[data-theme='hartie'] .btn:hover { transform: none; }
+[data-theme='hartie'] .btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--press); }
+[data-theme='hartie'] .hero .btn.accent { background: var(--coral); color: var(--ink); box-shadow: 0 4px 0 var(--press-coral); }
+[data-theme='hartie'] .progress i { background: var(--mint); }
+/* the welcome: the search box is a torn sheet */
+[data-theme='hartie'] .hero-box { background: var(--surface); padding: 22px 18px 34px; box-shadow: none; filter: drop-shadow(3px 6px 8px oklch(22% .02 255 / 20%)); -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - 11px) no-repeat, var(--torn) bottom / 240px 12px repeat-x; mask: linear-gradient(#000 0 0) top / 100% calc(100% - 11px) no-repeat, var(--torn) bottom / 240px 12px repeat-x; }
+[data-theme='hartie'] .hero-box .search { box-shadow: none; }
+/* shelves: paper sheets side by side on the desk */
+[data-theme='hartie'] .shelves { grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr)); gap: 30px 26px; padding-top: 24px; }
+[data-theme='hartie'] .shelves .shelf-section { background: var(--sheet-1); padding: 18px 18px 36px; box-shadow: var(--shadow); -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - 11px) no-repeat, var(--torn) bottom / 240px 12px repeat-x; mask: linear-gradient(#000 0 0) top / 100% calc(100% - 11px) no-repeat, var(--torn) bottom / 240px 12px repeat-x; }
+[data-theme='hartie'] .shelves .shelf-section:nth-child(3n + 2) { background: var(--sheet-2); }
+[data-theme='hartie'] .shelves .shelf-section:nth-child(3n) { background: var(--sheet-3); }
+[data-theme='hartie'] .shelf-head h2 { font-size: 24px; }
+[data-theme='hartie'] .shelf { grid-auto-flow: row; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); overflow: visible; margin-inline: 0; padding: 4px 0 0; gap: 18px 14px; }
+@media (min-width: 768px) { [data-theme='hartie'] .shelf { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); } [data-theme='hartie'] :is(.shelf.grid, .results .shelf) { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); } }
+[data-theme='hartie'] .shelves .shelf > :nth-child(n + 7) { display: none; }
+[data-theme='hartie'] .card { border-radius: 4px; }
+[data-theme='hartie'] .card .cover { border-radius: 4px 4px 0 0; }
+[data-theme='hartie'] .card-title { font-size: 17px; }
+[data-theme='hartie'] .card-play { width: 44px; height: 44px; top: 8px; right: 8px; background: var(--accent); color: var(--accent-ink); box-shadow: 0 3px 0 var(--press-accent); }
+[data-theme='hartie'] .card-play:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--press-accent); }
+/* pages */
+[data-theme='hartie'] .detail-hero { background: var(--surface); padding: 20px 20px 38px; filter: drop-shadow(3px 6px 8px oklch(22% .02 255 / 18%)); -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - 11px) no-repeat, var(--torn) bottom / 240px 12px repeat-x; mask: linear-gradient(#000 0 0) top / 100% calc(100% - 11px) no-repeat, var(--torn) bottom / 240px 12px repeat-x; }
+
+@font-face { font-family: 'Grandstander'; font-weight: 800; font-display: swap; src: url('../fonts/subset/grandstander-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Grandstander'; font-weight: 800; font-display: swap; src: url('../fonts/subset/grandstander-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }

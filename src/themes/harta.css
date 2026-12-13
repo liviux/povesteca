@@ -1,0 +1,57 @@
+/* =====================================================================================================
+   Hartă · Impeccable: commit to the subject's own world instead of a generic look. Here the world is a
+   treasure map: parchment with contour lines, sepia ink, sea teal, a red pin, covers as postage stamps.
+   Layout: the search is the dashed treasure spot marked with an X, every shelf is a trail with pins,
+   the stops zig-zag on both sides of it.
+   ===================================================================================================== */
+[data-theme='harta'] {
+  --bg: #f3e6c8; --surface: #fbf4e2; --surface-2: #ead8b0; --ink: #3a2816; --muted: #634c33; --line: #d3bb8d;
+  --primary: #1b6570; --primary-ink: #ffffff; --accent: #e8a33b; --accent-ink: #3a2816; --focus: #c2412d;
+  --pin: #c2412d; --stamp: #fffaf0; --contour: rgb(99 76 51 / 9%);
+  --radius: 14px; --radius-sm: 10px; --btn-radius: 12px; --cover-radius: 6px;
+  --shadow: 0 2px 0 rgb(58 40 22 / 10%), 0 10px 22px -14px rgb(58 40 22 / 45%);
+  --shadow-hover: 0 2px 0 rgb(58 40 22 / 12%), 0 16px 30px -14px rgb(58 40 22 / 55%);
+  --cover-bg: radial-gradient(circle at 30% 30%, #7cc2c7, #1b6570);
+}
+[data-dark][data-theme='harta'] {
+  --bg: #0f2427; --surface: #163236; --surface-2: #1e4146; --ink: #f2e6cc; --muted: #bcc6b6; --line: #2f5459;
+  --primary: #f0b84a; --primary-ink: #1a1408; --accent: #f0b84a; --accent-ink: #1a1408; --focus: #ff8f6b;
+  --pin: #ff8f6b; --stamp: #22474c; --contour: rgb(242 230 204 / 6%);
+  --shadow: 0 10px 22px -14px rgb(0 0 0 / 70%); --shadow-hover: 0 16px 30px -14px rgb(0 0 0 / 80%);
+  --cover-bg: radial-gradient(circle at 30% 30%, #3f8f96, #13484f);
+}
+[data-theme='harta'] body { background: repeating-radial-gradient(circle at 10% 14%, transparent 0 26px, var(--contour) 26px 28px), repeating-radial-gradient(circle at 92% 64%, transparent 0 30px, var(--contour) 30px 32px), var(--bg); }
+[data-theme='harta'] .site-head { border-bottom: 3px double var(--line); }
+[data-theme='harta'] .nav-link[aria-current='page'] { color: var(--ink); box-shadow: inset 0 -3px 0 var(--pin); }
+/* the welcome: the search box is the dashed treasure spot, marked with an X */
+[data-theme='harta'] .hero-box { position: relative; border: 3px dashed var(--ink); border-radius: 22px; padding: 22px 18px 18px; background: color-mix(in srgb, var(--surface) 70%, transparent); }
+[data-theme='harta'] .hero-box::after { content: '✕' / ''; position: absolute; top: -26px; right: -8px; font: 800 44px/1 var(--font-head); color: var(--pin); rotate: 10deg; }
+[data-theme='harta'] .hero-box .search { box-shadow: none; }
+@media (min-width: 900px) { [data-theme='harta'] .hero-box { box-shadow: none; } }
+/* covers are postage stamps: a paper edge with round bites taken out */
+[data-theme='harta'] :is(.card, .detail-hero) > :is(.cover, .card-link > .cover), [data-theme='harta'] .card .cover {
+  --r: 4px; border-radius: 0; padding: calc(2.4 * var(--r));
+  background: radial-gradient(var(--r), #0000 96%, var(--stamp)) round calc(-1.5 * var(--r)) calc(-1.5 * var(--r)) / calc(3 * var(--r)) calc(3 * var(--r)), linear-gradient(var(--stamp) 0 0) 50% / calc(100% - 3 * var(--r)) calc(100% - 3 * var(--r)) no-repeat;
+}
+[data-theme='harta'] :is(.card, .detail-hero) .cover::before { inset: calc(2.4 * var(--r)); background: var(--cover-bg); }
+[data-theme='harta'] :is(.card, .detail-hero) .cover img { inset: calc(2.4 * var(--r)); width: calc(100% - 4.8 * var(--r)); height: calc(100% - 4.8 * var(--r)); }
+[data-theme='harta'] .card:hover .cover img { transform: none; }
+/* shelves: a trail with a pin at every stop */
+[data-theme='harta'] .shelf-head h2::before { content: ''; display: inline-block; width: 16px; height: 16px; margin-right: 12px; background: var(--pin); border-radius: 50% 50% 50% 0; rotate: -45deg; vertical-align: 2px; }
+[data-theme='harta'] .shelf { position: relative; grid-auto-flow: row; grid-template-columns: minmax(0, 1fr); overflow: visible; margin-inline: 0; padding: 6px 0 6px 36px; gap: 18px; }
+[data-theme='harta'] .shelf::before { content: ''; position: absolute; left: 12px; top: 0; bottom: 0; border-left: 3px dashed var(--pin); }
+[data-theme='harta'] .shelves .shelf > :nth-child(n + 7) { display: none; }
+[data-theme='harta'] .card::before { content: ''; position: absolute; left: -33px; top: 50%; width: 18px; height: 18px; margin-top: -9px; border-radius: 50%; background: var(--pin); box-shadow: 0 0 0 4px var(--bg); }
+[data-theme='harta'] .card-link { display: grid; grid-template-columns: 96px minmax(0, 1fr); align-items: center; gap: 4px; padding: 10px 64px 10px 10px; }
+[data-theme='harta'] .card-play { top: 50%; translate: 0 -50%; background: var(--primary); color: var(--primary-ink); }
+@media (max-width: 400px) { [data-theme='harta'] .card-link { grid-template-columns: 72px minmax(0, 1fr); padding-right: 58px; } [data-theme='harta'] .card-play { right: 6px; } }
+@media (min-width: 760px) {
+  [data-theme='harta'] .shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 76px; padding: 6px 0 60px; }
+  [data-theme='harta'] .shelf::before { left: 50%; margin-left: -1.5px; }
+  [data-theme='harta'] .shelf > :nth-child(even) { margin-top: 52px; margin-bottom: -52px; }
+  [data-theme='harta'] .card:nth-child(odd)::before { left: auto; right: -47px; }
+  [data-theme='harta'] .card:nth-child(even)::before { left: -47px; }
+}
+/* pages: the cover is a stamp, a little crooked */
+[data-theme='harta'] .detail-hero > .cover { --r: 6px; rotate: -3deg; filter: drop-shadow(0 8px 10px rgb(58 40 22 / 30%)); }
+[data-theme='harta'] .facts { border: 2px dashed var(--line); box-shadow: none; }

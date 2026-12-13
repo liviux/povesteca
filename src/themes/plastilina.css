@@ -1,0 +1,72 @@
+/* =====================================================================================================
+   Plastilină · UI UX Pro Max, "Claymorphism" (children's apps): soft, chunky, toy-like, pastel ground,
+   thick rounded shapes with an inner light and an inner shade, buttons that squash when pressed.
+   Layout: the menu floats in a clay pill, the welcome sits in a big clay blob in the middle,
+   shelves are grids of chunky tiles with the Listen button stuck to the bottom of the picture.
+   ===================================================================================================== */
+[data-theme='plastilina'] {
+  --bg: #edf2fb; --surface: #ffffff; --surface-2: #e2eaf8; --ink: #27304a; --muted: #555f78; --line: #d2dcef;
+  --primary: #c63d31; --primary-ink: #ffffff; --accent: #ffc94d; --accent-ink: #27304a; --focus: #2b67d6;
+  --radius: 30px; --radius-sm: 20px; --btn-radius: 999px; --cover-radius: 24px;
+  --clay: inset 0 -7px 12px rgb(39 48 74 / 9%), inset 0 7px 10px rgb(255 255 255 / 90%);
+  --shadow: 0 14px 26px -14px rgb(39 48 74 / 34%), var(--clay);
+  --shadow-hover: 0 20px 34px -14px rgb(39 48 74 / 40%), var(--clay);
+  --cover-bg: linear-gradient(140deg, #a6d4ff, #6aa3f2);
+  --blob-1: #ffe2d4; --blob-2: #d8f4e4;
+}
+[data-dark][data-theme='plastilina'] {
+  --bg: #1a2032; --surface: #262e46; --surface-2: #303a56; --ink: #f1f4fb; --muted: #aeb8cf; --line: #3b4664;
+  --primary: #ff8b7b; --primary-ink: #2b0d09; --accent: #ffc94d; --accent-ink: #27304a; --focus: #8fb6ff;
+  --clay: inset 0 -7px 12px rgb(0 0 0 / 26%), inset 0 7px 10px rgb(255 255 255 / 7%);
+  --shadow: 0 14px 26px -14px rgb(0 0 0 / 70%), var(--clay);
+  --shadow-hover: 0 20px 34px -14px rgb(0 0 0 / 80%), var(--clay);
+  --cover-bg: linear-gradient(140deg, #5486d6, #2f5aa8);
+  --blob-1: #33304a; --blob-2: #213a3a;
+}
+[data-theme='plastilina'] body { background: radial-gradient(520px 360px at 8% 0, var(--blob-1), transparent 70%) no-repeat, radial-gradient(460px 340px at 96% 12%, var(--blob-2), transparent 70%) no-repeat, var(--bg); }
+[data-theme='plastilina'] :is(h1, h2) { letter-spacing: 0; }
+/* the menu is a clay pill: the whole bar from a tablet up, only the buttons on a phone */
+[data-theme='plastilina'] .site-head { padding-top: 10px; }
+[data-theme='plastilina'] .head-nav { background: var(--surface); border-radius: 999px; padding: 4px; box-shadow: var(--shadow); }
+@media (max-width: 360px) { [data-theme='plastilina'] .head-inner { padding-inline: 8px; } [data-theme='plastilina'] .head-nav { padding: 2px; } }
+@media (min-width: 600px) {
+  [data-theme='plastilina'] .head-inner { width: calc(100% - 24px); background: var(--surface); border-radius: 999px; box-shadow: var(--shadow); padding: 6px 8px 6px 18px; }
+  [data-theme='plastilina'] .head-nav { box-shadow: none; padding: 0; }
+}
+[data-theme='plastilina'] :is(.nav-link, .theme-menu > .icon-btn) { border-radius: 999px; }
+[data-theme='plastilina'] .nav-link[aria-current='page'] { background: var(--accent); color: var(--accent-ink); box-shadow: var(--clay); }
+/* clay buttons: lit on top, shaded below, squashed when pressed */
+[data-theme='plastilina'] :is(.btn, .fav-btn, .chip, .main-play) { border: 0; box-shadow: 0 8px 14px -8px rgb(0 0 0 / 35%), inset 0 -4px 6px rgb(0 0 0 / 12%), inset 0 4px 6px rgb(255 255 255 / 45%); }
+[data-theme='plastilina'] :is(.btn.ghost, .fav-btn, .chip:not([aria-pressed='true'])) { background: var(--surface); box-shadow: 0 8px 14px -8px rgb(0 0 0 / 30%), var(--clay); }
+[data-theme='plastilina'] :is(.btn, .fav-btn, .chip, .main-play, .card-play):active { transform: scale(.94); box-shadow: inset 0 3px 8px rgb(0 0 0 / 18%); }
+[data-theme='plastilina'] .fav-btn.on { box-shadow: inset 0 0 0 3px var(--primary), var(--clay); }
+[data-theme='plastilina'] .search { border: 0; box-shadow: inset 0 3px 8px rgb(0 0 0 / 10%); background: var(--surface-2); }
+[data-theme='plastilina'] .search:focus-within { box-shadow: inset 0 3px 8px rgb(0 0 0 / 10%), 0 0 0 3px var(--focus); }
+/* the welcome: one clay blob in the middle */
+[data-theme='plastilina'] .hero-inner { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; width: calc(100% - 24px); max-width: 860px; margin-top: 22px; padding: 26px 18px 30px; background: var(--surface); border-radius: 44px; box-shadow: var(--shadow); }
+[data-theme='plastilina'] .hero h1, [data-theme='plastilina'] .hero .lead { margin-inline: auto; }
+[data-theme='plastilina'] .hero-box { width: 100%; max-width: 560px; background: none; box-shadow: none; padding: 0; }
+[data-theme='plastilina'] .hero-actions { justify-content: center; }
+/* shelves: chunky tiles in a grid */
+[data-theme='plastilina'] .shelves { padding-top: 32px; }
+[data-theme='plastilina'] .shelf-head h2 { background: var(--surface); padding: 4px 20px 6px; border-radius: 999px; box-shadow: var(--shadow); }
+[data-theme='plastilina'] .shelf { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: visible; margin-inline: 0; padding: 4px 0 0; gap: 18px 14px; }
+@media (min-width: 640px) { [data-theme='plastilina'] .shelf { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 960px) { [data-theme='plastilina'] .shelf { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 22px; } }
+[data-theme='plastilina'] .shelves .shelf > :nth-child(n + 9) { display: none; }
+[data-theme='plastilina'] .card { padding: 8px; container-type: inline-size; }
+[data-theme='plastilina'] .card .cover { border-radius: var(--cover-radius); box-shadow: inset 0 -6px 10px rgb(0 0 0 / 12%); }
+[data-theme='plastilina'] .card-body { padding: 34px 6px 8px; justify-items: center; text-align: center; }
+[data-theme='plastilina'] .card .card-foot { justify-content: center; }
+[data-theme='plastilina'] .card .art-t:is(.art-t0, .art-t1, .art-t5) { bottom: auto; top: 8%; }
+[data-theme='plastilina'] .card-play { top: calc(8px + 100cqw - 28px); right: 50%; translate: 50% 0; width: 56px; height: 56px; box-shadow: 0 8px 14px -6px rgb(0 0 0 / 40%), inset 0 -4px 6px rgb(0 0 0 / 14%), inset 0 4px 6px rgb(255 255 255 / 60%); }
+[data-theme='plastilina'] .traits li { border-radius: 999px; }
+/* pages */
+[data-theme='plastilina'] .detail-hero { background: var(--surface); border-radius: 40px; padding: 20px; box-shadow: var(--shadow); }
+[data-theme='plastilina'] .detail-hero > .cover { border: 6px solid var(--surface); box-shadow: var(--shadow); rotate: -2deg; }
+[data-theme='plastilina'] .vrow, [data-theme='plastilina'] .src-card, [data-theme='plastilina'] .about-card { border-radius: 30px; }
+[data-theme='plastilina'] .parts-list li { border-radius: 22px; }
+[data-theme='plastilina'] .dock-bar { margin: 0 8px 8px; border: 0; border-radius: 28px; box-shadow: 0 -2px 30px rgb(0 0 0 / 16%), var(--clay); }
+[data-theme='plastilina'] .dock-vol { border: 0; box-shadow: inset 0 2px 6px rgb(0 0 0 / 10%), var(--clay); }
+[data-theme='plastilina'] .dock-vol .vol-range::-webkit-slider-thumb { box-shadow: 0 2px 5px rgb(0 0 0 / 28%), inset 0 2px 3px rgb(255 255 255 / 45%); }
+[data-theme='plastilina'] .dock-vol .vol-range::-moz-range-thumb { box-shadow: 0 2px 5px rgb(0 0 0 / 28%), inset 0 2px 3px rgb(255 255 255 / 45%); }

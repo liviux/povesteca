@@ -1,0 +1,67 @@
+/* =====================================================================================================
+   Abțibilduri · Hallmark, the "Sticker" theme: a print shop's sheet of stickers. Warm off-white paper, warm
+   black ink, a heavy display face, hot pink and lime fills, every raised thing cut out with a thick white
+   edge on a hard ink shadow. No soft shadows, no gradients.
+   Layout: the title is a big lime sticker, shelves are sticker sheets where some stickers are bigger
+   than others, every sticker a little crooked.
+   ===================================================================================================== */
+[data-theme='abtibild'] {
+  --bg: oklch(95.7% .013 82); --surface: oklch(99.4% .007 89); --surface-2: oklch(92.8% .021 79); --ink: oklch(21% .011 81); --muted: oklch(44% .017 64); --line: oklch(86% .02 80);
+  --primary: oklch(52% .215 2); --primary-ink: oklch(99.5% .003 82); --accent: oklch(87.6% .179 119); --accent-ink: oklch(21% .011 81); --focus: oklch(45% .2 2);
+  --die: oklch(99.5% .003 82); --hard: var(--ink); --art-fs: .68;
+  --radius: 18px; --radius-sm: 14px; --btn-radius: 999px; --cover-radius: 12px;
+  --shadow: 0 0 0 5px var(--die), 5px 6px 0 5px var(--hard); --shadow-hover: 0 0 0 5px var(--die), 8px 10px 0 5px var(--hard);
+  --cover-bg: oklch(80% .14 350);
+  --font-head: 'Bowlby One SC', 'Baloo 2', sans-serif;
+}
+[data-dark][data-theme='abtibild'] {
+  --bg: oklch(21% .011 81); --surface: oklch(26% .013 72); --surface-2: oklch(31% .015 72); --ink: oklch(95.7% .013 82); --muted: oklch(79% .015 80); --line: oklch(36% .016 75);
+  --primary: oklch(72% .18 2); --primary-ink: oklch(18% .02 2); --accent: oklch(87.6% .179 119); --accent-ink: oklch(21% .011 81); --focus: oklch(87.6% .179 119);
+  --die: oklch(38% .014 75); --hard: #000;
+  --cover-bg: oklch(52% .15 350);
+}
+[data-theme='abtibild'] :is(h1, h2) { font-weight: 400; letter-spacing: .005em; line-height: 1.2; }
+[data-theme='abtibild'] h3 { font-weight: 800; font-family: var(--font-body); }
+[data-theme='abtibild'] :is(.eyebrow, .card-kind) { text-transform: none; letter-spacing: 0; }
+[data-theme='abtibild'] .brand { rotate: -4deg; }
+[data-theme='abtibild'] .brand img:first-child { background: var(--die); border-radius: 16px; padding: 3px; box-shadow: 2px 3px 0 var(--hard); }
+[data-theme='abtibild'] .nav-link[aria-current='page'] { background: var(--primary); color: var(--primary-ink); box-shadow: none; border-radius: 999px; }
+[data-theme='abtibild'] :is(.btn, .fav-btn, .chip[aria-pressed='true'], .chip.on) { border: 0; box-shadow: 0 0 0 3px var(--die), 3px 4px 0 3px var(--hard); }
+[data-theme='abtibild'] :is(.btn, .fav-btn):active { translate: 3px 4px; box-shadow: 0 0 0 3px var(--die), 0 0 0 3px var(--hard); }
+[data-theme='abtibild'] .btn.ghost { border: 0; }
+/* the welcome: the title is a big lime sticker */
+[data-theme='abtibild'] .hero h1 { display: inline-block; background: var(--accent); color: var(--accent-ink); padding: 12px 18px 14px; border-radius: 18px; box-shadow: var(--shadow); rotate: -2deg; font-size: clamp(30px, 5.4vw, 58px); margin: 6px 6px 8px; }
+[data-theme='abtibild'] .hero .lead { margin-top: 18px; }
+[data-theme='abtibild'] .hero-box { background: var(--surface); padding: 20px; border-radius: var(--radius); box-shadow: var(--shadow); rotate: 1.5deg; }
+[data-theme='abtibild'] .hero-box .search { box-shadow: none; }
+/* shelves: sticker sheets, some stickers bigger, all a little crooked */
+[data-theme='abtibild'] .shelf-head h2 { font-size: clamp(22px, 2.8vw, 30px); }
+[data-theme='abtibild'] .shelf { grid-auto-flow: row dense; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: visible; margin-inline: 0; padding: 10px 8px 14px; gap: 30px 26px; }
+@media (min-width: 640px) { [data-theme='abtibild'] .shelf { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 960px) { [data-theme='abtibild'] .shelf { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+[data-theme='abtibild'] .shelves .shelf:has(> :nth-child(10)) > :is(:nth-child(1), :nth-child(8)) { grid-column: span 2; grid-row: span 2; }
+/* a big sticker spans two rows: its picture grows to fill them, so no empty band is left under the text */
+[data-theme='abtibild'] .shelves .shelf:has(> :nth-child(10)) > :is(:nth-child(1), :nth-child(8)) .card-link { display: flex; flex-direction: column; }
+[data-theme='abtibild'] .shelves .shelf:has(> :nth-child(10)) > :is(:nth-child(1), :nth-child(8)) .cover { aspect-ratio: auto; flex: 1; min-height: 200px; }
+[data-theme='abtibild'] .shelves .shelf > :nth-child(n + 11) { display: none; }
+@media (min-width: 640px) and (max-width: 959px) { [data-theme='abtibild'] .shelves .shelf > :nth-child(n + 10) { display: none; } }
+[data-theme='abtibild'] .card { rotate: -2deg; }
+[data-theme='abtibild'] .card:nth-child(2n) { rotate: 1.6deg; }
+[data-theme='abtibild'] .card:nth-child(3n) { rotate: -.8deg; }
+[data-theme='abtibild'] .card:hover { rotate: 0deg; transform: translate(-2px, -3px); box-shadow: var(--shadow-hover); }
+[data-theme='abtibild'] .card .cover { border-radius: var(--radius) var(--radius) 0 0; }
+[data-theme='abtibild'] .card-title { font-size: 18px; font-weight: 800; }
+[data-theme='abtibild'] .card-play { background: var(--primary); color: var(--primary-ink); box-shadow: 0 0 0 3px var(--die), 2px 3px 0 3px var(--hard); }
+[data-theme='abtibild'] .traits li { background: var(--accent); color: var(--accent-ink); }
+[data-theme='abtibild'] :is(.vrow.best, .parts-list li.on) { box-shadow: var(--shadow), 0 0 0 5px var(--accent); }
+/* pages: the cover is a crooked sticker */
+[data-theme='abtibild'] .detail-hero > .cover { box-shadow: var(--shadow); rotate: -3deg; margin: 8px; }
+[data-theme='abtibild'] :is(.facts, .src-card, .about-card, .vrow, .parts-list li, .filters, .cast li, .col-list a, .col-list .fav-row) { margin: 5px; }
+[data-theme='abtibild'] :is(.cast, .col-list) { gap: 18px 20px; }
+[data-theme='abtibild'] .dock-vol { border: 2px solid var(--ink); background: var(--surface); }
+
+@font-face { font-family: 'Bowlby One SC'; font-weight: 400; font-display: swap; src: url('../fonts/subset/bowlby-one-sc-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Bowlby One SC'; font-weight: 400; font-display: swap; src: url('../fonts/subset/bowlby-one-sc-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+[data-theme='abtibild'], [data-theme='abtibild'] body { overflow-x: clip; }

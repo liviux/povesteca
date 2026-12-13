@@ -1,0 +1,71 @@
+/* =====================================================================================================
+   Caiet · UI UX Pro Max, "Sketch Hand-Drawn" (children's picture-book apps): ruled paper, pencil lines with
+   wobbly corners, hard pencil shadows, handwriting for the titles, a highlighter, tape.
+   Layout: the welcome box is a sticky note, the shelves are photos taped crookedly on the page.
+   In the dark it turns into a chalkboard.
+   ===================================================================================================== */
+[data-theme='caiet'] {
+  --bg: #fdfbf3; --surface: #fffefa; --surface-2: #f3eedd; --ink: #2d2a26; --muted: #5a544d; --line: #d8d0bf;
+  --primary: #1d4fb5; --primary-ink: #ffffff; --accent: #ffe066; --accent-ink: #2d2a26; --focus: #d93636;
+  --radius: 8px; --radius-sm: 6px; --btn-radius: 6px; --cover-radius: 2px;
+  --wobble: 255px 14px 225px 14px / 14px 225px 14px 255px;
+  --wobble-box: 14px 4px 18px 6px / 6px 16px 4px 14px;
+  --pencil: var(--ink);
+  --shadow: 3px 4px 0 var(--pencil); --shadow-hover: 5px 7px 0 var(--pencil);
+  --cover-bg: repeating-linear-gradient(-45deg, #ffcf99 0 10px, #ffe2bd 0 20px);
+  --font-head: 'Kalam', 'Baloo 2', cursive;
+  --rule: #dce8f6; --margin: #f3b1b1; --note: #fff3a1; --tape: rgb(255 224 102 / 78%);
+}
+[data-dark][data-theme='caiet'] {
+  --bg: #24322a; --surface: #2c3c33; --surface-2: #36493e; --ink: #f2f0e6; --muted: #c6cdbf; --line: #4e6556;
+  --primary: #ffe27a; --primary-ink: #24322a; --accent: #ffe27a; --accent-ink: #24322a; --focus: #ff9fb2;
+  --pencil: rgb(0 0 0 / 45%); --cover-bg: repeating-linear-gradient(-45deg, #3d5547 0 10px, #456052 0 20px);
+  --rule: rgb(255 255 255 / 5%); --margin: transparent; --note: #3a5044; --tape: rgb(255 255 255 / 22%);
+}
+[data-theme='caiet'] body { background: repeating-linear-gradient(transparent 0 31px, var(--rule) 31px 32px), var(--bg); }
+@media (min-width: 1000px) { [data-theme='caiet'] body { background: linear-gradient(90deg, transparent 47px, var(--margin) 47px 49px, transparent 49px), repeating-linear-gradient(transparent 0 31px, var(--rule) 31px 32px), var(--bg); } }
+[data-theme='caiet'] :is(h1, h2, h3) { letter-spacing: 0; }
+[data-theme='caiet'] .site-head { border-bottom: 2px dashed var(--ink); }
+[data-theme='caiet'] .brand { rotate: -2deg; }
+[data-theme='caiet'] .nav-link[aria-current='page'] { color: var(--ink); box-shadow: none; outline: 2px solid var(--focus); outline-offset: -4px; border-radius: var(--wobble); }
+/* pencil boxes and buttons */
+[data-theme='caiet'] :is(.btn, .chip, .fav-btn, .pick-btn, .tag, .mirror-btn, .dock-switch, .dock-part, .dock-vol) { border: 2px solid var(--ink); border-radius: var(--wobble); }
+[data-theme='caiet'] .dock-vol { background: var(--surface); }
+[data-theme='caiet'] .dock-vol .vol-range::-webkit-slider-thumb { border: 2px solid var(--ink); }
+[data-theme='caiet'] .dock-vol .vol-range::-moz-range-thumb { border: 2px solid var(--ink); }
+[data-theme='caiet'] :is(.btn, .fav-btn):not(:disabled) { box-shadow: 2px 3px 0 var(--pencil); }
+[data-theme='caiet'] :is(.btn, .fav-btn):active { translate: 2px 3px; box-shadow: none; }
+[data-theme='caiet'] .tag { background: var(--surface); }
+[data-theme='caiet'] .tag:hover { background: var(--accent); color: var(--accent-ink); }
+[data-theme='caiet'] :is(.search, .facts, .vrow, .parts-list li, .src-card, .about-card, .filters, .cast li, .col-list a, .col-list .fav-row, .disc-nav, .combo-list, .combo-field input, .theme-pop, dialog.log, dialog.age-gate) { border: 2px solid var(--ink); border-radius: var(--wobble-box); }
+[data-theme='caiet'] .col-list .fav-row a { border: 0; }
+[data-theme='caiet'] :is(.vrow.best, .parts-list li.on) { box-shadow: var(--shadow), inset 0 0 0 3px var(--accent); }
+/* the welcome: a highlighted title, the search on a sticky note */
+[data-theme='caiet'] .hero h1 { text-decoration: underline var(--accent); text-decoration-thickness: .34em; text-underline-offset: -.2em; text-decoration-skip-ink: none; }
+[data-theme='caiet'] .hero-box { position: relative; background: var(--note); padding: 26px 16px 18px; border-radius: 2px; box-shadow: 0 12px 18px -10px rgb(0 0 0 / 35%); rotate: 1.2deg; }
+[data-theme='caiet'] .hero-box::before, [data-theme='caiet'] .card::before { content: ''; position: absolute; z-index: 2; top: -11px; left: 50%; width: 74px; height: 22px; translate: -50% 0; rotate: -4deg; background: var(--tape); box-shadow: 0 1px 2px rgb(0 0 0 / 12%); pointer-events: none; }
+[data-theme='caiet'] .hero-box .search { box-shadow: none; }
+/* shelves: photos taped on the page, each a little crooked */
+[data-theme='caiet'] .shelf-head h2 { text-decoration: underline wavy var(--focus) 2px; text-underline-offset: 8px; }
+[data-theme='caiet'] .shelf { grid-auto-flow: row; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); overflow: visible; margin-inline: 0; padding: 14px 4px 8px; gap: 30px 16px; }
+@media (min-width: 768px) { [data-theme='caiet'] .shelf { grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); gap: 36px 28px; } }
+[data-theme='caiet'] .shelves .shelf > :nth-child(n + 9) { display: none; }
+[data-theme='caiet'] .card { padding: 10px 10px 4px; border: 2px solid var(--ink); border-radius: var(--wobble-box); box-shadow: var(--shadow); rotate: -1.6deg; }
+[data-theme='caiet'] .card:nth-child(2n) { rotate: 1.3deg; }
+[data-theme='caiet'] .card:nth-child(3n) { rotate: -.5deg; }
+[data-theme='caiet'] .card:hover { rotate: 0deg; box-shadow: var(--shadow-hover); }
+[data-theme='caiet'] .card .cover { border: 2px solid var(--ink); border-radius: 2px; }
+[data-theme='caiet'] .card-body { padding: 10px 2px 8px; }
+[data-theme='caiet'] .card-title { font-size: 20px; line-height: 1.15; }
+[data-theme='caiet'] .card-kind { text-transform: none; letter-spacing: 0; font-size: 14px; }
+[data-theme='caiet'] .card-play { top: 18px; right: 18px; background: var(--surface); color: var(--ink); border: 2px solid var(--ink); box-shadow: 2px 3px 0 var(--pencil); }
+[data-theme='caiet'] .traits li { background: none; border: 1.5px dashed var(--muted); }
+/* pages: the cover is a taped photo */
+[data-theme='caiet'] .detail-hero > .cover { border: 10px solid var(--surface); outline: 2px solid var(--ink); box-shadow: var(--shadow); rotate: -2deg; }
+[data-theme='caiet'] .dock-bar { border-top: 2px dashed var(--ink); }
+
+@font-face { font-family: 'Kalam'; font-weight: 700; font-display: swap; src: url('../fonts/subset/kalam-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Kalam'; font-weight: 700; font-display: swap; src: url('../fonts/subset/kalam-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+[data-theme='caiet'], [data-theme='caiet'] body { overflow-x: clip; }

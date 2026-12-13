@@ -2,6 +2,22 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.53.0] - 2026-12-13
+
+### Added
+- Filtru de vârstă minimă în Explorează, ca să găsești rapid povești potrivite și pentru copii mai mari.
+- Opțiune nouă în Setări („Ascunde YouTube”): ascunde poveștile care sunt doar pe YouTube și păstrează doar sursele care merg și cu ecranul blocat (la înregistrările cu mai multe surse ascunde doar linkul de YouTube).
+- Filtru pe teme în Explorează; etichetele de pe pagina poveștii deschid acum lista filtrată direct după tema aleasă.
+- Secțiune „Povești asemănătoare” pe paginile de poveste și de înregistrare.
+- Aplicația poate fi instalată pe telefon sau calculator (PWA) și are flux RSS (`/feed.xml`) cu ultimele înregistrări adăugate.
+
+### Changed
+- Pagina pornește mai repede: catalogul principal este comprimat și se încarcă fără să blocheze ecranul, iar stilurile fiecărei teme se descarcă doar când o alegi.
+- Linkurile distribuite primesc titlul, descrierea și coperta poveștii sau ale înregistrării, iar harta site-ului (`sitemap.xml`) include acum toți autorii și actorii.
+
+### Fixed
+- Am completat tipul (`disc` sau `series`) pentru 16 colecții unde lipsea și am actualizat totalurile catalogului.
+
 ## [1.52.1] - 2026-12-13
 
 ### Changed

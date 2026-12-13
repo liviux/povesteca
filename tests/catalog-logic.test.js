@@ -1,0 +1,127 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  fitsAge, fitsYoutube, fitsRecording, filterLinks, partsOf,
+  applyFilters, sortVersions, similarStories, duplicateMap, score,
+  buildSearchStateSync, runSearch, spanOf, savedPartPos, savedOffset,
+} from '../src/catalog-logic.js';
+import { label, ENUMS } from '../src/i18n.js';
+
+const sampleStories = [
+  { id: 's1', title: 'Capra cu trei iezi', author: 'Ion Creangă', genre: 'basm', origin: 'romanian', themes: ['animale', 'familie', 'curaj'], characters: ['Capra', 'Lupul'], summary: { ro: 'O capră pleacă în pădure.', en: 'A goat goes to the forest.' } },
+  { id: 's2', title: 'Punguța cu doi bani', author: 'Ion Creangă', genre: 'basm', origin: 'romanian', themes: ['animale', 'istetime'], characters: ['Cocoșul', 'Boierul'], summary: { ro: 'Un cocoș găsește o punguță.', en: 'A rooster finds a purse.' } },
+  { id: 's3', title: 'Ursul păcălit de vulpe', author: 'Ion Creangă', genre: 'basm', origin: 'romanian', themes: ['animale', 'istetime', 'padure'], characters: ['Ursul', 'Vulpea'], summary: { ro: 'Vulpea îl păcălește pe urs.', en: 'The fox tricks the bear.' } },
+  { id: 's4', title: 'Războiul lumilor', author: 'H. G. Wells', genre: 'roman', origin: 'british', themes: ['aventura', 'stiinta', 'supravietuire'], characters: ['Marțienii'], summary: { ro: 'Invazie marțiană pe Pământ.', en: 'Martian invasion.' } },
+  { id: 's5', title: 'Povestea lui Harap-Alb', author: 'Ion Creangă', genre: 'basm', origin: 'romanian', themes: ['curaj', 'prietenie', 'zmei'], characters: ['Harap-Alb', 'Spânul'], summary: { ro: 'Un fiu de crai pleacă la drum.', en: 'A prince sets out on a journey.' } },
+  { id: 's6', title: 'Basm popular', author: 'folclor românesc', genre: 'basm', origin: 'romanian', themes: ['magie'], characters: ['Făt-Frumos'], summary: { ro: 'Voinic în căutarea zânei.', en: 'Hero seeking fairy.' } },
+];
+
+const sampleVersions = [
+  { id: 'v1', storyId: 's1', title: 'Capra cu trei iezi (disc)', sourceId: 'src1', duration: 600, kind: 'teatru-radiofonic', voices: 'distributie', sfx: 'bogate', music: 'importanta', moods: ['linistitoare'], age: 4, quality: 5, year: 1965, links: [{ type: 'audio', url: 'https://example.com/a.mp3' }, { type: 'youtube', id: 'aaaaaaaaaaa' }] },
+  { id: 'v1b', storyId: 's1', title: 'Capra YT mirror', sourceId: 'src2', duration: 590, kind: 'teatru-radiofonic', voices: 'distributie', sfx: 'bogate', music: 'importanta', moods: ['linistitoare'], age: 4, quality: 4, year: 1965, links: [{ type: 'youtube', id: 'bbbbbbbbbbb' }] },
+  { id: 'v2', storyId: 's2', title: 'Punguța cu doi bani', sourceId: 'src1', duration: 480, kind: 'narata', voices: 'narator', sfx: 'fara', music: 'fara', moods: ['amuzanta'], age: 3, quality: 4, links: [{ type: 'youtube', id: 'ccccccccccc' }] },
+  { id: 'v3', storyId: 's3', title: 'Ursul păcălit', sourceId: 'src1', duration: 540, kind: 'dramatizare', voices: 'distributie', sfx: 'discrete', music: 'ambientala', moods: ['amuzanta'], age: 4, quality: 4, links: [{ type: 'archive', id: 'disc1', file: 'urs.mp3', start: 60, end: 600 }] },
+  { id: 'v4', storyId: 's4', title: 'Războiul lumilor', sourceId: 'src1', duration: 3800, kind: 'teatru-radiofonic', voices: 'distributie', sfx: 'bogate', music: 'importanta', moods: ['intensa', 'aventuroasa'], age: 12, quality: 5, links: [{ type: 'audio', url: 'https://example.com/w.mp3' }] },
+  {
+    id: 'v5', storyId: 's5', title: 'Harap-Alb (2 părți)', sourceId: 'src1', duration: 1500, kind: 'teatru-radiofonic', voices: 'distributie', sfx: 'bogate', music: 'importanta', moods: ['aventuroasa'], age: 8, quality: 5,
+    parts: [
+      { title: 'Partea 1', duration: 700, links: [{ type: 'audio', url: 'https://example.com/h1.mp3', start: 10 }, { type: 'youtube', id: 'ddddddddddd', start: 0 }] },
+      { title: 'Partea 2', duration: 800, links: [{ type: 'youtube', id: 'eeeeeeeeeee' }] },
+    ],
+  },
+  { id: 'v6', storyId: 's6', title: 'Basm', sourceId: 'src1', duration: 500, kind: 'narata', voices: 'narator', sfx: 'fara', music: 'fara', moods: [], age: 6, quality: 3, links: [{ type: 'audio', url: 'https://example.com/b.mp3' }] },
+];
+
+const storyById = new Map(sampleStories.map((s) => [s.id, s]));
+const sourceById = new Map([['src1', { id: 'src1', name: 'Electrecord' }], ['src2', { id: 'src2', name: 'Canal YT' }]]);
+const collectionById = new Map([['col1', { id: 'col1', items: ['v1', 'v3'] }]]);
+const collectionOf = new Map([['v1', { c: collectionById.get('col1'), i: 0 }], ['v3', { c: collectionById.get('col1'), i: 1 }]]);
+const peopleByVersion = new Map([
+  ['v1', ['Ion Creangă', 'Marin Moraru', 'Tamara Buciuceanu']],
+  ['v1b', ['Marin Moraru', 'Tamara Buciuceanu']],
+  ['v4', ['Victor Rebengiuc']],
+]);
+
+test('fitsAge, fitsYoutube, fitsRecording and filterLinks work accurately', () => {
+  assert.equal(fitsAge(sampleVersions[4], 10), false); // age 12 > 10
+  assert.equal(fitsAge(sampleVersions[4], 12), true);
+
+  // v1 has [audio, youtube] -> stays visible, youtube link removed
+  assert.equal(fitsYoutube(sampleVersions[0], true), true);
+  assert.deepEqual(filterLinks(sampleVersions[0], 0, true), [{ type: 'audio', url: 'https://example.com/a.mp3' }]);
+
+  // v1b is YouTube-only -> hidden when hideYoutube=true, falls back to raw links if forced open
+  assert.equal(fitsYoutube(sampleVersions[1], true), false);
+  assert.equal(fitsRecording(sampleVersions[1], { maxAge: 14, hideYoutube: true }), false);
+  assert.deepEqual(filterLinks(sampleVersions[1], 0, true), [{ type: 'youtube', id: 'bbbbbbbbbbb' }]);
+
+  // v5 has Part 1 [audio, yt] and Part 2 [yt-only] -> whole recording hidden when hideYoutube=true
+  assert.equal(fitsYoutube(sampleVersions[5], true), false);
+  assert.equal(partsOf(sampleVersions[5], true)[0].links.length, 1);
+  assert.equal(partsOf(sampleVersions[5], true)[0].links[0].type, 'audio');
+  assert.equal(partsOf(sampleVersions[5], true)[1].links[0].type, 'youtube');
+});
+
+test('applyFilters supports minAge, theme, and combined filters', () => {
+  const ctx = { storyById, collectionById, peopleByVersion };
+  const min8 = applyFilters(sampleVersions, { minAge: '8' }, ctx);
+  assert.deepEqual(min8.map((v) => v.id), ['v4', 'v5']);
+
+  const themeIstetime = applyFilters(sampleVersions, { theme: 'istetime' }, ctx);
+  assert.deepEqual(themeIstetime.map((v) => v.id), ['v2', 'v3']);
+
+  const colFiltered = applyFilters(sampleVersions, { col: 'col1', dur: 'scurt' }, ctx);
+  assert.deepEqual(colFiltered.map((v) => v.id), ['v1', 'v3']);
+});
+
+test('search handles diacritics, typos, stopwords and field weights', () => {
+  const state = buildSearchStateSync(sampleVersions, { storyById, sourceById, collectionOf, peopleByVersion, label, ENUMS });
+  // Without diacritics + stopword
+  const r1 = runSearch(state, 'punguta cu doi bani');
+  assert.ok(r1.has('v2'));
+  // One-letter typo ("razbouil" -> "razboiul")
+  const r2 = runSearch(state, 'razbouil lumilor');
+  assert.ok(r2.has('v4'));
+  // Person match ("Moraru")
+  const r3 = runSearch(state, 'Moraru');
+  assert.ok(r3.has('v1') && r3.has('v1b'));
+  // Title score beats summary score
+  const r4 = runSearch(state, 'ursul');
+  assert.ok(r4.get('v3') >= 10);
+});
+
+test('similarStories ranks related tales and respects filtered pool', () => {
+  const active = sampleStories.filter((s) => s.id !== 's4');
+  const vByS = new Map(sampleVersions.map((v) => [v.storyId, v]));
+  const sim = similarStories('s2', {
+    stories: active,
+    storyById,
+    bestVersion: (sid) => vByS.get(sid),
+    limit: 5,
+  });
+  // s3 shares author Ion Creanga, themes animale + istetime, genre, origin, close age -> should be top!
+  assert.equal(sim[0].id, 's3');
+  assert.ok(!sim.some((s) => s.id === 's2')); // excludes self
+  assert.ok(!sim.some((s) => s.id === 's6')); // unrelated folktale excluded
+});
+
+test('duplicateMap, Bayesian score, and sortVersions', () => {
+  const dups = duplicateMap([sampleVersions[0], sampleVersions[1]], peopleByVersion);
+  assert.equal(dups.get('v1b')?.id, 'v1');
+  assert.ok(score([5, 1]) < score([45, 10])); // 1 five-star < 10 4.5-stars
+  const sorted = sortVersions(sampleVersions, 'scurte', {}, null, { storyById });
+  assert.equal(sorted[0].id, 'v2');
+});
+
+test('player spanOf, savedPartPos, savedOffset handle timestamped and multi-part recordings', () => {
+  const discVer = sampleVersions[3]; // start 60, end 600
+  assert.deepEqual(spanOf(discVer, 0, 0, false), { start: 60, end: 600 });
+  assert.equal(savedOffset(discVer, 180, false), 120);
+
+  const multiVer = sampleVersions[5]; // Part 0 [audio start=10, yt start=0]
+  assert.deepEqual(spanOf(multiVer, 0, 0, false), { start: 10, end: 0 });
+  assert.deepEqual(spanOf(multiVer, 1, 0, false), { start: 0, end: 0 });
+  // When hideYoutube=true, link 0 is audio (start 10)
+  assert.deepEqual(spanOf(multiVer, 0, 0, true), { start: 10, end: 0 });
+  assert.deepEqual(savedPartPos(multiVer, { p: 1, t: 250 }, true), { part: 1, offset: 250, totalOffset: 950 });
+});

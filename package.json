@@ -1,13 +1,14 @@
 {
   "name": "povesteca",
   "private": true,
-  "version": "1.52.1",
+  "version": "1.53.0",
   "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "check": "node scripts/check-catalog.js && node scripts/check-changelog.js",
-    "build": "npm run check && vite build && node scripts/sitemap.js",
+    "test": "node --test tests/*.test.js",
+    "check": "node scripts/check-catalog.js && node scripts/check-changelog.js && node --test tests/*.test.js",
+    "build": "npm run check && vite build && node scripts/sitemap.js && node scripts/feed.js && node scripts/seo-index.js",
     "preview": "vite preview",
     "fonts": "python3 scripts/subset-fonts.py"
   },

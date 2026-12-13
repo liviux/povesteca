@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { versionById, storyById, sourceById, cover, audioUrl, linkUrl, linkLabel, versions, shuffle, partsOf, linksOf, hasParts } from './data.js';
+import { versionById, storyById, sourceById, cover, audioUrl, linkUrl, linkLabel, versions, shuffle, partsOf, linksOf, hasParts, hasNonYoutubeLink } from './data.js';
+import { spanOf as rawSpanOf, spanEnd as rawSpanEnd, savedPartPos as rawSavedPartPos, savedOffset as rawSavedOffset } from './catalog-logic.js';
 import { fmtDur, fmtTime } from './i18n.js';
 import { state, set, setPlayer, useStore, useT, addHistory, navigate } from './store.js';
 import { Icon, Cover, Pick } from './ui.jsx';
@@ -24,31 +25,13 @@ const partOf = (v, partIdx = state.player.part) => {
   const ps = partsOf(v);
   return ps[Math.max(0, Math.min(partIdx || 0, ps.length - 1))];
 };
-const spanOf = (v, i = state.player.link, partIdx = state.player.part) => {
-  const pt = partOf(v, partIdx);
-  const l = pt?.links?.[i];
-  return { start: l?.start ?? pt?.start ?? v?.start ?? 0, end: l?.end ?? pt?.end ?? v?.end ?? 0 };
-};
-const spanEnd = (v, i = state.player.link, dur = clock.duration, partIdx = state.player.part) => {
-  const pt = partOf(v, partIdx);
-  const { start, end } = spanOf(v, i, partIdx);
-  return end || (dur > start ? dur : start + (pt?.duration || v?.duration || 0));
-};
+const spanOf = (v, i = state.player.link, partIdx = state.player.part) => rawSpanOf(v, i, partIdx, state.hideYoutube);
+const spanEnd = (v, i = state.player.link, dur = clock.duration, partIdx = state.player.part) => rawSpanEnd(v, i, dur, partIdx, state.hideYoutube);
 export function savedPartPos(v, raw = state.pos[v?.id]) {
-  if (!v || raw == null) return { part: 0, offset: 0, totalOffset: 0 };
-  if (hasParts(v) && typeof raw === 'object') {
-    const ps = partsOf(v);
-    const part = Math.max(0, Math.min(raw.p || 0, ps.length - 1));
-    const offset = Math.max(0, (raw.t || 0) - spanOf(v, 0, part).start);
-    const before = ps.slice(0, part).reduce((s, p) => s + p.duration, 0);
-    return { part, offset, totalOffset: before + offset };
-  }
-  const num = typeof raw === 'number' ? raw : raw?.t || 0;
-  const offset = Math.max(0, num - spanOf(v, 0, 0).start);
-  return { part: 0, offset, totalOffset: offset };
+  return rawSavedPartPos(v, raw, state.hideYoutube);
 }
 export function savedOffset(v, raw = state.pos[v?.id]) {
-  return savedPartPos(v, raw).totalOffset;
+  return rawSavedOffset(v, raw, state.hideYoutube);
 }
 function saveTime(v, partIdx, linkIdx, time) {
   const { start } = spanOf(v, linkIdx, partIdx);
@@ -83,7 +66,11 @@ const isHls = (url) => /\.m3u8(\?|$)/i.test(url || '');
 const isPlayable = (l) => isAudio(l?.type) || l?.type === 'youtube';
 const playbackError = (status) => status === 408 || status === 429 || (status >= 500 && status < 600)
   ? 'sourceUnavailable' : 'playErr';
-const engineType = () => linksOf(versionById.get(state.player.id), state.player.part)[state.player.link]?.type;
+const engineType = () => (
+  audioActive ? 'audio'
+  : yt ? 'youtube'
+  : linksOf(versionById.get(state.player.id), state.player.part)[state.player.link]?.type
+);
 const fadeFactor = () => {
   const { sleepAt } = state.player;
   return sleepAt ? Math.max(0, Math.min(1, (sleepAt - Date.now()) / 10000)) : 1;
@@ -702,12 +689,30 @@ export function Dock() {
   const curParts = partsOf(v);
   const curPart = curParts[p.part] || curParts[0];
   const curLinks = linksOf(v, p.part);
-  const link = curLinks[p.link];
+  const link = curLinks[p.link] || curLinks[0];
   const hasVideo = link?.type === 'youtube' && p.status !== 'error';
   const mirrorName = link && curLinks.length > 1 ? linkLabel(link, sourceById.get(v.sourceId), curLinks) : null;
   const sub = p.status === 'loading' ? t.loading
     : multi ? `${curPart?.title} (${p.part + 1}/${curParts.length})${mirrorName ? ` · ${mirrorName}` : ''}`
     : mirrorName ? `${v.title} · ${mirrorName}` : v?.title;
+  useEffect(() => {
+    if (!s.hideYoutube || !v || ['idle', 'ended', 'error'].includes(p.status)) return;
+    const filtered = linksOf(v, p.part);
+    if (!hasNonYoutubeLink(filtered)) return;
+    if (yt && filtered[0]?.type !== 'youtube') {
+      const rawStart = rawSpanOf(v, p.link, p.part, false).start;
+      const { start: sNext, end: eNext } = spanOf(v, 0, p.part);
+      const at = sNext + Math.max(0, clock.time - rawStart);
+      stopEngines();
+      setPlayer({ status: 'loading', link: 0, error: null });
+      const lim = eNext || (sNext + (partOf(v, p.part)?.duration || v.duration));
+      clock.duration = lim;
+      tick(at, lim);
+      startLink(v, p.part, 0, at);
+    } else if (p.link >= filtered.length || filtered[p.link]?.type === 'youtube') {
+      setPlayer({ link: 0 });
+    }
+  }, [s.hideYoutube]);
   useEffect(pinDock); // its height changes when it opens, closes or shows a video
   return (
     <div class={'dock' + (v ? ' open' : '') + (hasVideo ? ' has-video' : '') + (p.status === 'playing' ? ' playing' : '')} aria-hidden={!v}>

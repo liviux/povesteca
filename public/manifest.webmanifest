@@ -1,0 +1,25 @@
+{
+  "name": "Povesteca · povești audio pentru copii",
+  "short_name": "Povesteca",
+  "description": "Povești audio de calitate pentru copii, în limba română: teatru radiofonic și alte povești jucate de actori, cu regie, muzică sau efecte sonore.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fef5ea",
+  "theme_color": "#16324f",
+  "lang": "ro",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

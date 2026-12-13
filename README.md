@@ -2,7 +2,7 @@
 
 **Ascultă pe [povesteca.top](https://povesteca.top/)**
 
-**3772 de povești, 4512 înregistrări, 44 de surse și 130 de colecții**
+**3707 povești, 4406 înregistrări, 44 de surse și 119 colecții**
 
 Povesteca e o bibliotecă de povești audio de calitate în limba română: teatru radiofonic și alte povești jucate de actori, cu regie, muzică sau efecte sonore. Le adună de pe Internet Archive, YouTube și alte surse publice și le poți asculta direct în pagină.
 
@@ -12,7 +12,7 @@ Nu are conturi, reclame sau AI și nu găzduiește fișiere audio.
 
 Doar producții făcute ca să fie ascultate: teatru radiofonic, discuri de povești cu actori, muzică și efecte, povești spuse de un actor. Lecturile cu voce sintetică și canalele care urcă în masă înregistrări de proveniență neclară nu intră în catalog. Toate poveștile sunt în limba română, au cel puțin 3 minute, sunt potrivite pentru copii de până la 14 ani și fără povești cu subiect religios.
 
-Acum sunt 3772 de povești și 4512 înregistrări, grupate în 130 de colecții, din 44 de surse gratuite:
+Acum sunt 3707 povești și 4406 înregistrări, grupate în 119 colecții, din 44 de surse gratuite:
 
 - [Discuri Electrecord digitizate](https://archive.org/details/romanianvinyl) (Internet Archive). Pentru fiecare disc, regia, distribuția, muzica și anul sunt luate de pe disc.
 - [Biblioteca Maia Martin](https://archive.org/details/bibliotecamaiamartin) (Internet Archive)
@@ -64,15 +64,17 @@ O poveste poate avea mai multe înregistrări, iar pe pagina poveștii le compar
 ## Ce poți face
 
 - **Cauți** după titlu, autor, personaj sau actor. Căutarea merge și fără diacritice, și cu mici greșeli de scriere.
-- **Filtrezi** după gen, origine, tipul producției, voci, efecte sonore, muzică, atmosferă, durată, autor, personaj, distribuție și regie (cine citește, cine joacă, cine regizează), sursă și disc sau colecție, apoi ordonezi rezultatele. În listele lungi, cum e cea de autori, scrii câteva litere și rămân doar numele potrivite. Rezultatele arată întâi poveștile, apoi înregistrările lor; poți alege să vezi doar una dintre ele. La prima deschidere apar la întâmplare, în altă ordine la fiecare vizită.
+- **Filtrezi** după vârsta minimă, gen, temă, origine, tipul producției, voci, efecte sonore, muzică, atmosferă, durată, autor, personaj, distribuție și regie (cine citește, cine joacă, cine regizează), sursă și disc sau colecție, apoi ordonezi rezultatele. În listele lungi, cum e cea de autori sau teme, scrii câteva litere și rămân doar potrivirile. Rezultatele arată întâi poveștile, apoi înregistrările lor; poți alege să vezi doar una dintre ele. La prima deschidere apar la întâmplare, în altă ordine la fiecare vizită.
+- **Povești asemănătoare**: fiecare pagină de poveste și de înregistrare recomandă alte povești apropiate ca teme, personaje, autor sau vârstă.
 - **Pagină pentru fiecare autor**: apasă pe numele autorului pe pagina poveștii sau a înregistrării ca să îi vezi toate poveștile.
 - **Asculți în pagină.** Playerul rămâne jos cât timp navighezi și ține minte unde ai rămas. Viteza se schimbă de la 0,5× la 2×.
 - **„Surprinde-mă!”** alege o poveste la întâmplare și nu o repetă până nu le-a dat pe toate. În Explorează alege doar dintre rezultatele filtrelor tale.
 - **Noapte bună**: ecran întunecat și temporizator de 10, 20 sau 30 de minute sau până la finalul poveștii. Nu pornește singur povestea următoare.
 - **Ale mele**: poveștile, înregistrările, oamenii, sursele și discurile puse la favorite și istoricul, toate păstrate doar în browser, fără cont. Butonul „Surprinde-mă din favorite” pornește o înregistrare la întâmplare din tot ce ai acolo.
 - **Voturi** de la 1 la 5 stele, comune tuturor vizitatorilor.
-- **Setări** (rotița din meniu): limba, vârsta maximă și tema.
-- **Vârsta maximă**: alegi până la ce vârstă să fie poveștile, iar cele pentru copii mai mari nu mai apar nicăieri, nici în „Surprinde-mă!”. Sursele, discurile și căutarea spun câte au rămas ascunse. Un link primit spre o poveste ascunsă arată pentru ce vârstă e și un buton „Arată oricum”.
+- **Setări** (rotița din meniu): limba, vârsta maximă, opțiunea de a ascunde înregistrările doar de pe YouTube și tema.
+- **Vârsta maximă și ecranul blocat**: alegi până la ce vârstă să fie poveștile și dacă ascunzi înregistrările care sunt doar pe YouTube (ca să meargă toate cu ecranul blocat); cele excluse nu mai apar nicăieri, nici în „Surprinde-mă!”. Sursele, discurile și căutarea spun câte au rămas ascunse. Un link primit spre o poveste ascunsă arată motivul și un buton „Arată oricum”.
+- **Instalabilă și cu flux RSS**: o poți adăuga pe ecranul principal ca aplicație (PWA) și poți urmări noutățile la `/feed.xml`.
 - **Paisprezece teme** (Clasică, Plastilină, Caiet, Galerie, Afiș, Hartă, Cosmos, Jeleu, Vinil, Hârtie, Abțibilduri, Ie, Teatru de umbre, Radio cu lămpi), care schimbă culorile, literele și așezarea paginii: meniul jos sau într-o coloană, raftul ca listă numerotată, ca hartă sau ca foaie de abțibilduri. Ultimele trei au în spatele paginii o scenă 3D care se mișcă și răspunde la atingeri. Fiecare temă are o variantă întunecată, care pornește singură când dispozitivul e pe modul întunecat sau când folosești Dark Reader (Cosmos și Teatru de umbre sunt întunecate mereu).
 - **Surse**: o pagină cu arhivele și canalele de unde vin înregistrările și cu regulile catalogului.
 - **Oameni și cărți**: fiecare autor, actor sau regizor are o pagină cu poveștile și înregistrările lui. Unde se poate, are o fotografie cu licență liberă și linkuri spre Wikipedia și Goodreads. Poveștile au linkuri spre cartea lor.
@@ -148,8 +150,9 @@ Ai nevoie de Node.js 20.19 sau mai nou.
 ```bash
 npm install
 npm run dev     # pornește site-ul local; voturile se țin în memorie
-npm run check   # verifică doar catalogul
-npm run build   # verifică catalogul, apoi construiește site-ul în dist/
+npm test        # rulează testele unitare
+npm run check   # verifică catalogul, jurnalele și testele
+npm run build   # rulează verificările, apoi construiește site-ul în dist/
 npm run fonts   # regenerează fonturile subsetate (necesită Python, fonttools și brotli)
 ```
 
@@ -158,22 +161,25 @@ Fonturile din `src/fonts/subset` sunt tăiate la literele catalogului plus cele 
 ## Structura codului
 
 ```
-catalog/            datele (JSON)
-api/ratings.js      funcția serverless pentru voturi (Redis)
-scripts/            verificarea catalogului, fotografiile și linkurile din Wikidata
-src/data.js         indexuri, căutare, filtre, sortare
-src/player.jsx      playerul (audio direct, HLS și YouTube), modul Noapte bună
-src/pages.jsx       paginile
-src/ui.jsx          carduri, butoane, iconițe
-src/i18n.js         textele RO/EN
-src/store.js        preferințe locale, rutare, voturi
-src/styles.css      stilurile de bază și tema clasică
-src/themes.css      zece dintre celelalte teme
-src/themes/         Ie, Teatru de umbre, Radio cu lămpi
-src/fx/             scenele 3D ale acestor trei teme (three.js)
+catalog/               datele (JSON)
+api/ratings.js         funcția serverless pentru voturi (Redis)
+api/page.js            metadate dinamice (OG, JSON-LD, 404) pentru fiecare rută
+scripts/               verificarea catalogului, sitemap, feed RSS, Wikidata
+tests/                 teste unitare (node:test)
+src/catalog-codec.js   compresia fără pierderi a catalogului principal
+src/catalog-logic.js   filtrare, căutare, similaritate și poziții de redare
+src/data.js            indexuri, stare catalog și căutare incrementală
+src/player.jsx         playerul (audio direct, HLS și YouTube), modul Noapte bună
+src/pages.jsx          paginile
+src/ui.jsx             carduri, butoane, iconițe
+src/i18n.js            textele RO/EN
+src/store.js           preferințe locale, rutare, voturi
+src/styles.css         stilurile de bază și tema clasică
+src/themes/            toate celelalte 13 teme (încărcate la cerere)
+src/fx/                scenele 3D ale temelor Ie, Teatru de umbre și Radio cu lămpi (three.js)
 ```
 
-Vite + Preact. Catalogul ajunge în browser separat de cod, ca o actualizare a aplicației să nu-l mai descarce încă o dată: listele și cardurile vin odată cu pagina, listele lungi de filtre doar în Explore, iar rezumatele, creditele, fotografiile și linkurile oamenilor imediat după (vezi `vite.config.js`). `hls.js` se încarcă doar pentru fluxurile HLS, iar `three.js` doar când alegi una dintre temele cu scenă 3D.
+Vite + Preact. Catalogul ajunge în browser comprimat și separat de cod, ca o actualizare a aplicației să nu-l mai descarce încă o dată: listele și cardurile vin odată cu pagina fără să blocheze afișarea, listele lungi de filtre doar în Explore, iar rezumatele, creditele, fotografiile și linkurile oamenilor imediat după (vezi `vite.config.js`). Stilurile temelor se încarcă doar când alegi o temă, `hls.js` doar pentru fluxurile HLS, iar `three.js` doar pentru temele cu scenă 3D.
 
 ## Drepturi
 

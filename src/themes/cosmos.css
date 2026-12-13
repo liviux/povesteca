@@ -1,0 +1,69 @@
+/* =====================================================================================================
+   Cosmos · Impeccable, the bolder take: dark with stars, every story a planet.
+   Dark in both light and dark mode.
+   Layout: on a computer the menu becomes a column on the left, the welcome is centred,
+   the shelves are rows of round planets floating up and down.
+   ===================================================================================================== */
+[data-theme='cosmos'], [data-dark][data-theme='cosmos'] {
+  color-scheme: dark;
+  --bg: #0b1430; --surface: #142050; --surface-2: #1d2b63; --ink: #f6f1e4; --muted: #b4bedd; --line: #2c3b79;
+  --primary: #ffd166; --primary-ink: #0b1430; --accent: #ff8f70; --accent-ink: #0b1430; --focus: #ffd166;
+  --radius: 22px; --radius-sm: 14px; --btn-radius: 999px; --cover-radius: 50%;
+  --shadow: 0 0 0 1px rgb(255 255 255 / 6%), 0 14px 30px -14px rgb(0 0 0 / 80%);
+  --shadow-hover: 0 0 0 1px rgb(255 209 102 / 35%), 0 18px 36px -14px rgb(0 0 0 / 90%);
+  --cover-bg: radial-gradient(circle at 32% 28%, #ffb38a, #e0603f 55%, #8a2f3a);
+}
+[data-theme='cosmos'] body { background: radial-gradient(1.5px 1.5px at 24px 34px, #fff 50%, transparent 51%), radial-gradient(1px 1px at 120px 86px, #fffa 50%, transparent 51%), radial-gradient(1.6px 1.6px at 206px 160px, #ffd166 50%, transparent 51%), radial-gradient(1px 1px at 64px 196px, #fff9 50%, transparent 51%), radial-gradient(1.2px 1.2px at 176px 22px, #fffb 50%, transparent 51%), radial-gradient(1px 1px at 236px 236px, #fff7 50%, transparent 51%), var(--bg); background-size: 260px 260px; }
+[data-theme='cosmos'] .brand img:first-child { background: #fef5ea; border-radius: 50%; padding: 6px; }
+[data-theme='cosmos'] .wordmark { filter: brightness(0) invert(.92); }
+/* on a computer the menu is a column on the left */
+@media (min-width: 900px) {
+  [data-theme='cosmos'], [data-dark][data-theme='cosmos'] { --rail: 108px; }
+  [data-theme='cosmos'] body { padding-left: var(--rail); }
+  [data-theme='cosmos'] .site-head { position: fixed; z-index: 21; left: 0; top: 0; bottom: 0; width: var(--rail); background: rgb(11 20 48 / 88%); border-right: 1px solid var(--line); }
+  [data-theme='cosmos'] .head-inner { flex-direction: column; justify-content: flex-start; height: 100%; padding: 16px 8px; gap: 18px; }
+  [data-theme='cosmos'] .wordmark { display: none; }
+  [data-theme='cosmos'] .head-nav { flex-direction: column; flex: 1; width: 100%; gap: 4px; }
+  [data-theme='cosmos'] :is(.nav-link, .theme-menu > .icon-btn) { flex-direction: column; gap: 4px; width: 100%; height: auto; min-height: 66px; padding: 8px 4px; border-radius: 18px; font-size: 13px; line-height: 1.15; text-align: center; }
+  [data-theme='cosmos'] .nav-txt { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal; }
+  [data-theme='cosmos'] .nav-link[aria-current='page'] { box-shadow: inset 0 0 0 2px var(--primary); }
+  [data-theme='cosmos'] .theme-menu { margin-top: auto; width: 100%; }
+  [data-theme='cosmos'] .theme-pop { top: auto; bottom: 0; right: auto; left: calc(100% + 14px); }
+  [data-theme='cosmos'] .dock { left: var(--rail); }
+}
+/* the welcome: centred */
+[data-theme='cosmos'] .hero-inner { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; max-width: 860px; padding-block: 34px 40px; }
+[data-theme='cosmos'] .hero h1, [data-theme='cosmos'] .hero .lead { margin-inline: auto; }
+[data-theme='cosmos'] .hero-box { width: 100%; max-width: 600px; background: none; box-shadow: none; padding: 0; }
+[data-theme='cosmos'] .hero-actions { justify-content: center; }
+[data-theme='cosmos'] .search { border-color: var(--line); background: var(--surface); }
+/* shelves: planets floating up and down */
+[data-theme='cosmos'] .shelf-head h2::before { content: '✦' / ''; margin-right: 10px; color: var(--primary); }
+[data-theme='cosmos'] .shelf { grid-auto-columns: 152px; gap: 22px; }
+[data-theme='cosmos'] .shelves .shelf { padding-bottom: 48px; }
+[data-theme='cosmos'] .shelves .shelf > :nth-child(even) { translate: 0 30px; }
+[data-theme='cosmos'] .card { background: none; box-shadow: none; container-type: inline-size; }
+[data-theme='cosmos'] .card:hover { box-shadow: none; transform: translateY(-4px); }
+[data-theme='cosmos'] .card .cover { border-radius: 50%; box-shadow: 0 0 0 5px rgb(255 255 255 / 5%), 0 0 0 6px var(--line), 0 18px 30px -12px rgb(0 0 0 / 80%); }
+[data-theme='cosmos'] .card-body { padding: 14px 4px 0; justify-items: center; text-align: center; }
+[data-theme='cosmos'] .card .card-foot { justify-content: center; }
+/* a drawn cover's title stays inside the circle, and above the play button */
+[data-theme='cosmos'] .cover { --art-x: 17%; --art-y: 16%; }
+[data-theme='cosmos'] .art-t { text-align: center; }
+[data-theme='cosmos'] .card .art-t:is(.art-t0, .art-t1, .art-t5) { bottom: auto; top: 18%; }
+[data-theme='cosmos'] .card-play { top: calc(100cqw - 50px); right: 0; background: var(--primary); color: var(--primary-ink); box-shadow: 0 0 0 4px var(--bg), 0 0 24px rgb(255 209 102 / 45%); }
+[data-theme='cosmos'] .card-link::after { content: ''; position: absolute; z-index: 1; left: -8%; top: calc(50cqw - 9cqw); width: 116%; height: 18cqw; border: 2px solid rgb(255 209 102 / 50%); border-top-color: transparent; border-radius: 50%; rotate: -14deg; pointer-events: none; }
+/* Keep the ring inside the page gutters when one grid card fills a row. */
+[data-theme='cosmos'] .shelf.grid .card-link::after { left: max(-8%, -10px); width: min(116%, calc(100% + 20px)); }
+[data-theme='cosmos'] .card:not(:nth-child(3n + 1)) .card-link::after { display: none; }
+[data-theme='cosmos'] .shelf.grid, [data-theme='cosmos'] .results .shelf { row-gap: 28px; }
+/* pages: a big planet in the middle */
+[data-theme='cosmos'] .detail-hero { justify-items: center; text-align: center; grid-template-columns: minmax(0, 1fr); max-width: 760px; margin-inline: auto; }
+[data-theme='cosmos'] .detail-hero > .cover { width: min(240px, 64vw); box-shadow: 0 0 0 10px rgb(255 255 255 / 4%), 0 0 60px rgb(255 143 112 / 30%); }
+[data-theme='cosmos'] :is(.detail-hero .actions, .detail-hero .eyebrow, .detail-hero .rate, .detail-hero .stars) { justify-content: center; }
+[data-theme='cosmos'] .detail-hero .lead { margin-inline: auto; }
+[data-theme='cosmos'] .tags { text-align: left; }
+[data-theme='cosmos'] .vrow .cover { border-radius: 50%; }
+[data-theme='cosmos'] .site-foot { border-top-color: var(--line); }
+[data-theme='cosmos'] .dock-vol .vol-range::-webkit-slider-thumb { box-shadow: 0 0 10px color-mix(in srgb, var(--primary) 65%, transparent); }
+[data-theme='cosmos'] .dock-vol .vol-range::-moz-range-thumb { box-shadow: 0 0 10px color-mix(in srgb, var(--primary) 65%, transparent); }

@@ -1,0 +1,56 @@
+/* =====================================================================================================
+   Vinil · Emil Kowalski, the second take: motion that says something. Covers are record sleeves with the
+   disc peeking out; the disc slides out when you point at it, and the record in the player turns only
+   while a story is playing (33⅓ turns a minute), so you can see at a glance that it plays.
+   Layout: rows of sleeves standing on wooden shelves; on a story page the disc comes halfway out of its sleeve.
+   ===================================================================================================== */
+[data-theme='vinil'] {
+  --bg: #f1e7d6; --surface: #fffaf1; --surface-2: #e8dac3; --ink: #2a1d14; --muted: #66523f; --line: #dac8ad;
+  --primary: #b3302a; --primary-ink: #fff7ec; --accent: #f2b134; --accent-ink: #2a1d14; --focus: #b3302a;
+  --radius: 10px; --radius-sm: 8px; --btn-radius: 999px; --cover-radius: 4px;
+  --shadow: 0 1px 2px rgb(42 29 20 / 10%), 0 10px 22px -12px rgb(42 29 20 / 40%);
+  --shadow-hover: 0 2px 4px rgb(42 29 20 / 12%), 0 16px 30px -12px rgb(42 29 20 / 50%);
+  --cover-bg: linear-gradient(135deg, #e9c46a, #e76f51);
+  --groove: #1d1713; --groove-2: #2c241e; --wood: #b98a58; --wood-2: #8f6339;
+  --disc: radial-gradient(circle, var(--accent) 0 15%, var(--groove) 15.5% 17%, transparent 17.5%), conic-gradient(from 20deg, #fff0 0 9%, #ffffff24 13%, #fff0 18% 58%, #ffffff1a 63%, #fff0 68%), repeating-radial-gradient(circle, var(--groove) 0 2px, var(--groove-2) 2px 3px);
+  --ease-out: cubic-bezier(.23, 1, .32, 1);
+}
+[data-dark][data-theme='vinil'] {
+  --bg: #16110d; --surface: #211a14; --surface-2: #2e251d; --ink: #f4e9d8; --muted: #c5b49e; --line: #3d3127;
+  --primary: #ff6b57; --primary-ink: #1a0d08; --accent: #f2b134; --accent-ink: #2a1d14; --focus: #f2b134;
+  --shadow: 0 10px 22px -12px rgb(0 0 0 / 75%); --shadow-hover: 0 16px 30px -12px rgb(0 0 0 / 85%);
+  --groove: #060504; --groove-2: #17120e; --wood: #5d3f25; --wood-2: #3e2916;
+}
+/* two stripes under the menu, like an old record label */
+[data-theme='vinil'] .site-head { box-shadow: 0 5px 0 var(--primary), 0 11px 0 var(--accent); margin-bottom: 11px; }
+[data-theme='vinil'] .nav-link[aria-current='page'] { box-shadow: inset 0 -3px 0 var(--primary); }
+/* shelves: sleeves on wooden planks, the disc peeking out and sliding further when pointed at */
+[data-theme='vinil'] .shelf-head h2::before { content: ''; display: inline-block; width: 24px; height: 24px; margin-right: 10px; vertical-align: -3px; border-radius: 50%; background: var(--disc); }
+[data-theme='vinil'] .shelf { grid-auto-columns: 196px; gap: 16px; padding-bottom: 14px; }
+[data-theme='vinil'] .shelves .shelf { box-shadow: inset 0 -12px 0 var(--wood), inset 0 -16px 0 var(--wood-2); padding-bottom: 30px; }
+[data-theme='vinil'] .card { background: none; box-shadow: none; padding-right: 17%; }
+[data-theme='vinil'] .card:hover { transform: none; box-shadow: none; }
+[data-theme='vinil'] .card-link { position: relative; }
+[data-theme='vinil'] .card-link::before { content: ''; position: absolute; top: 2%; left: 18%; width: 96%; aspect-ratio: 1; border-radius: 50%; background: var(--disc); transition: transform .35s var(--ease-out); }
+[data-theme='vinil'] .card:hover .card-link::before, [data-theme='vinil'] .card:focus-within .card-link::before { transform: translateX(12%) rotate(50deg); }
+[data-theme='vinil'] .card .cover { z-index: 1; box-shadow: var(--shadow); }
+[data-theme='vinil'] .card:hover .cover img { transform: none; }
+[data-theme='vinil'] .card-body { position: relative; padding: 12px 0 4px; }
+[data-theme='vinil'] .card-play { top: 10px; right: calc(17% + 10px); z-index: 2; }
+/* pages: the disc comes halfway out of its sleeve */
+[data-theme='vinil'] .detail-hero { position: relative; }
+[data-theme='vinil'] .detail-hero > .cover { z-index: 1; width: min(200px, 56vw); }
+[data-theme='vinil'] .detail-hero::before { content: ''; position: absolute; top: 2%; left: calc(min(200px, 56vw) * .45); width: calc(min(200px, 56vw) * .96); aspect-ratio: 1; border-radius: 50%; background: var(--disc); }
+@media (min-width: 760px) {
+  [data-theme='vinil'] .detail-hero { grid-template-columns: 330px minmax(0, 1fr); }
+  [data-theme='vinil'] .detail-hero > .cover { width: 220px; }
+  [data-theme='vinil'] .detail-hero::before { top: 5px; left: 100px; width: 212px; }
+}
+/* the player: the picture is the label of a turning record */
+[data-theme='vinil'] .dock-info .cover { border-radius: 50%; background: radial-gradient(circle, var(--surface) 0 6%, transparent 6.5%), repeating-radial-gradient(circle, var(--groove) 0 1px, var(--groove-2) 1px 2px); }
+[data-theme='vinil'] .dock-info .cover img { inset: 22%; width: 56%; height: 56%; border-radius: 50%; }
+[data-theme='vinil'] .dock-info .cover.art::before { inset: 22%; border-radius: 50%; background: var(--cover-bg); }
+[data-theme='vinil'] .dock-info .cover::after { content: ''; position: absolute; inset: 46%; border-radius: 50%; background: var(--surface); }
+[data-theme='vinil'] .dock.playing .dock-info .cover { animation: spin 1.8s linear infinite; }
+
+@keyframes spin { to { rotate: 1turn; } }

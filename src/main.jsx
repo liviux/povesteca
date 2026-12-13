@@ -6,21 +6,39 @@ import { Home, Explore, StoryPage, VersionPage, PersonPage, SourcesPage, SourceP
 import { Dock, Night, surprise } from './player.jsx';
 import { Icon } from './ui.jsx';
 import { Changelog } from './changelog.jsx';
-import { REPO, loadDetails, loadError, setMaxAge, stories, versions, allStories, allVersions, allVersionsByStory } from './data.js';
+import { REPO, loadMain, loadDetails, setMaxAge, setHideYoutube, fitsYoutube, stories, versions, allStories, allVersions, allVersionsByStory } from './data.js';
 import { version } from '../package.json';
 import './styles.css';
-import './themes.css';
-import './themes/ie.css';
-import './themes/umbre.css';
-import './themes/radio.css';
 
 // Anonymous, cookieless traffic counts; Vercel's script also counts in-app page changes.
 inject();
 
-// in pairs, each pair built on one design guide (see themes.css)
+// in pairs, each pair built on one design guide (loaded on demand from src/themes/)
 const THEMES = ['clasic', 'plastilina', 'caiet', 'galerie', 'afis', 'harta', 'cosmos', 'jeleu', 'vinil', 'hartie', 'abtibild', 'ie', 'umbre', 'radio'];
 // a theme saved before it was retired (Băieți, Fete) falls back to the classic one
 if (!THEMES.includes(state.theme)) state.theme = 'clasic';
+const THEME_CSS = {
+  plastilina: () => import('./themes/plastilina.css'),
+  caiet: () => import('./themes/caiet.css'),
+  galerie: () => import('./themes/galerie.css'),
+  afis: () => import('./themes/afis.css'),
+  harta: () => import('./themes/harta.css'),
+  cosmos: () => import('./themes/cosmos.css'),
+  jeleu: () => import('./themes/jeleu.css'),
+  vinil: () => import('./themes/vinil.css'),
+  hartie: () => import('./themes/hartie.css'),
+  abtibild: () => import('./themes/abtibild.css'),
+  ie: () => import('./themes/ie.css'),
+  umbre: () => import('./themes/umbre.css'),
+  radio: () => import('./themes/radio.css'),
+};
+const loadedThemes = new Set(['clasic']);
+function loadThemeCss(theme) {
+  if (loadedThemes.has(theme) || !THEME_CSS[theme]) return Promise.resolve();
+  return THEME_CSS[theme]().then(() => { loadedThemes.add(theme); }, (e) => console.warn('theme css:', e));
+}
+loadThemeCss(state.theme);
+
 // the three last themes have a moving scene behind the page (src/fx); three.js is downloaded only for them
 const FX = { ie: () => import('./fx/ie.js'), umbre: () => import('./fx/umbre.js'), radio: () => import('./fx/radio.js') };
 let fxStop = null, fxTheme = null;
@@ -51,11 +69,26 @@ function Settings() {
     document.addEventListener('click', close); addEventListener('keydown', esc);
     return () => { document.removeEventListener('click', close); removeEventListener('keydown', esc); };
   }, [open]);
-  const label = s.maxAge < MAX_AGE ? `${t.settings} · ${t.maxAgeOn(s.maxAge)}` : t.settings;
+  const activeNotes = [
+    s.maxAge < MAX_AGE && t.maxAgeOn(s.maxAge),
+    s.hideYoutube && t.hideYoutubeOn,
+  ].filter(Boolean);
+  const label = activeNotes.length ? `${t.settings} · ${activeNotes.join(' · ')}` : t.settings;
+  const ageHidV = s.mainReady ? allVersions.filter((v) => v.age > s.maxAge).length : 0;
+  const ageHidS = s.mainReady ? allStories.filter((st) => !(allVersionsByStory.get(st.id) || []).some((v) => (v.age || 0) <= s.maxAge)).length : 0;
+  const ytHidV = s.mainReady ? allVersions.filter((v) => !fitsYoutube(v)).length : 0;
+  const ytHidS = s.mainReady ? allStories.filter((st) => !(allVersionsByStory.get(st.id) || []).some(fitsYoutube)).length : 0;
   return (
     <div class="theme-menu">
       <button type="button" class="icon-btn" aria-expanded={open} aria-haspopup="true" aria-label={label} title={label} onClick={() => setOpen(!open)}>
-        <span class="gear"><Icon n="gear" />{s.maxAge < MAX_AGE && <b class="age-badge" aria-hidden="true">{s.maxAge}</b>}</span>
+        <span class="gear">
+          <Icon n="gear" />
+          {(s.maxAge < MAX_AGE || s.hideYoutube) && (
+            <b class={'age-badge' + (s.maxAge === MAX_AGE ? ' yt-dot' : s.hideYoutube ? ' yt-on' : '')} aria-hidden="true">
+              {s.maxAge < MAX_AGE ? s.maxAge : ''}
+            </b>
+          )}
+        </span>
         <span class="nav-txt">{t.settings}</span>
       </button>
       {open && (
@@ -68,11 +101,32 @@ function Settings() {
             </div>
           </div>
           <div class="set-group" role="group" aria-labelledby="set-age"><p class="set-label" id="set-age">{t.maxAge}</p>
-            <p class="set-hint" id="age-hint" aria-live="polite">{versions.length < allVersions.length ? t.maxAgeHides(t.nStories(allStories.length - stories.length), t.nRec(allVersions.length - versions.length)) : t.maxAgeHint}</p>
+            <p class="set-hint" id="age-hint" aria-live="polite">{ageHidV > 0 ? t.maxAgeHides(t.nStories(ageHidS), t.nRec(ageHidV)) : t.maxAgeHint}</p>
             <div class="chips age-chips" aria-describedby="age-hint">
               {AGES.map((n) => (
                 <button type="button" class="chip" aria-pressed={s.maxAge === n} aria-label={t.ageOpt(n)} onClick={() => setMaxAge(n)}>{n}</button>
               ))}
+            </div>
+          </div>
+          <div class="set-group">
+            <div class="set-row">
+              <div class="set-row-text">
+                <p class="set-label" id="set-yt">{t.hideYoutube}</p>
+                <p class="set-hint" id="yt-hint" aria-live="polite">
+                  {s.hideYoutube && ytHidV > 0 ? t.hideYoutubeHides(t.nStories(ytHidS), t.nRec(ytHidV)) : t.hideYoutubeHint}
+                </p>
+              </div>
+              <button
+                type="button"
+                role="switch"
+                class="set-switch"
+                aria-checked={s.hideYoutube}
+                aria-labelledby="set-yt"
+                aria-describedby="yt-hint"
+                onClick={() => setHideYoutube(!s.hideYoutube)}
+              >
+                <span class="switch-track"><span class="switch-thumb" /></span>
+              </button>
             </div>
           </div>
           <div class="set-group" role="group" aria-labelledby="set-theme"><p class="set-label" id="set-theme">{t.theme}</p>
@@ -195,12 +249,13 @@ function App() {
   useEffect(() => {
     document.documentElement.dataset.theme = s.theme;
     document.documentElement.lang = s.lang;
+    loadThemeCss(s.theme);
     runFx(s.theme);
   }, [s.theme, s.lang]);
   const [path, query = ''] = url.split('?');
   // the summaries, photos and "≈" marks right after the first page; tried again on the next page if they failed.
   // Only pages that show them ask for them; the others don't pay for the download or the search index.
-  useEffect(() => { if (needsDetails(path, query)) details(); }, [path, query, s.lang]);
+  useEffect(() => { if (s.mainReady && needsDetails(path, query)) details(); }, [path, query, s.lang, s.mainReady]);
   // after moving to another page, put keyboard and screen reader focus at its start
   const first = useRef(true);
   useEffect(() => {
@@ -208,8 +263,9 @@ function App() {
     document.getElementById('main')?.focus({ preventScroll: true });
   }, [path]);
   const seg = path.split('/').filter(Boolean).map(decodeURIComponent);
-  const page =
-    !seg.length ? <Home />
+  const page = !s.mainReady
+    ? (s.mainError ? <LoadError /> : <MainSkeleton />)
+    : !seg.length ? <Home />
     : seg[0] === 'explorare' ? <Explore query={query} />
     : seg[0] === 'poveste' && seg[1] ? <StoryPage id={seg[1]} />
     : seg[0] === 'inregistrare' && seg[1] ? <VersionPage id={seg[1]} />
@@ -229,8 +285,23 @@ function App() {
       <Dock />
       {s.news && <Changelog onClose={() => set({ news: false })} />}
       {s.player.night && <Night />}
-      {!s.ageAsked && <AgeGate />}
+      {s.mainReady && !s.ageAsked && <AgeGate />}
     </>
+  );
+}
+
+function MainSkeleton() {
+  const [t] = useT();
+  return (
+    <main id="main" tabIndex="-1" class="wrap page main-skeleton" aria-busy="true" aria-label={t.loading}>
+      <div class="skeleton-hero">
+        <span class="sk-title" />
+        <span class="sk-sub" />
+      </div>
+      <div class="shelf grid">
+        {[0, 1, 2, 3, 4, 5].map((i) => <div key={i} class="card skeleton-card" aria-hidden="true"><span /><span /><span /></div>)}
+      </div>
+    </main>
   );
 }
 
@@ -241,7 +312,7 @@ function LoadError() {
     <main id="main" tabIndex="-1" class="wrap page">
       <h1>{t.catalogError}</h1>
       <p class="lead">{t.catalogErrorHint}</p>
-      <p><button type="button" class="btn primary" onClick={() => location.reload()}>{t.retry}</button></p>
+      <p><button type="button" class="btn primary" onClick={() => loadMain().catch(() => {})}>{t.retry}</button></p>
     </main>
   );
 }
@@ -254,4 +325,5 @@ const details = () => loadDetails(state.lang).then(() => {
     set({ details: true });
   }
 }, () => {});
-render(loadError ? <LoadError /> : <App />, document.getElementById('app'));
+loadMain().catch(() => {});
+render(<App />, document.getElementById('app'));

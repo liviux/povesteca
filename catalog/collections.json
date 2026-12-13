@@ -3449,6 +3449,7 @@
     "sourceId": "arhiva-discuri-electrecord",
     "code": "EXE 03283",
     "title": "Omul de piatră / Fluturele galben de-o zi",
+    "type": "disc",
     "items": [
       "omul-de-piatra-disc",
       "fluturele-galben-de-o-zi-disc"
@@ -3463,6 +3464,7 @@
     "sourceId": "arhiva-discuri-electrecord",
     "code": "EXE 03425",
     "title": "Păsările de lut / Băiatul tatei",
+    "type": "disc",
     "items": [
       "pasarile-de-lut-disc",
       "baiatul-tatei-disc"
@@ -3477,6 +3479,7 @@
     "sourceId": "arhiva-discuri-electrecord",
     "code": "EXE 03285",
     "title": "Trandafirul albastru / Întoarcerea cerbilor",
+    "type": "disc",
     "items": [
       "trandafirul-albastru-disc",
       "intoarcerea-cerbilor-disc"
@@ -3491,6 +3494,7 @@
     "sourceId": "arhiva-discuri-electrecord",
     "code": "EXE 03358",
     "title": "Oglinda năzdrăvană / Alma",
+    "type": "disc",
     "items": [
       "oglinda-nazdravana-disc",
       "alma-disc"
@@ -3505,6 +3509,7 @@
     "sourceId": "arhiva-discuri-electrecord",
     "code": "EXE 02363",
     "title": "Voinicul Bob de Grâu / Fata pădurarului",
+    "type": "disc",
     "items": [
       "voinicul-bob-de-grau-disc",
       "fata-padurarului-disc"
@@ -3519,6 +3524,7 @@
     "sourceId": "arhiva-discuri-electrecord",
     "code": "EXE 02362",
     "title": "Legenda Crăiței / Craiul Criș",
+    "type": "disc",
     "items": [
       "legenda-craitei-basm-romanesc-arhiva",
       "craiul-cris-1982"
@@ -3533,6 +3539,7 @@
     "sourceId": "arhiva-discuri-electrecord",
     "code": "EXE 03494",
     "title": "Cetatea / Babele",
+    "type": "disc",
     "items": [
       "cetatea-vinil",
       "legenda-babelor-vinil"
@@ -3547,6 +3554,7 @@
     "sourceId": "arhiva-discuri-electrecord",
     "code": "EXE 02980",
     "title": "Palatul de cleștar / Păcală în satul lui",
+    "type": "disc",
     "items": [
       "palatul-de-clestar-disc",
       "pacala-in-satul-lui-disc"
@@ -3560,6 +3568,7 @@
     "id": "minireactor-radio-cluj",
     "sourceId": "yt-minireactor",
     "title": "MiniREACTOR & Radio Cluj – Teatru radiofonic pentru copii",
+    "type": "series",
     "items": [
       "gemenii-ikrek-minireactor",
       "o-minte-doua-minti-minireactor",
@@ -3577,6 +3586,7 @@
     "id": "colibri-teatru-radiofonic",
     "sourceId": "yt-teatrul-colibri",
     "title": "Teatrul Colibri Craiova – Teatru radiofonic",
+    "type": "series",
     "items": [
       "povestea-lui-fulg-de-nea-colibri",
       "vrabia-soricelul-si-turtita-colibri",
@@ -3595,6 +3605,7 @@
     "sourceId": "cutiuta-cu-povesti",
     "code": "MediaPro 0010",
     "title": "Cutiuța cu povești (Vol. 2)",
+    "type": "disc",
     "items": [
       "magicianul-oache-cutiuta",
       "fetita-si-cantecul-marii-cutiuta",
@@ -3611,6 +3622,7 @@
     "id": "povesti-ascultatoare",
     "sourceId": "cutiuta-cu-povesti",
     "title": "Povești ascultătoare (Damian Victor Oancea)",
+    "type": "series",
     "items": [
       "capra-cu-trei-iezi-oancea",
       "praslea-cel-voinic-oancea",
@@ -3631,6 +3643,7 @@
     "id": "pippin-cel-curios-seria",
     "sourceId": "pippin-cel-curios",
     "title": "Aventurile lui Pippin cel Curios",
+    "type": "series",
     "items": [
       "pippin-zboara-la-tara-acs",
       "craciunul-cu-pippin-acs",
@@ -3653,6 +3666,7 @@
     "id": "baba-dochia-legende",
     "sourceId": "eteatru",
     "title": "Baba Dochia – Trei legende românești (2005)",
+    "type": "series",
     "items": [
       "baba-dochia-fata-de-imparat-2005",
       "baba-dochia-soacra-si-nora-2005",
@@ -3667,6 +3681,7 @@
     "id": "radio-moldova-teatru-copii",
     "sourceId": "radio-moldova",
     "title": "Radio Moldova – Teatru la microfon pentru copii",
+    "type": "series",
     "items": [
       "micul-print-rm",
       "capitan-la-15-ani-rm",
@@ -3701,6 +3716,7 @@
     "id": "radio-moldova-povestea-de-seara",
     "sourceId": "radio-moldova",
     "title": "Radio Moldova – Povestea de seară",
+    "type": "series",
     "items": [
       "fata-de-imparat-matcovschi-rm",
       "cuibul-ciocarliei-rm",

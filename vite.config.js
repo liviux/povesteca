@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
 import preact from '@preact/preset-vite';
 import { label } from './src/i18n.js';
+import { packMain } from './src/catalog-codec.js';
 
 // The catalog ships apart from the code, as plain JSON the browser parses off the main thread and keeps
 // in its own cache. The first file has what lists, cards, filters and the player need; the long texts,
@@ -56,10 +57,12 @@ function buildData() {
   // The long lists in Explore's filters: sorted once here, so no phone has to sort 2,000 names.
   const byRo = (a, b) => a.localeCompare(b, 'ro');
   const storiesWithChar = {};
+  const storiesWithTheme = {};
   const storiesFrom = {};
   const recsWith = {};
   for (const s of c.stories) {
     for (const ch of s.characters || []) storiesWithChar[ch] = (storiesWithChar[ch] || 0) + 1;
+    for (const th of s.themes || []) storiesWithTheme[th] = (storiesWithTheme[th] || 0) + 1;
     if (s.origin) storiesFrom[s.origin] = (storiesFrom[s.origin] || 0) + 1;
   }
   for (const v of c.versions) for (const n of new Set(peopleOf(v))) recsWith[n] = (recsWith[n] || 0) + 1;
@@ -68,7 +71,8 @@ function buildData() {
     characters: Object.keys(storiesWithChar).sort(byRo),
     crew: Object.keys(recsWith).sort(byRo),
     origins: Object.keys(storiesFrom).sort((a, b) => byRo(label('origin', a, 'ro'), label('origin', b, 'ro'))),
-    storiesWithChar, storiesFrom, recsWith,
+    themes: Object.keys(storiesWithTheme).sort((a, b) => byRo(label('themes', a, 'ro'), label('themes', b, 'ro'))),
+    storiesWithChar, storiesWithTheme, storiesFrom, recsWith,
   };
   const common = {
     stories: Object.fromEntries(c.stories.map((s) => [s.id, pick(s, COMMON.stories, true)]).filter(([, x]) => Object.keys(x).length)),
@@ -78,7 +82,7 @@ function buildData() {
   const lang = (l) => ({
     stories: Object.fromEntries(c.stories.map((s) => [s.id, { summary: { [l]: s.summary?.[l] ?? '' } }])),
   });
-  return { main, common, browse: { filters }, ro: lang('ro'), en: lang('en') };
+  return { main: packMain(main), common, browse: { filters }, ro: lang('ro'), en: lang('en') };
 }
 
 function catalog() {

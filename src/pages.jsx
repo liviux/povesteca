@@ -1,15 +1,23 @@
 import { useMemo, useState, useEffect, useRef } from 'preact/hooks';
 import {
   stories, versions, sources, collections, storyById, versionById, sourceById, collectionById, versionsByStory, versionsBySource,
-  allStories, allVersions, allVersionsByStory, allVersionsBySource, fits, storyFits, hiddenCount, limited,
-  storiesByAuthor, authorsOf, collectionOf, peopleByVersion, catalogFilters, loadBrowse, norm, compareRo, cover, storyCover, portrait, linkUrl, linkLabel, linksOf, hasParts, duplicateMap, search, applyFilters, sortVersions, shuffle, randomStoryRank, bestVersion, FILTER_KEYS, DURATIONS, splitNames, REPO, personInfo, storyLinks, personUrl, rolesIn,
+  allStories, allVersions, allVersionsByStory, allVersionsBySource, fits, fitsAge, fitsYoutube, storyFits, hiddenCount, hiddenReason, limited,
+  storiesByAuthor, authorsOf, collectionOf, peopleByVersion, catalogFilters, loadBrowse, norm, compareRo, cover, storyCover, portrait, linkUrl, linkLabel, linksOf, partsOf, hasParts, duplicateMap, search, applyFilters, sortVersions, shuffle, randomStoryRank, bestVersion, similarStories, FILTER_KEYS, DURATIONS, splitNames, REPO, personInfo, storyLinks, personUrl, rolesIn,
 } from './data.js';
 import { label, ENUMS, fmtDur, fmtTime } from './i18n.js';
 import { useStore, useT, set, state, navigate, toggleIn, voteBlock, vote } from './store.js';
 import { play, toggle, switchLink, closePlayer, savedOffset, savedPartPos, surprise } from './player.jsx';
 import { Icon, Cover, PlayButton, FavButton, Rating, Traits, VersionCard, StoryCard, Pick } from './ui.jsx';
 
-const title = (txt) => { document.title = txt ? `${txt} · Povesteca` : 'Povesteca · povești audio pentru copii'; };
+const BASE_URL = 'https://povesteca.top';
+const DEFAULT_DESC = 'Povești audio de calitate pentru copii, în limba română: teatru radiofonic și alte povești jucate de actori, cu regie, muzică sau efecte sonore.';
+function setMeta({ title: txt, description, canonical } = {}) {
+  document.title = txt ? `${txt} · Povesteca` : 'Povesteca · povești audio pentru copii';
+  const desc = (description || DEFAULT_DESC).slice(0, 160);
+  document.querySelector('meta[name="description"]')?.setAttribute('content', desc);
+  const link = document.querySelector('link[rel="canonical"]');
+  if (link) link.setAttribute('href', BASE_URL + (canonical ?? location.pathname));
+}
 
 function Shelf({ id, heading, more, children, action }) {
   const [t] = useT();
@@ -25,12 +33,13 @@ function Shelf({ id, heading, more, children, action }) {
   );
 }
 
-// a new random pick on every visit, kept while browsing so Back shows the same cards (a new age picks again)
+// a new random pick on every visit, kept while browsing so Back shows the same cards (new age or YouTube setting picks again)
 const pick = (f) => shuffle(versions.filter(f)).slice(0, 12);
-let picks, picksAge;
+let picks, picksKey;
 function homePicks() {
-  if (picks && picksAge === state.maxAge) return picks;
-  picksAge = state.maxAge;
+  const key = `${state.maxAge}:${state.hideYoutube}:${state.mainReady}`;
+  if (picks && picksKey === key) return picks;
+  picksKey = key;
   return (picks = {
     tonight: pick((v) => v.moods.includes('linistitoare')),
     radio: pick((v) => v.kind === 'teatru-radiofonic'),
@@ -43,8 +52,8 @@ export function Home() {
   const s = useStore();
   const [t] = useT();
   const [seed, setSeed] = useState(0);
-  const discover = useMemo(() => shuffle(stories).slice(0, 8), [seed, s.maxAge]);
-  useEffect(() => title(''), []);
+  const discover = useMemo(() => shuffle(stories).slice(0, 8), [seed, s.maxAge, s.hideYoutube, s.mainReady]);
+  useEffect(() => setMeta({ canonical: '/' }), []);
   if (!versions.length) return <main id="main" tabindex="-1" class="wrap page"><p class="empty">{t.empty}</p></main>;
 
   const cont = s.history.map((h) => versionById.get(h.id)).filter((v) => v && fits(v) && savedOffset(v, s.pos[v.id]) > 10).slice(0, 10);
@@ -119,17 +128,26 @@ const countBy = (list, keys) => { const m = new Map(); for (const x of list) for
 const byName = compareRo;
 // a record's or series' recordings that fit the age chosen in Settings
 const colItems = (c) => c.items.map((id) => versionById.get(id)).filter((v) => v && fits(v));
-// "(3 ascunse de vârsta aleasă)" after a count, only when something is hidden
-const hiddenNote = (n, t) => n > 0 && <small class="muted hidden-note"> ({t.hiddenByAge(n)})</small>;
+// "(3 ascunse de vârsta aleasă)" / "(3 ascunse · doar pe YouTube)" after a count, only when something is hidden
+const hiddenNote = (input, t) => {
+  if (!limited()) return null;
+  const n = Array.isArray(input) ? hiddenCount(input) : input?.count || 0;
+  if (!n) return null;
+  const reason = Array.isArray(input) ? hiddenReason(input) : input?.reason || 'age';
+  const msg = reason === 'both' ? t.hiddenBySettings(n) : reason === 'yt' ? t.hiddenByYt(n) : t.hiddenByAge(n);
+  return <small class="muted hidden-note"> ({msg})</small>;
+};
 
-// a story or recording only for older children than the age in Settings, opened from a link someone sent
-function TooOld({ age, onShow }) {
+// a story or recording hidden by Settings (age and/or YouTube toggle), opened from a direct link
+function HiddenGate({ age, reason, onShow }) {
   const [t] = useT();
+  const h = reason === 'both' ? t.bothHiddenH : reason === 'yt' ? t.ytHiddenH : t.tooOldH;
+  const desc = reason === 'both' ? t.bothHidden(age, state.maxAge) : reason === 'yt' ? t.ytHidden : t.tooOld(age, state.maxAge);
   return (
     <main id="main" tabindex="-1" class="wrap page empty-page">
       <img src="/mark.webp" alt="" width="112" height="95" />
-      <h1>{t.tooOldH}</h1>
-      <p class="lead">{t.tooOld(age, state.maxAge)}</p>
+      <h1>{h}</h1>
+      <p class="lead">{desc}</p>
       <div class="actions">
         <button type="button" class="btn primary" onClick={onShow}>{t.showAnyway}</button>
         <a class="btn ghost" href="/">{t.home}</a>
@@ -141,11 +159,10 @@ function TooOld({ age, onShow }) {
 // Worked out the first time Explore opens, not when the app starts.
 let lists, listsKey;
 function filterLists() {
-  // the sorted lists and counts are built with the details; until then only the values that come
-  // from the main catalog (authors, origins, kinds) are available, and it costs nothing to wait
-  const key = (catalogFilters ? 'details' : 'main') + state.maxAge + state.details;
+  const key = `${catalogFilters ? 'details' : 'main'}:${state.maxAge}:${state.hideYoutube}:${state.mainReady}:${state.details}`;
   if (lists && listsKey === key) return lists;
   const available = {
+    minAge: new Set(versions.map((v) => v.age).filter((a) => a >= 3)),
     kind: new Set(versions.map((v) => v.kind)),
     voices: new Set(versions.map((v) => v.voices)),
     sfx: new Set(versions.map((v) => v.sfx)),
@@ -157,8 +174,8 @@ function filterLists() {
     const storiesFrom = countBy(stories, (s) => (s.origin ? [s.origin] : []));
     listsKey = key;
     return (lists = {
-      storiesWithChar: new Map(), storiesFrom, recsWith: new Map(), available,
-      crew: [], characters: [],
+      storiesWithChar: new Map(), storiesWithTheme: new Map(), storiesFrom, recsWith: new Map(), available,
+      crew: [], characters: [], themes: [],
       authors: [...storiesByAuthor.keys()].filter(Boolean).sort(byName),
       origins: [...storiesFrom.keys()].sort((a, b) => byName(label('origin', a, 'ro'), label('origin', b, 'ro'))),
     });
@@ -167,19 +184,23 @@ function filterLists() {
   listsKey = key;
   if (!limited()) return (lists = {
     ...catalogFilters,
+    themes: catalogFilters.themes || [],
     storiesWithChar: toMap(catalogFilters.storiesWithChar),
+    storiesWithTheme: toMap(catalogFilters.storiesWithTheme),
     storiesFrom: toMap(catalogFilters.storiesFrom),
     recsWith: toMap(catalogFilters.recsWith),
     available,
   });
-  // with an age chosen, count again over what fits, and leave out the names left with nothing
+  // with a Settings filter active, count again over what fits, and leave out names left with nothing
   const storiesWithChar = countBy(stories, (s) => s.characters || []);
+  const storiesWithTheme = countBy(stories, (s) => s.themes || []);
   const storiesFrom = countBy(stories, (s) => (s.origin ? [s.origin] : []));
   const recsWith = countBy(versions, (v) => new Set(peopleByVersion.get(v.id) || []));
   return (lists = {
-    storiesWithChar, storiesFrom, recsWith, available,
+    storiesWithChar, storiesWithTheme, storiesFrom, recsWith, available,
     authors: catalogFilters.authors.filter((a) => storiesByAuthor.has(a)),
     characters: catalogFilters.characters.filter((c) => storiesWithChar.has(c)),
+    themes: (catalogFilters.themes || []).filter((th) => storiesWithTheme.has(th)),
     crew: catalogFilters.crew.filter((n) => recsWith.has(n)),
     origins: catalogFilters.origins.filter((o) => storiesFrom.has(o)),
   });
@@ -327,13 +348,13 @@ export function Explore({ query }) {
     if (inputRef.current) inputRef.current.value = q;
   }, [q]);
   useEffect(() => () => clearTimeout(timer.current), []);
-  // summaries, credits, filter lists and the index are on their way; character/person filters need the lists
-  const needsCredits = Boolean(f.char || f.person);
+  // summaries, credits, filter lists and the index are on their way; character/person/theme filters need the lists
+  const needsCredits = Boolean(f.char || f.person || f.theme);
   const waiting = Boolean(q || needsCredits) && (!s.details || (needsCredits && !s.filtersReady) || (Boolean(q) && !s.searchReady));
   const rel = useMemo(() => (waiting ? null : search(q)), [q, s.details, waiting]);
   const L = filterLists();
   const sort = p.get('sort') || (rel ? 'relevanta' : 'aleator');
-  useEffect(() => { title(t.explore); setLimit(PAGE_SIZE); }, [query]);
+  useEffect(() => { setMeta({ title: t.explore, canonical: '/explorare' }); setLimit(PAGE_SIZE); }, [query, lang]);
 
   const update = (k, v) => {
     clearTimeout(timer.current);
@@ -368,14 +389,16 @@ export function Explore({ query }) {
     timer.current = setTimeout(commit, 300);
   };
   const list = useMemo(
-    () => (waiting ? [] : sortVersions(applyFilters(rel ? versions.filter((v) => rel.has(v.id)) : versions, f, s.ratings), sort, s.ratings, rel)),
-    [query, s.details, s.ratings, sort, rel, waiting, s.maxAge],
+    () => (waiting ? [] : sortVersions(applyFilters(rel ? versions.filter((v) => rel.has(v.id)) : versions, f, { storyById, collectionById, peopleByVersion }), sort, s.ratings, rel)),
+    [query, s.details, s.ratings, sort, rel, waiting, s.maxAge, s.hideYoutube, s.mainReady],
   );
-  // what the same search would find without the age in Settings, so "0 results" can say why
-  const hiddenN = useMemo(
-    () => (waiting || !limited() ? 0 : applyFilters(rel ? allVersions.filter((v) => rel.has(v.id)) : allVersions, f).length - list.length),
-    [list],
-  );
+  // what the same search would find without the age or YouTube setting, so "0 results" can say why
+  const hiddenInfo = useMemo(() => {
+    if (waiting || !limited()) return null;
+    const allMatch = applyFilters(rel ? allVersions.filter((v) => rel.has(v.id)) : allVersions, f, { storyById, collectionById, peopleByVersion });
+    const hiddenItems = allMatch.filter((v) => !fits(v));
+    return hiddenItems.length ? { count: hiddenItems.length, reason: hiddenReason(hiddenItems) } : null;
+  }, [list]);
   // a story is in the results when one of its recordings is, in the order of its first recording;
   // with the random sort it gets its own random order instead of following the recordings
   const storyList = useMemo(() => {
@@ -392,10 +415,10 @@ export function Explore({ query }) {
     </p>
   );
 
-  const opt = (k, v, txt) => {
+  const opt = (k, v, txt, ariaLabel) => {
     const on = k === 'mood' ? (f.mood || '').split(',').includes(v) : f[k] === v;
     const next = k === 'mood' ? (on ? (f.mood || '').split(',').filter((x) => x !== v) : [...(f.mood ? f.mood.split(',') : []), v]).join(',') : on ? '' : v;
-    return <button type="button" class="chip" aria-pressed={on} onClick={() => update(k, next)}>{txt}</button>;
+    return <button type="button" class="chip" aria-pressed={on} aria-label={ariaLabel} onClick={() => update(k, next)}>{txt}</button>;
   };
   const chips = (k, group = k) => {
     const have = L.available[k] || L.available[group];
@@ -407,8 +430,10 @@ export function Explore({ query }) {
   };
   const combo = (k, items) => <Combo id={'f-' + k} legend={t.f[k]} value={f[k] || ''} items={items} onPick={(v) => update(k, v)} />;
   const activeLabel = (k, v) => k === 'show' ? (v === 'povesti' ? t.storiesH : t.recordings) : k === 'mood' ? v.split(',').map((m) => label('moods', m, lang)).join(', ')
-    : k === 'age' ? t.ageOpt(v) : k === 'dur' ? t.durOpt[v] : k === 'source' ? sourceById.get(v)?.name : k === 'col' ? collectionById.get(v)?.title
+    : k === 'minAge' ? t.ageFrom(v) : k === 'age' ? t.ageOpt(v) : k === 'dur' ? t.durOpt[v] : k === 'theme' ? label('themes', v, lang)
+    : k === 'source' ? sourceById.get(v)?.name : k === 'col' ? collectionById.get(v)?.title
     : ENUMS[k]?.[v] ? label(k, v, lang) : v;
+  const minAges = [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14].filter((n) => n <= s.maxAge && L.available.minAge?.has(n));
 
   return (
     <main id="main" tabindex="-1" class="wrap page explore">
@@ -433,10 +458,17 @@ export function Explore({ query }) {
       <div class="explore-grid">
         <aside ref={filtersRef} class={'filters' + (open ? ' open' : '')} aria-label={t.filters}>
           <fieldset class="fgroup"><legend>{t.f.show}</legend><div class="chips">{opt('show', 'povesti', t.storiesH)}{opt('show', 'inregistrari', t.recordings)}</div></fieldset>
+          {minAges.length > 1 && (
+            <fieldset class="fgroup">
+              <legend>{t.f.minAge}</legend>
+              <div class="chips min-age-chips">{minAges.map((n) => opt('minAge', String(n), `${n}+`, t.ageFrom(n)))}</div>
+            </fieldset>
+          )}
           {chips('genre')}{chips('kind')}{chips('voices')}{chips('sfx')}{chips('music')}{chips('mood', 'moods')}
           <fieldset class="fgroup"><legend>{t.f.dur}</legend><div class="chips">{Object.keys(DURATIONS).map((d) => opt('dur', d, t.durOpt[d]))}</div></fieldset>
           {/* how many there are of each, in the whole catalogue: stories for story fields, recordings for the rest */}
-          {combo('origin', L.origins.map((o) => [o, label('origin', o, lang), L.storiesFrom.get(o)]))}
+          {combo('origin', L.origins.map((o) => [o, label('origin', o, lang), L.storiesFrom.get(o)]).sort((a, b) => compareRo(a[1], b[1])))}
+          {combo('theme', L.themes.map((th) => [th, label('themes', th, lang), L.storiesWithTheme.get(th)]).sort((a, b) => compareRo(a[1], b[1])))}
           {combo('author', L.authors.map((a) => [a, a, storiesByAuthor.get(a).length]))}
           {combo('char', L.characters.map((c) => [c, c, L.storiesWithChar.get(c)]))}
           {combo('person', L.crew.map((n) => [n, n, L.recsWith.get(n)]))}
@@ -445,7 +477,7 @@ export function Explore({ query }) {
         </aside>
         <section class="results">
           <div class="results-head">
-            <p class="count" aria-live="polite">{waiting ? t.loading : f.show === 'povesti' ? t.nStories(storyList.length) : f.show ? t.nRec(list.length) : `${t.nStories(storyList.length)} · ${t.nRec(list.length)}`}{hiddenNote(hiddenN, t)}</p>
+            <p class="count" aria-live="polite">{waiting ? t.loading : f.show === 'povesti' ? t.nStories(storyList.length) : f.show ? t.nRec(list.length) : `${t.nStories(storyList.length)} · ${t.nRec(list.length)}`}{hiddenNote(hiddenInfo, t)}</p>
             <Pick label={t.sortBy} value={sort} items={Object.entries(t.sorts).filter(([k]) => k !== 'relevanta' || rel)} onPick={(v) => update('sort', v)} />
             <button type="button" class="btn small accent" disabled={!list.length} onClick={() => surprise(list)}><Icon n="shuffle" size={16} />{t.surprise}</button>
           </div>
@@ -476,18 +508,29 @@ export function StoryPage({ id }) {
   const [t, lang] = useT();
   const story = storyById.get(id);
   const [sort, setSort] = useState('recomandate');
-  const [all, setAll] = useState(false); // "Arată oricum": the recordings hidden by the age too
-  useEffect(() => { story && title(story.title); setAll(false); }, [id]);
+  const [all, setAll] = useState(false); // "Arată oricum": the recordings hidden by Settings too
+  const summary = story?.summary?.[lang] || story?.summary?.ro || story?.summary?.en;
+  useEffect(() => { story && setMeta({ title: story.title, description: summary, canonical: `/poveste/${story.id}` }); }, [id, summary, lang]);
+  useEffect(() => { setAll(false); }, [id]);
+  const similar = useMemo(() => (story && s.details ? similarStories(story.id, 8) : []), [id, s.details, s.maxAge, s.hideYoutube, s.ratings, s.mainReady]);
   if (!story) return <NotFound />;
   const every = allVersionsByStory.get(id) || [];
   const hidden = all ? 0 : hiddenCount(every);
-  if (hidden && hidden === every.length) return <TooOld age={Math.min(...every.map((v) => v.age || 0))} onShow={() => setAll(true)} />;
+  if (hidden && hidden === every.length) {
+    const reason = hiddenReason(every);
+    const tooOld = every.filter((v) => !fitsAge(v));
+    const minAge = Math.min(...(tooOld.length ? tooOld : every).map((v) => v.age || 0));
+    return <HiddenGate age={minAge} reason={reason} onShow={() => setAll(true)} />;
+  }
   const vs = sortVersions(all ? every : versionsByStory.get(id) || [], sort, s.ratings);
   const best = bestVersion(id, s.ratings, all);
   const dups = duplicateMap(vs);
   const book = storyLinks(story.id);
-  const summary = story.summary?.[lang] || story.summary?.ro || story.summary?.en;
   const ready = s.details;
+  const hiddenMsg = hidden > 0 ? (() => {
+    const r = hiddenReason(every);
+    return r === 'both' ? t.hiddenBySettings(hidden) : r === 'yt' ? t.hiddenByYt(hidden) : t.hiddenByAge(hidden);
+  })() : null;
   return (
     <main id="main" tabindex="-1" class="wrap page">
       <section class="detail-hero">
@@ -506,7 +549,7 @@ export function StoryPage({ id }) {
             {story.year && <><dt>{t.facts.storyYear}</dt><dd>{story.year}</dd></>}
             {story.characters?.length > 0 && <><dt>{t.characters}</dt><dd>{story.characters.map((x) => <a class="tag" href={find('char', x)}>{x}</a>)}</dd></>}
             {book && <><dt>{t.aboutBook}</dt><dd>{ext(book.wikipedia, 'Wikipedia', 'tag')}{ext(book.goodreads, 'Goodreads', 'tag')}</dd></>}
-            {story.themes?.length > 0 && <><dt>{t.themesH}</dt><dd>{story.themes.map((x) => <a class="tag" href={`/explorare?q=${encodeURIComponent(label('themes', x, lang))}`}>{label('themes', x, lang)}</a>)}</dd></>}
+            {story.themes?.length > 0 && <><dt>{t.themesH}</dt><dd>{story.themes.map((x) => <a class="tag" href={find('theme', x)}>{label('themes', x, lang)}</a>)}</dd></>}
           </dl>
           {!ready && <div class="skeleton-tags" aria-hidden="true"><span /><span /><span /></div>}
         </div>
@@ -514,13 +557,19 @@ export function StoryPage({ id }) {
       <section aria-labelledby="vh">
         <div class="shelf-head">
           <h2 id="vh">{t.recordings} {cnt(vs.length)}</h2>
-          {hidden > 0 && <button type="button" class="link-btn" onClick={() => setAll(true)}>{t.hiddenByAge(hidden)} · {t.showThem}</button>}
+          {hiddenMsg && <button type="button" class="link-btn" onClick={() => setAll(true)}>{hiddenMsg} · {t.showThem}</button>}
           {vs.length > 1 && (
             <Pick label={t.sortBy} value={sort} items={['recomandate', 'rating', 'scurte', 'lungi'].map((k) => [k, t.sorts[k]])} onPick={setSort} />
           )}
         </div>
         <div class="compare">{vs.map((v) => <VersionRow key={v.id} v={v} best={vs.length > 1 && v.id === best.id} dupOf={dups.get(v.id)} />)}</div>
       </section>
+      {similar.length > 0 && (
+        <section class="shelf-section" aria-labelledby="sim-st">
+          <div class="shelf-head"><h2 id="sim-st">{t.similarStories}</h2></div>
+          <div class="shelf">{similar.map((x) => <StoryCard key={x.id} s={x} />)}</div>
+        </section>
+      )}
     </main>
   );
 }
@@ -583,12 +632,19 @@ export function VersionPage({ id }) {
   const [t, lang] = useT();
   const v = versionById.get(id);
   const [all, setAll] = useState(false);
-  useEffect(() => { v && title(storyById.get(v.storyId).title); setAll(false); }, [id]);
+  const st = v ? storyById.get(v.storyId) : null;
+  const stSum = st?.summary?.[lang] || st?.summary?.ro || st?.summary?.en;
+  useEffect(() => { st && setMeta({ title: st.title, description: stSum, canonical: `/inregistrare/${v.id}` }); }, [id, stSum, lang]);
+  useEffect(() => { setAll(false); }, [id]);
+  const similar = useMemo(() => (st && s.details ? similarStories(st.id, 8) : []), [st?.id, s.details, s.maxAge, s.hideYoutube, s.ratings, s.mainReady]);
   if (!v) return <NotFound />;
-  if (!all && !fits(v)) return <TooOld age={v.age} onShow={() => setAll(true)} />;
-  const story = storyById.get(v.storyId);
+  if (!all && !fits(v)) {
+    const reason = !fitsAge(v) && !fitsYoutube(v) ? 'both' : !fitsYoutube(v) ? 'yt' : 'age';
+    return <HiddenGate age={v.age} reason={reason} onShow={() => setAll(true)} />;
+  }
+  const story = st;
   const src = sourceById.get(v.sourceId);
-  // the record's neighbours that fit the age; one opened anyway still gets its place on the record
+  // the record's neighbours that fit Settings; one opened anyway still gets its place on the record
   const colOf = collectionOf.get(v.id);
   const items = colOf && colItems(colOf.c).map((x) => x.id);
   if (items && !items.includes(v.id)) items.splice(colOf.c.items.filter((x) => items.includes(x) || x === v.id).indexOf(v.id), 0, v.id);
@@ -597,7 +653,8 @@ export function VersionPage({ id }) {
   // the credits that go in the top box, in this order (the cast has its own list below it)
   const crew = ['director', 'adaptation', 'music', 'songs', 'soundDesign', 'narrator'].filter((k) => c[k]?.length);
   const est = (k) => v.estimated?.includes(k) && <abbr class="est" title={t.estimated}>≈</abbr>;
-  const multi = hasParts(v);
+  const ps = partsOf(v);
+  const multi = ps.length > 1;
   const sp = savedPartPos(v, s.pos[v.id]);
   const canResume = multi
     ? (sp.part > 0 || sp.offset > 10) && sp.totalOffset < v.duration - 20
@@ -615,7 +672,7 @@ export function VersionPage({ id }) {
         <div class="detail-text">
           <p class="eyebrow"><a href={`/poveste/${story.id}`}>{t.story}: {story.title}</a></p>
           <h1>{v.title}</h1>
-          <p class="byline"><Authors s={story} /> · {label('kind', v.kind, lang)} · {fmtDur(v.duration)}{multi ? ` · ${t.nParts(v.parts.length)}` : ''}</p>
+          <p class="byline"><Authors s={story} /> · {label('kind', v.kind, lang)} · {fmtDur(v.duration)}{multi ? ` · ${t.nParts(ps.length)}` : ''}</p>
           <div class="actions">
             {canResume
               ? <><PlayButton v={v} cls="btn primary big" label={multi ? t.resumePart(sp.part + 1, sp.offset >= 5 ? fmtTime(sp.offset) : null) : t.resume(fmtTime(sp.offset))} /><PlayButton v={v} cls="btn ghost" label={t.fromStart} from="start" /></>
@@ -628,9 +685,9 @@ export function VersionPage({ id }) {
 
       {multi && (
         <section class="parts-section" aria-labelledby="parts-h">
-          <h2 id="parts-h">{t.partsH} {cnt(v.parts.length)}</h2>
+          <h2 id="parts-h">{t.partsH} {cnt(ps.length)}</h2>
           <ol class="parts-list">
-            {v.parts.map((pt, i) => {
+            {ps.map((pt, i) => {
               const active = p.id === v.id && p.part === i && !['ended', 'error'].includes(p.status);
               const playing = active && ['playing', 'loading'].includes(p.status);
               const first = pt.links[0];
@@ -683,7 +740,7 @@ export function VersionPage({ id }) {
           <h2 id="ab">{t.about}</h2>
           <dl class="facts">
             <dt>{t.facts.duration}</dt><dd>{fmtDur(v.duration)}</dd>
-            {multi && <><dt>{t.facts.parts}</dt><dd>{t.nParts(v.parts.length)}</dd></>}
+            {multi && <><dt>{t.facts.parts}</dt><dd>{t.nParts(ps.length)}</dd></>}
             {story.year && <><dt>{t.facts.storyYear}</dt><dd>{story.year}</dd></>}
             {v.year && <><dt>{t.facts.recYear}</dt><dd>{v.year}</dd></>}
             {story.origin && <><dt>{t.facts.origin}</dt><dd><a href={`/explorare?origin=${encodeURIComponent(story.origin)}`}>{label('origin', story.origin, lang)}</a></dd></>}
@@ -749,6 +806,12 @@ export function VersionPage({ id }) {
           <div class="shelf">{others.map((x) => <VersionCard key={x.id} v={x} />)}</div>
         </section>
       )}
+      {similar.length > 0 && (
+        <section class="shelf-section" aria-labelledby="sim-st">
+          <div class="shelf-head"><h2 id="sim-st">{t.similarStories}</h2></div>
+          <div class="shelf">{similar.map((x) => <StoryCard key={x.id} s={x} />)}</div>
+        </section>
+      )}
     </main>
   );
 }
@@ -786,12 +849,12 @@ function Rate({ id }) {
 export function SourcesPage() {
   useStore();
   const [t, lang] = useT();
-  useEffect(() => title(t.sources), []);
+  useEffect(() => setMeta({ title: t.sources, description: t.sourcesLead, canonical: '/surse' }), [lang]);
   return (
     <main id="main" tabindex="-1" class="wrap page">
       <header class="page-head">
         <h1>{t.sources}</h1>
-        <p class="lead muted">{stats(t.nSources(sources.length), t.nStories(stories.length), t.nRec(versions.length))}{hiddenNote(hiddenCount(allVersions), t)}</p>
+        <p class="lead muted">{stats(t.nSources(sources.length), t.nStories(stories.length), t.nRec(versions.length))}{hiddenNote(allVersions, t)}</p>
         <p class="lead">{t.sourcesLead}</p>
       </header>
       <ul class="src-list">
@@ -800,7 +863,7 @@ export function SourcesPage() {
           return (
             <li class="src-card">
               <div class="src-body">
-                <p class="eyebrow">{t.platform[src.type] || src.type} · {t.nRec(vs.length)}{hiddenNote(hiddenCount(allVersionsBySource.get(src.id)), t)}</p>
+                <p class="eyebrow">{t.platform[src.type] || src.type} · {t.nRec(vs.length)}{hiddenNote(allVersionsBySource.get(src.id), t)}</p>
                 <h2><a href={`/sursa/${src.id}`}>{src.name}</a></h2>
                 <p>{src.description[lang] || src.description.ro}</p>
                 <div class="actions">
@@ -819,8 +882,8 @@ export function SourcesPage() {
 // ---------- About ----------
 export function AboutPage() {
   useStore();
-  const [t] = useT();
-  useEffect(() => title(t.aboutProject), []);
+  const [t, lang] = useT();
+  useEffect(() => setMeta({ title: t.aboutProject, description: t.aboutLead, canonical: '/despre' }), [lang]);
   const changes = typeof __COMMITS__ === 'number' && __COMMITS__ > 0 ? t.nChanges(__COMMITS__) : null;
   const built = t.aboutBuiltP1(changes);
   return (
@@ -915,14 +978,14 @@ function More({ total, shown, onMore }) {
 
 export function PersonPage({ name }) {
   const s = useStore();
-  const [t] = useT();
+  const [t, lang] = useT();
   const written = storiesByAuthor.get(name) || [];
-  const performedAll = useMemo(() => allVersions.filter((v) => rolesIn(v, name).length), [name, s.details]);
+  const performedAll = useMemo(() => allVersions.filter((v) => rolesIn(v, name).length), [name, s.details, s.mainReady]);
   const performed = performedAll.filter(fits);
   const [limit, setLimit] = useState({ s: PAGE_SIZE, v: PAGE_SIZE });
-  useEffect(() => { name && title(name); setLimit({ s: PAGE_SIZE, v: PAGE_SIZE }); }, [name]);
+  useEffect(() => { name && setMeta({ title: name, canonical: personUrl(name) }); setLimit({ s: PAGE_SIZE, v: PAGE_SIZE }); }, [name, lang]);
   const ready = s.details;
-  // everything of theirs, the age aside: a person with only recordings for older children isn't "not found"
+  // everything of theirs, Settings filters aside: a person with only hidden recordings isn't "not found"
   const everyVs = useMemo(() => [...new Set([...allVersions.filter((v) => authorsOf(storyById.get(v.storyId)).includes(name)), ...performedAll])], [name, performedAll]);
   if (ready && !everyVs.length && !written.length) return <NotFound />;
   const w = personInfo(name);
@@ -937,7 +1000,7 @@ export function PersonPage({ name }) {
         <div class="person-text">
           <p class="eyebrow"><a href="/explorare">{t.explore}</a> · {roles.map((r) => t.roleNames[r]).join(' · ')}</p>
           <h1>{name}</h1>
-          <p class="lead muted">{stats(written.length && t.nStories(written.length), ready ? t.nRec(allVs.length) : t.loading)}{ready && hiddenNote(hiddenCount(everyVs), t)}</p>
+          <p class="lead muted">{stats(written.length && t.nStories(written.length), ready ? t.nRec(allVs.length) : t.loading)}{ready && hiddenNote(everyVs, t)}</p>
           <div class="actions">
             <button type="button" class="btn accent" disabled={!allVs.length} onClick={() => surprise(allVs)}><Icon n="shuffle" size={16} />{t.surprise}</button>
             <FavButton list="favPeople" id={name} title={name} withText onText={t.favOn} />
@@ -981,7 +1044,7 @@ export function SourcePage({ id }) {
   const [t, lang] = useT();
   const src = sourceById.get(id);
   const [limit, setLimit] = useState(PAGE_SIZE);
-  useEffect(() => { src && title(src.name); setLimit(PAGE_SIZE); }, [id]);
+  useEffect(() => { src && setMeta({ title: src.name, description: src.description[lang] || src.description.ro, canonical: `/sursa/${src.id}` }); setLimit(PAGE_SIZE); }, [id, lang]);
   if (!src) return <NotFound />;
   const vs = sortVersions(versionsBySource.get(id) || [], 'titlu');
   const shown = vs.slice(0, limit);
@@ -991,7 +1054,7 @@ export function SourcePage({ id }) {
       <header class="page-head">
         <p class="eyebrow"><a href="/surse">{t.sources}</a> · {t.platform[src.type] || src.type}</p>
         <h1>{src.name}</h1>
-        <p class="lead muted">{stats(t.nStories(new Set(vs.map((v) => v.storyId)).size), t.nRec(vs.length))}{hiddenNote(hiddenCount(allVersionsBySource.get(id)), t)}</p>
+        <p class="lead muted">{stats(t.nStories(new Set(vs.map((v) => v.storyId)).size), t.nRec(vs.length))}{hiddenNote(allVersionsBySource.get(id), t)}</p>
         <p class="lead">{src.description[lang] || src.description.ro}</p>
         <div class="actions"><FavButton list="favSources" id={src.id} title={src.name} withText onText={t.favOn} /><a class="btn ghost" href={src.url} target="_blank" rel="noopener">{t.sourceSite}<Icon n="ext" size={16} /></a></div>
       </header>
@@ -1018,7 +1081,7 @@ export function CollectionPage({ id }) {
   useStore();
   const [t, lang] = useT();
   const c = collectionById.get(id);
-  useEffect(() => c && title(c.title), [id]);
+  useEffect(() => { c && setMeta({ title: c.title, description: c.description?.[lang] || c.description?.ro, canonical: `/colectie/${c.id}` }); }, [id, lang]);
   if (!c) return <NotFound />;
   const src = sourceById.get(c.sourceId);
   return (
@@ -1030,7 +1093,7 @@ export function CollectionPage({ id }) {
         <div class="actions"><FavButton list="favCols" id={c.id} title={c.title} withText onText={t.favOn} />{c.url && <a class="btn ghost" href={c.url} target="_blank" rel="noopener">{c.url.includes('discogs.com') ? 'Discogs' : t.sourceSite}<Icon n="ext" size={16} /></a>}</div>
       </header>
       <section class="shelf-section" aria-labelledby="on-disc">
-        <div class="shelf-head"><h2 id="on-disc">{c.type === 'disc' ? t.onDisc : t.inCol} {cnt(colItems(c).length)}{hiddenNote(hiddenCount(c.items.map((x) => versionById.get(x))), t)}</h2></div>
+        <div class="shelf-head"><h2 id="on-disc">{c.type === 'disc' ? t.onDisc : t.inCol} {cnt(colItems(c).length)}{hiddenNote(c.items.map((x) => versionById.get(x)), t)}</h2></div>
         <ol class="compare">{colItems(c).map((v) => <li><VersionRow v={v} /></li>)}</ol>
       </section>
     </main>
@@ -1040,8 +1103,8 @@ export function CollectionPage({ id }) {
 // ---------- Mine ----------
 export function Mine() {
   const s = useStore();
-  const [t] = useT();
-  useEffect(() => title(t.mine), []);
+  const [t, lang] = useT();
+  useEffect(() => setMeta({ title: t.mine, canonical: '/ale-mele' }), [lang]);
   // items: [{ key, title, card, remove }]
   const block = (id, heading, items, extra) => items.length > 0 && (
     <section class="shelf-section" aria-labelledby={'m-' + id}>
@@ -1087,9 +1150,16 @@ export function Mine() {
     ...s.favCols.flatMap((id) => { const c = collectionById.get(id); return c ? colItems(c) : []; }),
   ].filter(Boolean))];
   const none = !saved.length && !hist.length && !s.favPeople.length && !s.favSources.length && !s.favCols.length;
-  // favourites and history kept but hidden by the age in Settings
-  const hiddenMine = limited() ? s.favStories.filter((id) => storyById.get(id) && !storyFits(storyById.get(id))).length
-    + new Set([...s.favVersions, ...s.history.map((h) => h.id)].filter((id) => versionById.get(id) && !fits(versionById.get(id)))).size : 0;
+  // favourites and history kept but hidden by Settings (age or YouTube filter)
+  const hiddenStoryObjs = limited() ? s.favStories.map((id) => storyById.get(id)).filter((st) => st && !storyFits(st)) : [];
+  const hiddenVerIds = limited() ? [...new Set([...s.favVersions, ...s.history.map((h) => h.id)].filter((id) => versionById.get(id) && !fits(versionById.get(id))))] : [];
+  const hiddenMine = hiddenStoryObjs.length + hiddenVerIds.length;
+  const hiddenMineReason = hiddenMine > 0
+    ? hiddenReason([...hiddenVerIds.map((id) => versionById.get(id)), ...hiddenStoryObjs.flatMap((st) => allVersionsByStory.get(st.id) || [])])
+    : null;
+  const hiddenMineMsg = hiddenMineReason === 'both' ? t.hiddenMineSettings(hiddenMine)
+    : hiddenMineReason === 'yt' ? t.hiddenMineYt(hiddenMine)
+    : t.hiddenMine(hiddenMine);
   return (
     <main id="main" tabindex="-1" class="wrap page">
       <header class="page-head">
@@ -1097,7 +1167,7 @@ export function Mine() {
         {pool.length > 0 && <div class="actions"><button type="button" class="btn accent" onClick={() => surprise(pool)}><Icon n="shuffle" />{t.surpriseFav}</button></div>}
       </header>
       {none && <p class="empty">{t.mineEmpty}</p>}
-      {hiddenMine > 0 && <p class="muted">{t.hiddenMine(hiddenMine)}</p>}
+      {hiddenMine > 0 && <p class="muted">{hiddenMineMsg}</p>}
       {block('saved', t.savedH, saved)}
       {rows('people', t.peopleH, 'favPeople', (n) => {
         const photo = personInfo(n)?.photo;
@@ -1119,8 +1189,8 @@ export function Mine() {
 }
 
 export function NotFound() {
-  const [t] = useT();
-  useEffect(() => title(t.notFound), []);
+  const [t, lang] = useT();
+  useEffect(() => setMeta({ title: t.notFound }), [lang]);
   return (
     <main id="main" tabindex="-1" class="wrap page empty-page">
       <img src="/mark.webp" alt="" width="112" height="95" />

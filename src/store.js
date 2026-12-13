@@ -3,7 +3,7 @@ import { DICT } from './i18n.js';
 
 // --- tiny global store: everything personal lives in localStorage, nothing leaves the browser
 const KEY = 'povesteca:v1';
-const DEFAULTS = { lang: 'ro', theme: 'clasic', favStories: [], favVersions: [], favPeople: [], favSources: [], favCols: [], history: [], pos: {}, votes: {}, lastVoteAt: 0, rate: 1, volume: 100, muted: false, maxAge: 14, ageAsked: false };
+const DEFAULTS = { lang: 'ro', theme: 'clasic', favStories: [], favVersions: [], favPeople: [], favSources: [], favCols: [], history: [], pos: {}, votes: {}, lastVoteAt: 0, rate: 1, volume: 100, muted: false, maxAge: 14, ageAsked: false, hideYoutube: false };
 let saved = {};
 try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch {}
 
@@ -11,6 +11,8 @@ export const state = {
   ...DEFAULTS, ...saved,
   // not persisted
   ratings: {}, ratingsOk: null,
+  mainReady: false, // catalog-main has loaded and hydrated
+  mainError: false, // catalog-main failed to fetch
   news: false, // the "What's new" dialog is open, from the footer or the About page
   details: false, // the catalog's long texts have arrived (loadDetails in data.js)
   searchReady: false, // the search index is built (prepareSearch in data.js)
@@ -22,6 +24,7 @@ if (!(state.maxAge >= 3 && state.maxAge <= 14)) state.maxAge = 14;
 if (!(typeof state.volume === 'number' && Number.isFinite(state.volume) && state.volume >= 0 && state.volume <= 100)) state.volume = 100;
 state.volume = Math.round(state.volume);
 state.muted = Boolean(state.muted);
+state.hideYoutube = Boolean(state.hideYoutube);
 // returning visitors who already picked a younger age in Settings don't need to be asked again
 if (saved.ageAsked === undefined && saved.maxAge >= 3 && saved.maxAge < 14) state.ageAsked = true;
 const subs = new Set();

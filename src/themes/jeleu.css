@@ -1,0 +1,110 @@
+/* =====================================================================================================
+   Jeleu · Emil Kowalski (design engineering, Apple design): every press answers at once (a quick squeeze,
+   then a soft springy release), menus open from the button that opened them, nothing animates for show.
+   Layout: on phones and tablets the menu is a bar at the bottom of the screen, like an app; the shelves are
+   grids of app icons inside rounded panels; a story page looks like an app's page in a store;
+   the player floats as an island above the menu.
+   ===================================================================================================== */
+[data-theme='jeleu'] {
+  --bg: #f2f2f7; --surface: #ffffff; --surface-2: #e8e8ef; --ink: #1c1c1e; --muted: #5d5d65; --line: #d6d6de;
+  --primary: #0062cc; --primary-ink: #ffffff; --accent: #ffcc00; --accent-ink: #1c1c1e; --focus: #0062cc;
+  --radius: 22px; --radius-sm: 14px; --btn-radius: 14px; --cover-radius: 22%;
+  --shadow: 0 1px 2px rgb(0 0 0 / 4%), 0 6px 16px rgb(0 0 0 / 6%); --shadow-hover: 0 2px 4px rgb(0 0 0 / 6%), 0 12px 28px rgb(0 0 0 / 12%);
+  --cover-bg: linear-gradient(160deg, #6fd3ff, #3a7bfd);
+  --font-head: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --ease-out: cubic-bezier(.23, 1, .32, 1); --ease-jelly: cubic-bezier(.34, 1.56, .64, 1);
+  --material: color-mix(in srgb, var(--surface) 84%, transparent);
+  --tab-h: 0px;
+}
+[data-dark][data-theme='jeleu'] {
+  --bg: #0b0b0d; --surface: #1c1c1e; --surface-2: #2c2c2e; --ink: #f2f2f7; --muted: #a3a3ab; --line: #3a3a3d;
+  --primary: #4da3ff; --primary-ink: #001a33; --accent: #ffd60a; --accent-ink: #1c1c1e; --focus: #4da3ff;
+  --shadow: 0 0 0 1px rgb(255 255 255 / 4%); --shadow-hover: 0 0 0 1px rgb(255 255 255 / 8%), 0 12px 28px rgb(0 0 0 / 60%);
+  --cover-bg: linear-gradient(160deg, #2b6fd6, #183f8a);
+}
+[data-theme='jeleu'] :is(h1, h2, h3) { font-weight: 800; letter-spacing: -0.02em; }
+/* a press squeezes at once and springs back softly */
+[data-theme='jeleu'] :is(.btn, .chip, .nav-link, .icon-btn, .main-play, .card-play, .fav-btn, .tag, .swatch) { transition: transform .5s var(--ease-jelly), background-color .2s ease, box-shadow .2s ease; }
+[data-theme='jeleu'] :is(.btn, .chip, .nav-link, .icon-btn, .main-play, .card-play, .fav-btn, .tag, .swatch):active { transform: scale(.93); transition-duration: .12s; transition-timing-function: var(--ease-out); }
+[data-theme='jeleu'] .card { transition: transform .5s var(--ease-jelly); }
+[data-theme='jeleu'] .card:hover { transform: none; box-shadow: none; }
+[data-theme='jeleu'] .card:active { transform: scale(.95); transition-duration: .12s; }
+/* the theme menu grows out of its button */
+[data-theme='jeleu'] .theme-pop { transform-origin: top right; transition: transform .2s var(--ease-out), opacity .2s var(--ease-out); }
+@starting-style { [data-theme='jeleu'] .theme-pop { transform: scale(.94); opacity: 0; } }
+[data-theme='jeleu'] .btn.ghost { border-color: transparent; background: var(--surface); box-shadow: var(--shadow); }
+[data-theme='jeleu'] .search { border: 0; background: var(--surface-2); box-shadow: none; border-radius: 12px; }
+[data-theme='jeleu'] .search:focus-within { box-shadow: 0 0 0 3px var(--focus); }
+[data-theme='jeleu'] .nav-link[aria-current='page'] { color: var(--primary); box-shadow: none; }
+/* phones and tablets: the menu is a bar at the bottom, with a label under each icon */
+@media (max-width: 899px) {
+  [data-theme='jeleu'] { --tab-h: calc(62px + env(safe-area-inset-bottom)); }
+  [data-theme='jeleu'] body { padding-bottom: var(--tab-h); }
+  [data-theme='jeleu'] body:has(.dock.open) { padding-bottom: calc(var(--dock-h) + var(--tab-h)); }
+  [data-theme='jeleu'] body:has(.dock.has-video) { padding-bottom: calc(var(--dock-h) + var(--tab-h) + 212px); }
+  [data-theme='jeleu'] .wordmark { display: block; }
+  [data-theme='jeleu'] .head-inner { justify-content: flex-start; padding-block: 10px 4px; }
+  [data-theme='jeleu'] .head-nav { position: fixed; z-index: 21; left: 0; right: 0; bottom: 0; gap: 0; padding: 3px 4px calc(3px + env(safe-area-inset-bottom)); background: var(--material); -webkit-backdrop-filter: saturate(1.8) blur(18px); backdrop-filter: saturate(1.8) blur(18px); border-top: 1px solid var(--line); }
+  [data-theme='jeleu'] .head-nav > * { flex: 1 1 0; min-width: 0; }
+  [data-theme='jeleu'] :is(.nav-link, .theme-menu > .icon-btn) { flex-direction: column; gap: 2px; width: 100%; height: auto; min-width: 0; min-height: 56px; padding: 4px 2px; border-radius: 14px; font-size: 11px; font-weight: 700; }
+  [data-theme='jeleu'] .nav-link:hover, [data-theme='jeleu'] .theme-menu > .icon-btn:hover { background: none; }
+  [data-theme='jeleu'] .nav-txt { position: static; width: auto; height: auto; max-width: 100%; clip: auto; overflow: hidden; text-overflow: ellipsis; }
+  [data-theme='jeleu'] .theme-menu { display: flex; }
+  [data-theme='jeleu'] .theme-pop { top: auto; bottom: calc(100% + 10px); right: 4px; transform-origin: bottom right; max-height: calc(100dvh - var(--tab-h) - 24px); }
+  [data-theme='jeleu'] .dock { bottom: var(--tab-h); }
+}
+@media (max-width: 359px) { [data-theme='jeleu'] .nav-txt { position: absolute; width: 1px; height: 1px; } }
+/* computers: the menu is a segmented control in a bar that stays on top */
+@media (min-width: 900px) {
+  [data-theme='jeleu'] .site-head { position: sticky; top: 0; z-index: 15; background: color-mix(in srgb, var(--bg) 82%, transparent); -webkit-backdrop-filter: saturate(1.8) blur(18px); backdrop-filter: saturate(1.8) blur(18px); }
+  [data-theme='jeleu'] .head-nav { background: var(--surface-2); padding: 4px; border-radius: 14px; gap: 2px; }
+  [data-theme='jeleu'] :is(.nav-link, .theme-menu > .icon-btn) { border-radius: 10px; }
+  [data-theme='jeleu'] .nav-link[aria-current='page'] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgb(0 0 0 / 14%); }
+  [data-theme='jeleu'] .filters { top: 84px; }
+}
+/* the welcome: a large title, shortcuts as tiles */
+[data-theme='jeleu'] .hero-inner { padding-block: 8px 26px; }
+[data-theme='jeleu'] .hero h1 { font-size: clamp(32px, 5vw, 54px); letter-spacing: -0.03em; }
+[data-theme='jeleu'] .hero-actions { flex-wrap: nowrap; }
+[data-theme='jeleu'] .hero-actions .btn, [data-theme='jeleu'] .hero-actions .btn.accent { flex: 1 1 0; min-width: 0; overflow-wrap: anywhere; flex-direction: column; gap: 4px; min-height: 78px; padding: 8px 6px; border-radius: 20px; white-space: normal; font-size: 15px; line-height: 1.15; text-align: center; }
+/* shelves: app icons inside rounded panels */
+[data-theme='jeleu'] .shelves { gap: 18px; }
+[data-theme='jeleu'] .shelves .shelf-section { background: var(--surface); border-radius: var(--radius); padding: 12px 14px 18px; box-shadow: var(--shadow); }
+[data-theme='jeleu'] .shelf-head { margin-bottom: 10px; }
+[data-theme='jeleu'] .shelf-head h2 { font-size: 22px; }
+[data-theme='jeleu'] .shelf { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: visible; margin-inline: 0; padding: 0; gap: 18px 14px; }
+@media (min-width: 400px) { [data-theme='jeleu'] .shelf { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px 12px; } }
+@media (min-width: 600px) { [data-theme='jeleu'] .shelf { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+@media (min-width: 960px) { [data-theme='jeleu'] .shelf { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 22px 18px; } }
+[data-theme='jeleu'] .shelves .shelf > :nth-child(n + 9) { display: none; }
+@media (max-width: 399px) { [data-theme='jeleu'] .shelves .shelf > :nth-child(n + 7) { display: none; } }
+@media (min-width: 600px) and (max-width: 959px) { [data-theme='jeleu'] .shelves .shelf > :nth-child(n + 9) { display: block; } [data-theme='jeleu'] .shelves .shelf > :nth-child(n + 13) { display: none; } }
+/* elsewhere (Browse, pages) the icons are a little bigger and keep their author line */
+[data-theme='jeleu'] :is(.shelf.grid, .results .shelf) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (min-width: 600px) { [data-theme='jeleu'] :is(.shelf.grid, .results .shelf) { grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); } }
+[data-theme='jeleu'] .card { background: none; box-shadow: none; border-radius: 0; container-type: inline-size; }
+[data-theme='jeleu'] .card .cover { border-radius: 22%; box-shadow: 0 4px 10px rgb(0 0 0 / 14%); }
+[data-theme='jeleu'] .card:hover .cover img { transform: none; }
+[data-theme='jeleu'] .card-body { padding: 7px 0 0; gap: 0; justify-items: center; text-align: center; overflow-wrap: anywhere; }
+[data-theme='jeleu'] .card-title { font-size: 13.5px; font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; overflow-wrap: anywhere; hyphens: auto; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+[data-theme='jeleu'] :is(.card-kind, .card-foot) { display: none; }
+[data-theme='jeleu'] .card-sub { font-size: 12px; line-height: 1.25; margin-top: 2px; }
+[data-theme='jeleu'] .shelves .card-sub { display: none; }
+[data-theme='jeleu'] .card .art-t:is(.art-t0, .art-t1, .art-t5) { bottom: auto; top: 8%; }
+[data-theme='jeleu'] .card-play { top: calc(100cqw - 30px); right: -4px; width: 34px; height: 34px; box-shadow: 0 0 0 3px var(--surface), 0 2px 6px rgb(0 0 0 / 25%); }
+[data-theme='jeleu'] .card-play .icon { width: 17px; height: 17px; }
+[data-theme='jeleu'] .card-play::after { content: ''; position: absolute; inset: -6px; }
+/* a story page is an app's page in a store: the icon on the left, the name next to it */
+[data-theme='jeleu'] .detail-hero { grid-template-columns: 112px minmax(0, 1fr); column-gap: 16px; row-gap: 10px; align-items: start; }
+[data-theme='jeleu'] .detail-text { display: contents; }
+[data-theme='jeleu'] .detail-hero > .cover { grid-row: 1 / span 3; width: 100%; border-radius: 22%; box-shadow: 0 8px 20px rgb(0 0 0 / 18%); }
+[data-theme='jeleu'] .detail-text > :not(.eyebrow, h1, .byline) { grid-column: 1 / -1; }
+/* on a phone the name line needs the whole width */
+@media (max-width: 599px) { [data-theme='jeleu'] .detail-text > .byline { grid-column: 1 / -1; } [data-theme='jeleu'] .detail-hero > .cover { grid-row: 1 / span 2; } }
+[data-theme='jeleu'] .detail-hero h1 { font-size: clamp(24px, 4vw, 40px); }
+@media (min-width: 760px) { [data-theme='jeleu'] .detail-hero { grid-template-columns: 180px minmax(0, 1fr); column-gap: 28px; } [data-theme='jeleu'] .detail-hero > .cover { width: 100%; } }
+[data-theme='jeleu'] .vrow .cover { border-radius: 22%; }
+/* the player floats as an island */
+[data-theme='jeleu'] .dock-bar { margin: 0 8px 8px; border: 0; border-radius: 24px; background: var(--material); -webkit-backdrop-filter: saturate(1.8) blur(18px); backdrop-filter: saturate(1.8) blur(18px); box-shadow: 0 10px 34px rgb(0 0 0 / 20%); padding-bottom: 8px; }
+[data-theme='jeleu'] .dock-vol { background: color-mix(in srgb, var(--surface-2) 72%, transparent); border-color: color-mix(in srgb, var(--ink) 14%, transparent); }
+@media (min-width: 900px) { [data-theme='jeleu'] .dock-bar { padding-bottom: calc(8px + env(safe-area-inset-bottom)); } }

@@ -167,6 +167,7 @@ for (const src of sources) {
 
 const inCol = new Map();
 for (const c of collections) {
+  if (!['disc', 'series'].includes(c.type)) err(`collection ${c.id}: type must be "disc" or "series" (got "${c.type}")`);
   if (!SRC.has(c.sourceId)) err(`collection ${c.id}: unknown sourceId`);
   for (const id of c.items) {
     if (!V.has(id)) err(`collection ${c.id}: unknown version "${id}"`);
