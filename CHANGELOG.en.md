@@ -2,6 +2,11 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.54.3] - 2026-12-13
+
+### Fixed
+- Author, actor, and director portraits from Wikimedia load again across both people pages and cast lists.
+
 ## [1.54.2] - 2026-12-13
 
 ### Changed

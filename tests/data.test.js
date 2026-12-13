@@ -219,7 +219,8 @@ test('data.js handles load errors, retries, hydration, Settings toggles, details
     assert.match(data.resized('https://eteatru.ro/pic.jpg', 180), /^https:\/\/wsrv\.nl\//);
     assert.equal(data.resized('https://example.com/pic.jpg', 180), 'https://example.com/pic.jpg');
     assert.equal(data.resized('not-a-url'), 'not-a-url');
-    assert.match(data.portrait('https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Pic.jpg/200px-Pic.jpg', 160), /\/320px-/);
+    assert.match(data.portrait('https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Pic.jpg/200px-Pic.jpg', 160), /\/330px-/);
+    assert.match(data.portrait('https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Pic.jpg/330px-Pic.jpg', 32), /\/120px-/);
     assert.equal(data.portrait('https://other.example/a.jpg', 160), 'https://other.example/a.jpg');
 
     assert.equal(data.cover(data.versionById.get('v1-yt')), null);

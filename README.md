@@ -11,14 +11,14 @@ Nu are conturi, reclame sau AI și nu găzduiește fișiere audio.
 <table>
   <tr>
     <td width="73%" valign="top">
-      <img src="docs/preview-desktop.webp" alt="Povesteca pe desktop — «Cei trei mușchetari» în tema 3D Radio cu lămpi" width="100%" />
+      <img src="docs/preview-desktop.webp" alt="Povesteca pe desktop — «Cei trei mușchetari» în tema 3D Teatru de umbre" width="100%" />
     </td>
     <td width="27%" valign="top">
       <img src="docs/preview-mobile.webp" alt="Povesteca pe mobil — «Povestea lui Harap-Alb» în tema 3D Ie" width="100%" />
     </td>
   </tr>
   <tr>
-    <td align="center"><sub>Desktop · „Cei trei mușchetari” (tema <em>Radio cu lămpi</em>)</sub></td>
+    <td align="center"><sub>Desktop · „Cei trei mușchetari” (tema <em>Teatru de umbre</em>)</sub></td>
     <td align="center"><sub>Mobil · „Povestea lui Harap-Alb” (tema <em>Ie</em>)</sub></td>
   </tr>
 </table>

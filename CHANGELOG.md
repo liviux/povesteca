@@ -2,6 +2,11 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.54.3] - 2026-12-13
+
+### Fixed
+- Fotografiile autorilor, actorilor și regizorilor de pe Wikimedia se încarcă din nou corect, atât pe paginile oamenilor, cât și în listele de distribuție.
+
 ## [1.54.2] - 2026-12-13
 
 ### Changed

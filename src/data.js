@@ -297,9 +297,11 @@ export function resized(url, size = 180, format = 'webp', fit = 'cover') {
   const px = Math.max(32, Math.round(size * 2));
   return `${PROXY}?url=${encodeURIComponent(url)}&w=${px}&h=${px}&fit=${fit}&output=${format}&q=80`;
 }
+const WIKI_STEPS = [20, 40, 60, 120, 250, 330, 500, 960, 1280];
 export function portrait(url, size = 160) {
   if (!url || !/wikimedia\.org\//i.test(url)) return url;
-  const px = Math.max(32, Math.round(size * 2));
+  const want = Math.max(32, Math.round(size * 2));
+  const px = WIKI_STEPS.find((w) => w >= want) || 330;
   return url.replace(/\/\d+px-/, `/${px}px-`);
 }
 function sourceCover(v) {
