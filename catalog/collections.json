@@ -283,7 +283,9 @@
     "code": "CS 068",
     "url": "https://www.discogs.com/release/13958766",
     "items": [
-      "la-brosteni-disc"
+      "la-brosteni-disc",
+      "domnul-goe-disc",
+      "hultanul-disc"
     ],
     "description": {
       "ro": "Disc Electrecord CS 068, cu 2 povești din arhiva radiofonică.",
@@ -381,7 +383,9 @@
     "items": [
       "mos-ion-roata-si-voda-cuza-disc",
       "amintiri-din-copilarie-fragment-disc",
-      "povestea-crocodilului-care-plangea-disc"
+      "povestea-crocodilului-care-plangea-disc",
+      "moartea-lui-castor-1980-disc",
+      "un-mic-erou-disc"
     ],
     "description": {
       "ro": "Disc Electrecord CS 043, cu 3 povești din arhiva radiofonică.",
@@ -545,7 +549,9 @@
     "url": "https://www.discogs.com/release/25039795",
     "items": [
       "printul-disc",
-      "floarea-disc"
+      "floarea-disc",
+      "calul-si-calaretul-disc",
+      "pe-o-stanca-neagra-radio"
     ],
     "description": {
       "ro": "Disc Electrecord EXE 01252, cu 2 povești din arhiva radiofonică.",
@@ -562,7 +568,8 @@
     "items": [
       "capra-cu-trei-iezi-disc-2",
       "ratusca-cea-urata-disc",
-      "alba-ca-zapada-disc-2"
+      "alba-ca-zapada-disc-2",
+      "fluierul-fermecat-disc"
     ],
     "description": {
       "ro": "Disc Electrecord CS 040, cu 4 povești din arhiva radiofonică.",
@@ -935,7 +942,9 @@
     "code": "CS 042",
     "url": "https://www.discogs.com/release/6891418",
     "items": [
-      "la-scaldat-disc"
+      "la-scaldat-disc",
+      "puiul-valeria-seciu-archive",
+      "stejarul-din-borzesti-disc"
     ],
     "description": {
       "ro": "Disc Electrecord CS 042, cu 2 povești din arhiva radiofonică.",
@@ -951,7 +960,8 @@
     "url": "https://www.discogs.com/release/10172966",
     "items": [
       "caciulita-disc",
-      "bucle-de-aur-disc"
+      "bucle-de-aur-disc",
+      "cei-sapte-armasari-arhiva"
     ],
     "description": {
       "ro": "Disc Electrecord EXE 03547, cu 2 povești din arhiva radiofonică.",
@@ -3112,7 +3122,10 @@
       "misiunile-itsy-bitsy-lama-fata-lui-lamar-itsy",
       "misiunile-itsy-bitsy-corpul-meteoric-itsy",
       "misiunile-itsy-bitsy-exterminatorul-de-planete-itsy",
-      "misiunile-itsy-bitsy-sombrozaurul-itsy"
+      "misiunile-itsy-bitsy-sombrozaurul-itsy",
+      "misiunile-itsy-bitsy-dorinta-lui-zimitot-itsy",
+      "misiunile-itsy-bitsy-bombrina-itsy",
+      "misiunile-itsy-bitsy-bitar-itsy"
     ],
     "description": {
       "ro": "Serial radiofonic modern de aventuri pe roluri, cu efecte sonore și umor, realizat de Itsy Bitsy FM.",
@@ -3197,7 +3210,8 @@
       "regele-poftila-si-podul-de-sfoara-afostodata",
       "printesa-verdeata-si-gradina-curcubeu-afostodata",
       "curcubeul-pofticios-afostodata",
-      "fermierul-harnic-si-samanta-cu-puteri-magice-afostodata"
+      "fermierul-harnic-si-samanta-cu-puteri-magice-afostodata",
+      "calatoria-lui-picurel-cel-voinicel-afostodata"
     ],
     "description": {
       "ro": "Cinci povești jucăușe cu Regele Poftilă, Prințesa Verdeață, Picurel cel Voinicel și Fermierul Harnic, despre apă, legume, fructe și obiceiuri sănătoase.",
@@ -3451,7 +3465,9 @@
     "items": [
       "secretul-micilor-gradinari-partea-1-tic",
       "secretul-micilor-gradinari-partea-2-tic",
-      "barnabe-vindeca-planeta-tic"
+      "barnabe-vindeca-planeta-tic",
+      "planeta-e-casa-noastra-ema-si-eric-recicleaza-tic",
+      "ema-si-eric-au-grija-de-natura-tic"
     ],
     "description": {
       "ro": "Povești despre grădinărit, reciclare și grija față de natură din seria „Colecția pentru micii ecologiști” a Teatrului Ion Creangă.",
@@ -3706,7 +3722,8 @@
       "o-aripa-de-ajutor-acs",
       "arborele-lui-pippin-acs",
       "o-scoala-o-gradina-o-prietenie-acs",
-      "lista-lui-pippin-acs"
+      "lista-lui-pippin-acs",
+      "pippin-cauta-frumosul-acs"
     ],
     "description": {
       "ro": "Poveștile audio cu Pippin, pițigoiul curios, scrise de Laura Hangiu și jucate pe roluri, din proiectele Art Conservation Support care îi împrietenesc pe copii cu patrimoniul cultural. Sunt în ordinea în care au apărut, între 2020 și 2023.",
@@ -3754,7 +3771,9 @@
       "apolodor-rm",
       "mica-vrajitoare-rm",
       "degetica-craita-florilor-rm",
-      "cartea-junglei-mowgli-rm"
+      "cartea-junglei-mowgli-rm",
+      "inca-o-zi-craciunul-de-ar-mai-fi-rm",
+      "amintiri-din-copilarie-rm-1987"
     ],
     "description": {
       "ro": "25 de spectacole de teatru radiofonic pentru copii din „Teatru la microfon” al Radio Moldova, înregistrate între 1972 și 2019, de la „Amintiri din copilărie” la „Micul Prinț”. Ordinea e cea de pe pagina emisiunii, cu cele trei părți din „Tom Sawyer” puse la rând.",
@@ -3890,7 +3909,11 @@
       "poveste-de-craciun-holbrook-baia-mare",
       "polul-nord-sorescu-baia-mare",
       "atelierul-de-jucarii-al-lui-mos-craciun-baia-mare",
-      "mickey-mouse-si-corespondenta-de-craciun-baia-mare"
+      "mickey-mouse-si-corespondenta-de-craciun-baia-mare",
+      "povestea-fulgului-de-nea-banciu-baia-mare",
+      "povestea-lui-mos-craciun-baia-mare",
+      "poveste-de-craciun-baia-mare",
+      "povestea-lui-mos-nicolae-baia-mare"
     ],
     "description": {
       "ro": "Povești de iarnă spuse de actorii secției Păpuși a Teatrului Municipal Baia Mare, în decembrie 2020.",
@@ -4050,6 +4073,387 @@
     "description": {
       "ro": "Basme clasice și povești din folclorul lumii adaptate de Sanda Socoliuc și citite de Ion Caramitru, Mariana Mihuț și Victor Rebengiuc, în regia lui Vasile Manta.",
       "en": "Classic fairy tales and world folktales adapted by Sanda Socoliuc and read by Ion Caramitru, Mariana Mihuț, and Victor Rebengiuc, directed by Vasile Manta."
+    }
+  },
+  {
+    "id": "seria-tulnicele-iancului",
+    "title": "Tulnicele Iancului (1983, 6 episoade)",
+    "type": "series",
+    "sourceId": "yt-teatru-radiofonic",
+    "url": "https://www.youtube.com/@teatruradiofonic6362",
+    "items": [
+      "tulnicele-iancului-ep-1-1983",
+      "tulnicele-iancului-ep-2-1983",
+      "tulnicele-iancului-ep-3-1983",
+      "tulnicele-iancului-ep-4-1983",
+      "tulnicele-iancului-ep-5-1983",
+      "tulnicele-iancului-ep-6-1983"
+    ],
+    "description": {
+      "ro": "Seria istorică în 6 episoade de Dominic Stanca, în regia Soranei Coroamă-Stanca, cu Radu Beligan în rolul tribunului Avram Iancu (Teatrul Național Radiofonic, 1983).",
+      "en": "Dominic Stanca’s six-episode historical radio series directed by Sorana Coroamă-Stanca, starring Radu Beligan as Avram Iancu (Romanian National Radio Theatre, 1983)."
+    }
+  },
+  {
+    "id": "seria-zana-zorilor-povesti-alese",
+    "title": "Zâna Zorilor (Povești alese, 6 părți)",
+    "type": "series",
+    "sourceId": "povesti-alese",
+    "url": "https://www.youtube.com/@mihaiamarie7370",
+    "items": [
+      "zana-zorilor-partea-1-povesti-alese",
+      "zana-zorilor-partea-2-povesti-alese",
+      "zana-zorilor-partea-3-povesti-alese",
+      "zana-zorilor-partea-4-povesti-alese",
+      "zana-zorilor-partea-5-povesti-alese",
+      "zana-zorilor-partea-6-povesti-alese"
+    ],
+    "description": {
+      "ro": "Basmul integral „Zâna Zorilor” de Ioan Slavici în 6 părți, în lectura actorului Mihai Amarie.",
+      "en": "Ioan Slavici’s complete fairy tale “Zâna Zorilor” in 6 parts, narrated by actor Mihai Amarie."
+    }
+  },
+  {
+    "id": "seria-neghinita-povesti-alese",
+    "title": "Neghiniță (Povești alese, 3 părți)",
+    "type": "series",
+    "sourceId": "povesti-alese",
+    "url": "https://www.youtube.com/@mihaiamarie7370",
+    "items": [
+      "neghinita-partea-1-povesti-alese",
+      "neghinita-partea-2-povesti-alese",
+      "neghinita-partea-3-povesti-alese"
+    ],
+    "description": {
+      "ro": "Povestea „Neghiniță” de Barbu Ștefănescu Delavrancea în 3 părți, în lectura actorului Mihai Amarie.",
+      "en": "Barbu Ștefănescu Delavrancea’s “Neghiniță” in 3 parts, narrated by actor Mihai Amarie."
+    }
+  },
+  {
+    "id": "seria-amintiri-din-copilarie-povesti-alese",
+    "title": "Amintiri din copilărie (Povești alese, 3 părți)",
+    "type": "series",
+    "sourceId": "povesti-alese",
+    "url": "https://www.youtube.com/@mihaiamarie7370",
+    "items": [
+      "amintiri-din-copilarie-partea-1-povesti-alese",
+      "amintiri-din-copilarie-partea-2-povesti-alese",
+      "amintiri-din-copilarie-partea-3-4-povesti-alese"
+    ],
+    "description": {
+      "ro": "Lectura integrală a „Amintirilor din copilărie” de Ion Creangă în 3 părți, realizată de Mihai Amarie.",
+      "en": "Mihai Amarie’s complete 3-part reading of Ion Creangă’s “Childhood Memories”."
+    }
+  },
+  {
+    "id": "seria-stop-arsuri-oameni-mici",
+    "title": "Campania STOP ARSURI (Oameni mici și mari)",
+    "type": "series",
+    "sourceId": "oameni-mici-si-mari",
+    "url": "https://podcasters.spotify.com/pod/show/oamenimicisimari",
+    "items": [
+      "balaurii-din-bucatarie-oameni-mici",
+      "aniversare-cu-scantei-oameni-mici",
+      "aspiratorul-imaginar-oameni-mici"
+    ],
+    "description": {
+      "ro": "Trei povești despre prevenirea arsurilor și siguranța celor mici acasă, scrise de Adriana Ștefan și spuse de actori ai seriei „Oameni mici și mari” (2024).",
+      "en": "Three children’s stories about preventing burns and staying safe at home, written by Adriana Ștefan and performed by actors of “Oameni mici și mari” (2024)."
+    }
+  },
+  {
+    "id": "seria-winnie-ursuletul-oancea",
+    "title": "Winnie Ursulețul (Damian Victor Oancea, 10 capitole)",
+    "type": "series",
+    "sourceId": "cutiuta-cu-povesti",
+    "url": "https://www.youtube.com/@povestiascultatoare5048",
+    "items": [
+      "winnie-ursuletul-cap-1-oancea",
+      "winnie-ursuletul-cap-2-oancea",
+      "winnie-ursuletul-cap-3-oancea",
+      "winnie-ursuletul-cap-4-oancea",
+      "winnie-ursuletul-cap-5-oancea",
+      "winnie-ursuletul-cap-6-oancea",
+      "winnie-ursuletul-cap-7-oancea",
+      "winnie-ursuletul-cap-8-oancea",
+      "winnie-ursuletul-cap-9-oancea",
+      "winnie-ursuletul-cap-10-oancea"
+    ],
+    "description": {
+      "ro": "Romanul clasic al lui A. A. Milne în traducerea Zoei Dumitrescu-Bușulenga, citit integral în 10 capitole de Damian Victor Oancea (2024).",
+      "en": "A. A. Milne’s classic Winnie-the-Pooh read in Romanian in 10 chapters by Damian Victor Oancea (2024)."
+    }
+  },
+  {
+    "id": "seria-ninigra-si-aligru-oancea",
+    "title": "Ninigra și Aligru (Damian Victor Oancea, 11 capitole)",
+    "type": "series",
+    "sourceId": "cutiuta-cu-povesti",
+    "url": "https://www.youtube.com/@povestiascultatoare5048",
+    "items": [
+      "ninigra-si-aligru-cap-1-oancea",
+      "ninigra-si-aligru-cap-2-oancea",
+      "ninigra-si-aligru-cap-3-oancea",
+      "ninigra-si-aligru-cap-4-oancea",
+      "ninigra-si-aligru-cap-5-oancea",
+      "ninigra-si-aligru-cap-6-oancea",
+      "ninigra-si-aligru-cap-7-oancea",
+      "ninigra-si-aligru-cap-8-oancea",
+      "ninigra-si-aligru-cap-9-oancea",
+      "ninigra-si-aligru-cap-10-oancea",
+      "ninigra-si-aligru-cap-11-oancea"
+    ],
+    "description": {
+      "ro": "Povestea în versuri a Ninei Cassian despre cei doi pui de tigru, citită integral în 11 capitole de Damian Victor Oancea (2020).",
+      "en": "Nina Cassian’s rhyming tale of two tiger cubs read in 11 chapters by Damian Victor Oancea (2020)."
+    }
+  },
+  {
+    "id": "seria-pettson-si-findus-oancea",
+    "title": "Pettson și Findus (Damian Victor Oancea)",
+    "type": "series",
+    "sourceId": "cutiuta-cu-povesti",
+    "url": "https://www.youtube.com/@povestiascultatoare5048",
+    "items": [
+      "cocosul-lui-pettson-oancea",
+      "findus-se-muta-oancea",
+      "tortul-de-clatite-oancea",
+      "vanatoarea-de-vulpi-oancea",
+      "pettson-pleaca-in-excursie-cu-cortul-oancea"
+    ],
+    "description": {
+      "ro": "Cinci povești cu moș Pettson și motanul Findus de Sven Nordqvist, citite de Damian Victor Oancea (2021).",
+      "en": "Five stories from Sven Nordqvist’s Pettson and Findus series read in Romanian by Damian Victor Oancea (2021)."
+    }
+  },
+  {
+    "id": "seria-pruncul-nazdravan-oancea",
+    "title": "Pruncul năzdrăvan (Vladimir Colin, 2 părți)",
+    "type": "series",
+    "sourceId": "cutiuta-cu-povesti",
+    "url": "https://www.youtube.com/@povestiascultatoare5048",
+    "items": [
+      "pruncul-nazdravan-partea-1-oancea",
+      "pruncul-nazdravan-partea-2-oancea"
+    ],
+    "description": {
+      "ro": "Basmul „Pruncul năzdrăvan” din volumul „Basmele Omului” de Vladimir Colin, în două părți citite de Damian Victor Oancea (2020).",
+      "en": "Vladimir Colin’s fairy tale “The Wondrous Child” read in two parts by Damian Victor Oancea (2020)."
+    }
+  },
+  {
+    "id": "seria-mustatile-fara-pereche-oancea",
+    "title": "Mustățile fără pereche (Vladimir Colin, 3 părți)",
+    "type": "series",
+    "sourceId": "cutiuta-cu-povesti",
+    "url": "https://www.youtube.com/@povestiascultatoare5048",
+    "items": [
+      "mustatile-fara-pereche-partea-1-oancea",
+      "mustatile-fara-pereche-partea-2-oancea",
+      "mustatile-fara-pereche-partea-3-oancea"
+    ],
+    "description": {
+      "ro": "Basmul „Mustățile fără pereche” din „Basmele Omului” de Vladimir Colin, în trei părți citite de Damian Victor Oancea (2020).",
+      "en": "Vladimir Colin’s fairy tale “The Matchless Mustaches” read in three parts by Damian Victor Oancea (2020)."
+    }
+  },
+  {
+    "id": "seria-unde-fugim-de-acasa-oancea",
+    "title": "Unde fugim de-acasă (Marin Sorescu, Damian Victor Oancea)",
+    "type": "series",
+    "sourceId": "cutiuta-cu-povesti",
+    "url": "https://www.youtube.com/@povestiascultatoare5048",
+    "items": [
+      "la-ce-latra-grivei-oancea",
+      "muntele-cel-hodoronc-tronc-oancea",
+      "scamatorii-scamatorii-scamatorii-oancea",
+      "marea-o-apa-folositoare-oancea",
+      "gradina-zoologica-oancea"
+    ],
+    "description": {
+      "ro": "Cinci texte jucăușe din volumul „Unde fugim de-acasă” de Marin Sorescu, citite de Damian Victor Oancea (2020).",
+      "en": "Five playful pieces from Marin Sorescu’s “Where Should We Run Away From Home?” read by Damian Victor Oancea (2020)."
+    }
+  },
+  {
+    "id": "seria-basmele-popoarelor-asiei-oancea",
+    "title": "Basmele popoarelor Asiei (Damian Victor Oancea)",
+    "type": "series",
+    "sourceId": "cutiuta-cu-povesti",
+    "url": "https://www.youtube.com/@povestiascultatoare5048",
+    "items": [
+      "povestea-prietenului-rau-oancea",
+      "tun-zi-lunga-oancea",
+      "soricelul-care-a-fost-pisica-dulau-si-tigru-oancea",
+      "soarecii-laudarosi-oancea",
+      "basmaua-cersetorului-oancea",
+      "prostii-invatati-oancea"
+    ],
+    "description": {
+      "ro": "Șase basme și pilde populare din Asia, citite de Damian Victor Oancea în seria „Povești ascultătoare” (2020–2021).",
+      "en": "Six traditional Asian folk tales read in Romanian by Damian Victor Oancea (2020–2021)."
+    }
+  },
+  {
+    "id": "seria-itsy-bitsy-povesti-de-pe-strada-mea",
+    "title": "Itsy Bitsy FM – Povești de pe strada mea",
+    "type": "series",
+    "sourceId": "yt-itsy-bitsy",
+    "url": "https://rss.com/podcasts/povesti-de-pe-strada-mea",
+    "items": [
+      "excursia-prin-padure-itsy-bitsy",
+      "animalul-preferat-itsy-bitsy",
+      "copacul-itsy-bitsy",
+      "premiul-surpriza-itsy-bitsy",
+      "orice-banut-conteaza-itsy-bitsy",
+      "bomboana-itsy-bitsy",
+      "castelul-de-nisip-itsy-bitsy",
+      "gaza-preferata-itsy-bitsy",
+      "cea-mai-frumoasa-jucarie-itsy-bitsy",
+      "castigatorul-primeste-tot-itsy-bitsy",
+      "anotimpul-preferat-itsy-bitsy",
+      "capra-cu-trei-lei-itsy-bitsy",
+      "creatie-ca-a-mea-nu-mai-face-nimenea-itsy-bitsy",
+      "eu-si-ceilalti-itsy-bitsy",
+      "cel-mai-bun-fruct-itsy-bitsy",
+      "la-bunica-itsy-bitsy",
+      "ziua-cadourilor-itsy-bitsy",
+      "portocala-itsy-bitsy",
+      "sculptorii-si-statuile-itsy-bitsy",
+      "calatoria-fantastica-in-tara-unde-toate-sunt-invers-itsy-bitsy",
+      "fructul-cel-mai-murdar-itsy-bitsy",
+      "un-nou-prieten-strada-itsy-bitsy"
+    ],
+    "description": {
+      "ro": "Povești scurte din viața de zi cu zi a lui Andrei și a Sofiei, scrise de Leon Magdan și difuzate la Itsy Bitsy FM.",
+      "en": "Short everyday stories starring Andrei and Sofia, written by Leon Magdan and broadcast on Itsy Bitsy FM."
+    }
+  },
+  {
+    "id": "seria-itsy-bitsy-povesti-terapeutice",
+    "title": "Itsy Bitsy FM – Povești terapeutice",
+    "type": "series",
+    "sourceId": "yt-itsy-bitsy",
+    "url": "https://rss.com/podcasts/povesti-terapeutice-de-adriana-mitu",
+    "items": [
+      "gorgaroi-itsy",
+      "melcul-mel-itsy",
+      "maimutica-minda-itsy",
+      "bursucel-itsy",
+      "porumbelul-adriana-mitu-itsy",
+      "veverita-aiurita-itsy",
+      "brumarel-itsy",
+      "miruna-si-cei-doi-spiridusi-itsy",
+      "liliacul-lili-itsy",
+      "povestea-iepurasului-timi-itsy",
+      "povestea-tincutei-itsy",
+      "danut-adriana-mitu-itsy"
+    ],
+    "description": {
+      "ro": "Povești terapeutice despre emoții, curaj și prietenie, scrise de psihologul Adriana Mitu și difuzate la Itsy Bitsy FM.",
+      "en": "Therapeutic stories about feelings, courage, and friendship written by psychologist Adriana Mitu and broadcast on Itsy Bitsy FM."
+    }
+  },
+  {
+    "id": "disc-exe-01426",
+    "title": "Prințul fericit / Un prieten adevărat",
+    "type": "disc",
+    "sourceId": "arhiva-discuri-electrecord",
+    "code": "EXE 01426",
+    "url": "https://www.discogs.com/release/9001900",
+    "items": [
+      "printul-fericit-radio",
+      "prietenul-devotat-arhiva"
+    ],
+    "description": {
+      "ro": "Disc Electrecord EXE 01426 cu dramatizările după Oscar Wilde.",
+      "en": "Electrecord record EXE 01426 featuring the Oscar Wilde radio dramatizations."
+    }
+  },
+  {
+    "id": "disc-exe-01778",
+    "title": "Frumoasa Asenel / Vârtelnița fermecată",
+    "type": "disc",
+    "sourceId": "arhiva-discuri-electrecord",
+    "code": "EXE 01778",
+    "url": "https://www.discogs.com/release/3529415",
+    "items": [
+      "frumoasa-asenel-arhiva",
+      "vartelnita-fermecata-disc"
+    ],
+    "description": {
+      "ro": "Disc Electrecord EXE 01778 cu basme dramatizate.",
+      "en": "Electrecord record EXE 01778 featuring dramatized fairy tales."
+    }
+  },
+  {
+    "id": "disc-exe-03545",
+    "title": "Taina celor trei feciori / Fântâna uitată",
+    "type": "disc",
+    "sourceId": "arhiva-discuri-electrecord",
+    "code": "EXE 03545",
+    "url": "https://www.discogs.com/release/14440956",
+    "items": [
+      "taina-celor-trei-feciori-disc",
+      "fantana-uitata-arhiva"
+    ],
+    "description": {
+      "ro": "Disc Electrecord EXE 03545 cu dramatizări după Dan Văiteanu.",
+      "en": "Electrecord record EXE 03545 featuring dramatizations after Dan Văiteanu."
+    }
+  },
+  {
+    "id": "disc-cs-0149",
+    "title": "Legende istorice",
+    "type": "disc",
+    "sourceId": "arhiva-discuri-electrecord",
+    "code": "CS 0149",
+    "url": "https://www.discogs.com/release/10940096",
+    "items": [
+      "movila-lui-burcel-disc",
+      "fata-de-la-cozia-disc"
+    ],
+    "description": {
+      "ro": "Disc Electrecord CS 0149 cu legende istorice românești.",
+      "en": "Electrecord record CS 0149 featuring Romanian historical legends."
+    }
+  },
+  {
+    "id": "seria-povestile-seherezadei",
+    "title": "1001 de nopți – Poveștile Șeherezadei",
+    "type": "series",
+    "sourceId": "arhiva-maia-martin",
+    "items": [
+      "povestea-celor-trei-seici-arhiva",
+      "povestea-pescarului-1001-nopti-arhiva",
+      "povestea-pestilor-1001-nopti-latimp",
+      "povestea-hamalului-1001-nopti-arhiva",
+      "povestea-fecioarelor-arhiva"
+    ],
+    "description": {
+      "ro": "Seria de dramatizări radiofonice „Poveștile Șeherezadei”, adaptare de Costin David în regia lui Mihai Lungeanu.",
+      "en": "Radio drama series \"Tales of Scheherazade\", adapted by Costin David and directed by Mihai Lungeanu."
+    }
+  },
+  {
+    "id": "povesti-cu-zuppy-si-zupzup",
+    "title": "Povești cu Zuppy și Zupzup",
+    "type": "series",
+    "sourceId": "radio-moldova",
+    "url": "https://zuper.md",
+    "items": [
+      "in-cautarea-craiesei-zapezii-zuppy-zuper",
+      "martisoare-pentru-cei-dragi-zuppy-zuper",
+      "zana-primaverii-zuppy-zuper",
+      "prietenii-pasarilor-zuppy-zuper",
+      "ce-mananca-pasarile-zuppy-zuper",
+      "forfota-de-paste-zuppy-zuper",
+      "targul-de-vechituri-zuppy-zuper",
+      "picnic-cu-peripetii-zuppy-zuper"
+    ],
+    "description": {
+      "ro": "Aventurile scurte ale prietenilor Zuppy și Zupzup din emisiunea pentru copii de la Zuper / Radio Moldova.",
+      "en": "Short radio adventures of friends Zuppy and Zupzup from the children’s series on Zuper / Radio Moldova."
     }
   }
 ]

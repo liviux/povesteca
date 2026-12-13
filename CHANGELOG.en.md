@@ -2,6 +2,15 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.51.0] - 2026-12-13
+
+### Added
+- **New stories:** 250 new stories and 313 new recordings from the catalogue's existing sources, including adventure novels and radio plays for ages 11–14 (such as *Omul cu masca de fier*, *Războiul lumilor*, *Omul invizibil*, *Un dac la Roma*, *Un yankeu la curtea regelui Arthur*, *Bătrânul și marea*, *Neamul Șoimăreștilor*, *Winnie Ursulețul*, and *Călătoria lui Orfeu*), along with 20 new collections and series.
+
+### Changed
+- Raised the catalogue's age ceiling from 10 to 14, updated the Settings and first-visit age pickers to cover ages 3 to 14, and updated the About page.
+- Added 340 alternative playback links (direct audio, YouTube, and Internet Archive) to existing recordings, updated age estimates where audio review found a higher suitable age, and added Wikipedia links, Goodreads links, and freely licensed portraits for new authors, cast, directors, and books.
+
 ## [1.50.2] - 2026-12-06
 
 ### Fixed

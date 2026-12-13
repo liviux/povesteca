@@ -2,7 +2,7 @@
 
 **Ascultă pe [povesteca.top](https://povesteca.top/)**
 
-**3522 de povești, 4199 de înregistrări, 44 de surse și 110 colecții**
+**3772 de povești, 4512 înregistrări, 44 de surse și 130 de colecții**
 
 Povesteca e o bibliotecă de povești audio de calitate în limba română: teatru radiofonic și alte povești jucate de actori, cu regie, muzică sau efecte sonore. Le adună de pe Internet Archive, YouTube și alte surse publice și le poți asculta direct în pagină.
 
@@ -10,9 +10,9 @@ Nu are conturi, reclame sau AI și nu găzduiește fișiere audio.
 
 ## Ce fel de povești găsești
 
-Doar producții făcute ca să fie ascultate: teatru radiofonic, discuri de povești cu actori, muzică și efecte, povești spuse de un actor. Lecturile cu voce sintetică și canalele care urcă în masă înregistrări de proveniență neclară nu intră în catalog. Toate poveștile sunt în limba română, au cel puțin 3 minute, sunt potrivite pentru copii de până la 10 ani și fără povești cu subiect religios.
+Doar producții făcute ca să fie ascultate: teatru radiofonic, discuri de povești cu actori, muzică și efecte, povești spuse de un actor. Lecturile cu voce sintetică și canalele care urcă în masă înregistrări de proveniență neclară nu intră în catalog. Toate poveștile sunt în limba română, au cel puțin 3 minute, sunt potrivite pentru copii de până la 14 ani și fără povești cu subiect religios.
 
-Acum sunt 3522 de povești și 4199 de înregistrări, grupate în 110 colecții, din 44 de surse gratuite:
+Acum sunt 3772 de povești și 4512 înregistrări, grupate în 130 de colecții, din 44 de surse gratuite:
 
 - [Discuri Electrecord digitizate](https://archive.org/details/romanianvinyl) (Internet Archive). Pentru fiecare disc, regia, distribuția, muzica și anul sunt luate de pe disc.
 - [Biblioteca Maia Martin](https://archive.org/details/bibliotecamaiamartin) (Internet Archive)

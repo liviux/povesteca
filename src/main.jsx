@@ -36,6 +36,9 @@ const needsDetails = (path, query) =>
   /^\/(poveste|inregistrare|persoana|autor|ale-mele|colectie)(\/|$)/.test(path) ||
   /^\/explorare(\/|$)/.test(path) || /[?&]q=./.test(query);
 
+const MAX_AGE = 14;
+const AGES = [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14];
+
 // Settings: language, the oldest age to show, theme. Kept in the browser like the rest.
 function Settings() {
   const s = useStore();
@@ -48,11 +51,11 @@ function Settings() {
     document.addEventListener('click', close); addEventListener('keydown', esc);
     return () => { document.removeEventListener('click', close); removeEventListener('keydown', esc); };
   }, [open]);
-  const label = s.maxAge < 10 ? `${t.settings} · ${t.maxAgeOn(s.maxAge)}` : t.settings;
+  const label = s.maxAge < MAX_AGE ? `${t.settings} · ${t.maxAgeOn(s.maxAge)}` : t.settings;
   return (
     <div class="theme-menu">
       <button type="button" class="icon-btn" aria-expanded={open} aria-haspopup="true" aria-label={label} title={label} onClick={() => setOpen(!open)}>
-        <span class="gear"><Icon n="gear" />{s.maxAge < 10 && <b class="age-badge" aria-hidden="true">{s.maxAge}</b>}</span>
+        <span class="gear"><Icon n="gear" />{s.maxAge < MAX_AGE && <b class="age-badge" aria-hidden="true">{s.maxAge}</b>}</span>
         <span class="nav-txt">{t.settings}</span>
       </button>
       {open && (
@@ -67,7 +70,7 @@ function Settings() {
           <div class="set-group" role="group" aria-labelledby="set-age"><p class="set-label" id="set-age">{t.maxAge}</p>
             <p class="set-hint" id="age-hint" aria-live="polite">{versions.length < allVersions.length ? t.maxAgeHides(t.nStories(allStories.length - stories.length), t.nRec(allVersions.length - versions.length)) : t.maxAgeHint}</p>
             <div class="chips age-chips" aria-describedby="age-hint">
-              {[3, 4, 5, 6, 7, 8, 9, 10].map((n) => (
+              {AGES.map((n) => (
                 <button type="button" class="chip" aria-pressed={s.maxAge === n} aria-label={t.ageOpt(n)} onClick={() => setMaxAge(n)}>{n}</button>
               ))}
             </div>
@@ -121,7 +124,7 @@ function AgeGate() {
         <h2 id="age-gate-h" class="age-gate-title">{t.ageGateH}</h2>
         <p class="age-gate-desc" id="age-gate-desc">{t.ageGateDesc}</p>
         <div class="age-gate-grid" role="group" aria-label={t.maxAge} aria-describedby="age-gate-status">
-          {[3, 4, 5, 6, 7, 8, 9, 10].map((n) => (
+          {AGES.map((n) => (
             <button type="button" class="chip" aria-pressed={picked === n} aria-label={t.ageOpt(n)} onClick={() => setPicked(n)}>{n}</button>
           ))}
         </div>

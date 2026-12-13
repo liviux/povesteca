@@ -82,8 +82,8 @@ for (const v of versions) {
   if (v.estimated != null && !Array.isArray(v.estimated)) err(`${at}: estimated must be an array`);
   for (const e of Array.isArray(v.estimated) ? v.estimated : []) if (!ENUM.estimated.includes(e)) err(`${at}: estimated "${e}"`);
   if (moods.length && !v.estimated?.includes('moods')) err(`${at}: mood judgements must be marked estimated`);
-  // the catalog is for children up to 10 (AGENTS.md)
-  if (v.age != null && !(Number.isInteger(v.age) && v.age >= 0 && v.age <= 10)) err(`${at}: age must be 0-10`);
+  // the catalog is for children up to 14 (AGENTS.md)
+  if (v.age != null && !(Number.isInteger(v.age) && v.age >= 0 && v.age <= 14)) err(`${at}: age must be 0-14`);
   if (v.quality != null && !(Number.isInteger(v.quality) && v.quality >= 1 && v.quality <= 5)) err(`${at}: quality must be 1-5`);
   if (v.start != null && v.end != null && v.end <= v.start) err(`${at}: end before start`);
   if ('cover' in v && v.cover !== false && (typeof v.cover !== 'string' || !/^https?:\/\//.test(v.cover))) err(`${at}: cover can only be false or an image URL`);

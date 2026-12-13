@@ -1,5 +1,16 @@
 {
  "people": {
+  "A. A. Milne": {
+   "wikidata": "Q207036",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/A_a_milne.jpg/330px-A_a_milne.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:A_a_milne.jpg",
+    "license": "Public domain",
+    "by": "This image is available from the United States Library of Congress 's Prints and Photographs division under the digital "
+   },
+   "wikipedia": "https://en.wikipedia.org/wiki/A._A._Milne",
+   "goodreads": "https://www.goodreads.com/author/show/81466"
+  },
   "A. N. Tolstoi": {
    "wikidata": "Q192279",
    "photo": {
@@ -67,6 +78,16 @@
     "by": "Viața Studențească magazine from November 8, 1977 (No. 36, year XXI), available at Digiteca Arcanum . This is a cropped "
    },
    "wikipedia": "https://ro.wikipedia.org/wiki/Adrian_Pintea"
+  },
+  "Adriana Șchiopu": {
+   "wikidata": "Q12720050",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Adriana_%C8%98chiopu.01.jpg/330px-Adriana_%C8%98chiopu.01.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Adriana_%C8%98chiopu.01.jpg",
+    "license": "Public domain",
+    "by": "Amfiteatru magazine from December 1, 1980 (No. 6, year XV), available at Digiteca Arcanum . This is a cropped version of"
+   },
+   "wikipedia": "https://ro.wikipedia.org/wiki/Adriana_%C8%98chiopu"
   },
   "Adriana Ștefan": {
    "goodreads": "https://www.goodreads.com/author/show/22354727"
@@ -250,6 +271,10 @@
    },
    "wikipedia": "https://ro.wikipedia.org/wiki/Alexandru_Repan"
   },
+  "Alexandru Vasiliu": {
+   "wikidata": "Q97191149",
+   "wikipedia": "https://ro.wikipedia.org/wiki/Alexandru_Vasiliu_(folclorist)"
+  },
   "Alina Chivulescu": {
    "wikidata": "Q20430958",
    "wikipedia": "https://ro.wikipedia.org/wiki/Alina_Chivulescu"
@@ -394,6 +419,10 @@
    "wikidata": "Q64737843",
    "goodreads": "https://www.goodreads.com/author/show/5752467"
   },
+  "Andreea Bibiri": {
+   "wikidata": "Q12720640",
+   "wikipedia": "https://ro.wikipedia.org/wiki/Andreea_Bibiri"
+  },
   "Andreea Iatagan": {
    "goodreads": "https://www.goodreads.com/author/show/17204252"
   },
@@ -451,6 +480,10 @@
   "Angela Chiuaru": {
    "wikidata": "Q16593234",
    "wikipedia": "https://ro.wikipedia.org/wiki/Angela_Chiuaru"
+  },
+  "Angela Ciobanu": {
+   "wikidata": "Q4517008",
+   "wikipedia": "https://ro.wikipedia.org/wiki/Angela_Ciobanu"
   },
   "Angela Ioan": {
    "wikidata": "Q98398189",
@@ -521,6 +554,15 @@
    "wikidata": "Q31180478",
    "wikipedia": "https://ro.wikipedia.org/wiki/Armand_Calot%C4%83"
   },
+  "Armand Stambuliu": {
+   "wikidata": "Q137646069",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Armand_Stambuliu_1972.jpg/330px-Armand_Stambuliu_1972.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Armand_Stambuliu_1972.jpg",
+    "license": "Public domain",
+    "by": "Sport 21, noiembrie 1972"
+   }
+  },
   "Arthur Conan Doyle": {
    "wikidata": "Q35610",
    "photo": {
@@ -547,9 +589,30 @@
    "wikidata": "Q4820168",
    "wikipedia": "https://en.wikipedia.org/wiki/Audrey_Penn"
   },
+  "Aura Buzescu": {
+   "wikidata": "Q11686990",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Aura_Buzescu.01.jpg/330px-Aura_Buzescu.01.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Aura_Buzescu.01.jpg",
+    "license": "Public domain",
+    "by": "Rampa newspaper from September 1, 1930 (No. 3784), available at Digiteca Arcanum . This is a cropped version of the imag"
+   },
+   "wikipedia": "https://ro.wikipedia.org/wiki/Aura_Buzescu"
+  },
   "Aurel Athanasescu": {
    "wikidata": "Q131781863",
    "wikipedia": "https://ro.wikipedia.org/wiki/Aurel_Athanasescu"
+  },
+  "Aurel Baranga": {
+   "wikidata": "Q4077669",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Aurel_Baranga.jpg/330px-Aurel_Baranga.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Aurel_Baranga.jpg",
+    "license": "Public domain",
+    "by": "Ileana Muncaciu"
+   },
+   "wikipedia": "https://ro.wikipedia.org/wiki/Aurel_Baranga",
+   "goodreads": "https://www.goodreads.com/author/show/3234430"
   },
   "Aurel Cioranu": {
    "wikidata": "Q12721220",
@@ -665,6 +728,10 @@
    },
    "wikipedia": "https://ro.wikipedia.org/wiki/Boris_Ciornei"
   },
+  "Boris Crăciun": {
+   "wikidata": "Q12722887",
+   "wikipedia": "https://ro.wikipedia.org/wiki/Boris_Cr%C4%83ciun"
+  },
   "Brigitte Weninger": {
    "wikidata": "Q14827920",
    "goodreads": "https://www.goodreads.com/author/show/64055"
@@ -689,6 +756,15 @@
    "wikipedia": "https://en.wikipedia.org/wiki/C._S._Lewis",
    "goodreads": "https://www.goodreads.com/author/show/1069006"
   },
+  "Calistrat Hogaș": {
+   "wikidata": "Q13533673",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Calistrat_Hogas_-_Foto01.JPG/330px-Calistrat_Hogas_-_Foto01.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Calistrat_Hogas_-_Foto01.JPG",
+    "license": "Public domain"
+   },
+   "wikipedia": "https://ro.wikipedia.org/wiki/Calistrat_Hoga%C8%99"
+  },
   "Camelia Pintilie": {
    "photo": {
     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Gala_de_%C3%AEnchidere_TIFF.22_2023_%2852983462913%29.jpg/330px-Gala_de_%C3%AEnchidere_TIFF.22_2023_%2852983462913%29.jpg",
@@ -696,6 +772,10 @@
     "license": "CC BY-SA 2.0",
     "by": "Nuță Lucian from Cluj-Napoca, Romania"
    }
+  },
+  "Camelia Zorlescu": {
+   "wikidata": "Q12723338",
+   "wikipedia": "https://ro.wikipedia.org/wiki/Camelia_Zorlescu"
   },
   "Camil Petrescu": {
    "wikidata": "Q857714",
@@ -783,6 +863,16 @@
    },
    "wikipedia": "https://ro.wikipedia.org/wiki/Cezar_Petrescu",
    "goodreads": "https://www.goodreads.com/author/show/404899"
+  },
+  "Cezara Dafinescu": {
+   "wikidata": "Q16593303",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Cezara_Dafinescu_in_Flacara_magazine%2C_February_1973.jpg/330px-Cezara_Dafinescu_in_Flacara_magazine%2C_February_1973.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Cezara_Dafinescu_in_Flacara_magazine,_February_1973.jpg",
+    "license": "Public domain",
+    "by": "Flacăra , anul XXI, nr. 917, 1 februarie 1973, copertă"
+   },
+   "wikipedia": "https://ro.wikipedia.org/wiki/Cezara_Dafinescu"
   },
   "Charles de Coster": {
    "wikidata": "Q315176",
@@ -1006,6 +1096,20 @@
    },
    "wikipedia": "https://ro.wikipedia.org/wiki/Constantin_Dinulescu_(actor)"
   },
+  "Constantin Diplan": {
+   "wikidata": "Q18539724",
+   "photo": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/6/69/Constantin_Diplan_1982.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Constantin_Diplan_1982.jpg",
+    "license": "Public domain",
+    "by": "Cinema , anul XX, nr. 8 (236), august 1982, front cover, crop."
+   },
+   "wikipedia": "https://ro.wikipedia.org/wiki/Constantin_Diplan"
+  },
+  "Constantin Drăgănescu": {
+   "wikidata": "Q29455061",
+   "wikipedia": "https://ro.wikipedia.org/wiki/Constantin_Dr%C4%83g%C4%83nescu"
+  },
   "Constantin Fugașin": {
    "wikidata": "Q28726218",
    "photo": {
@@ -1046,6 +1150,16 @@
    },
    "wikipedia": "https://ro.wikipedia.org/wiki/Constantin_Negruzzi"
   },
+  "Constantin Ramadan": {
+   "wikidata": "Q12725584",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Constantin_Ramadan_%C8%99i_Willy_Ronea.jpg/330px-Constantin_Ramadan_%C8%99i_Willy_Ronea.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Constantin_Ramadan_%C8%99i_Willy_Ronea.jpg",
+    "license": "Public domain",
+    "by": "Flacăra, 15 februarie 1955"
+   },
+   "wikipedia": "https://ro.wikipedia.org/wiki/Constantin_Ramadan"
+  },
   "Constantin Rautchi": {
    "wikidata": "Q12725586",
    "photo": {
@@ -1055,6 +1169,16 @@
     "by": "Ileana Muncaciu"
    },
    "wikipedia": "https://ro.wikipedia.org/wiki/Constantin_Rau%C8%9Bchi"
+  },
+  "Constanța Târțău": {
+   "wikidata": "Q51101516",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Stamps_of_Moldova%2C_2015-20.jpg/330px-Stamps_of_Moldova%2C_2015-20.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Stamps_of_Moldova,_2015-20.jpg",
+    "license": "Public domain",
+    "by": "Ministére de la technologie de l’information et des communications Republique de Moldova"
+   },
+   "wikipedia": "https://ro.wikipedia.org/wiki/Constan%C8%9Ba_T%C3%A2r%C8%9B%C4%83u"
   },
   "Contesa de Ségur": {
    "wikidata": "Q465681",
@@ -1220,6 +1344,15 @@
    "wikidata": "Q16593727",
    "wikipedia": "https://ro.wikipedia.org/wiki/Cristina_Tacoi"
   },
+  "D. D. Pătrășcanu": {
+   "wikidata": "Q18539901",
+   "photo": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Dumitru_D._P%C4%83tr%C4%83%C8%99canu.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Dumitru_D._P%C4%83tr%C4%83%C8%99canu.jpg",
+    "license": "Public domain"
+   },
+   "wikipedia": "https://ro.wikipedia.org/wiki/Dumitru_D._P%C4%83tr%C4%83%C8%99canu"
+  },
   "Damian Crâșmaru": {
    "wikidata": "Q63791108",
    "wikipedia": "https://ro.wikipedia.org/wiki/Damian_Cr%C3%A2%C8%99maru"
@@ -1286,6 +1419,10 @@
   "Dan Tufaru": {
    "wikidata": "Q12726365",
    "wikipedia": "https://ro.wikipedia.org/wiki/Dan_Tufaru"
+  },
+  "Dan Ursuleanu": {
+   "wikidata": "Q20007035",
+   "wikipedia": "https://ro.wikipedia.org/wiki/Dan_Ursuleanu"
   },
   "Dana Comnea": {
    "wikidata": "Q12726373",
@@ -1387,6 +1524,16 @@
     "by": "Studii și Cercetări de Istoria Artei. Seria Teatru, Muzică, Cinematografie , Vols. 7–9 (51–53), 2013–2015."
    }
   },
+  "Dina Cocea": {
+   "wikidata": "Q459587",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Dina_Cocea.jpg/330px-Dina_Cocea.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Dina_Cocea.jpg",
+    "license": "Public domain",
+    "by": "Ileana Muncaciu"
+   },
+   "wikipedia": "https://ro.wikipedia.org/wiki/Dina_Cocea_(actri%C8%9B%C4%83_din_Rom%C3%A2nia)"
+  },
   "Dina Mihalcea": {
    "wikidata": "Q124622911",
    "photo": {
@@ -1396,6 +1543,17 @@
     "by": "Ilustrațiunea Română magazine from May 10, 1933 (No. 20, year V, archived at the Wayback Machine at Wayback Machine), av"
    },
    "wikipedia": "https://ro.wikipedia.org/wiki/Dina_Mihalcea"
+  },
+  "Dino Buzzati": {
+   "wikidata": "Q242095",
+   "photo": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/2/28/Dino_Buzzati.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Dino_Buzzati.jpg",
+    "license": "Public domain",
+    "by": "Anniversaire Celebrite , other versions widely in use"
+   },
+   "wikipedia": "https://en.wikipedia.org/wiki/Dino_Buzzati",
+   "goodreads": "https://www.goodreads.com/author/show/47421"
   },
   "Dinu Ianculescu": {
    "wikidata": "Q18540839",
@@ -1413,6 +1571,10 @@
   },
   "Dmitri Naghișkin": {
    "goodreads": "https://www.goodreads.com/author/show/2106855"
+  },
+  "Dominic Stanca": {
+   "wikidata": "Q12726908",
+   "wikipedia": "https://ro.wikipedia.org/wiki/Dominic_Stanca_(actor)"
   },
   "Domnița Moldoveanu": {
    "goodreads": "https://www.goodreads.com/author/show/14226654"
@@ -1465,6 +1627,16 @@
    "wikidata": "Q28657901",
    "wikipedia": "https://ro.wikipedia.org/wiki/Doru_Ana"
   },
+  "Draga Olteanu-Matei": {
+   "wikidata": "Q12726998",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Draga_Olteanu_Matei_%281%29.jpg/330px-Draga_Olteanu_Matei_%281%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Draga_Olteanu_Matei_(1).jpg",
+    "license": "CC BY-SA 3.0",
+    "by": "Razvan Socol"
+   },
+   "wikipedia": "https://ro.wikipedia.org/wiki/Draga_Olteanu-Matei"
+  },
   "Dragoș Bucur": {
    "wikidata": "Q3622994",
    "photo": {
@@ -1474,6 +1646,16 @@
     "by": "AGERPRES, cropped by Ionutzmovie"
    },
    "wikipedia": "https://ro.wikipedia.org/wiki/Drago%C8%99_Bucur"
+  },
+  "Dragoș Pâslaru": {
+   "wikidata": "Q12727029",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Dragos_Paslaru.jpg/330px-Dragos_Paslaru.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Dragos_Paslaru.jpg",
+    "license": "Public domain",
+    "by": "Ileana Muncaciu"
+   },
+   "wikipedia": "https://ro.wikipedia.org/wiki/Drago%C8%99_P%C3%A2slaru"
   },
   "Dumitru Almaș": {
    "wikidata": "Q12727125",
@@ -1539,6 +1721,16 @@
    "wikipedia": "https://ro.wikipedia.org/wiki/Dumitru_Matcovschi",
    "goodreads": "https://www.goodreads.com/author/show/8560371"
   },
+  "Dumitru Radu Popescu": {
+   "wikidata": "Q742928",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Dumitru_Radu_Popescu.jpg/330px-Dumitru_Radu_Popescu.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Dumitru_Radu_Popescu.jpg",
+    "license": "Public domain",
+    "by": "Ileana Muncaciu"
+   },
+   "wikipedia": "https://ro.wikipedia.org/wiki/Dumitru_Radu_Popescu"
+  },
   "Dumitru Solomon": {
    "wikidata": "Q5313885",
    "photo": {
@@ -1589,6 +1781,10 @@
    },
    "wikipedia": "https://en.wikipedia.org/wiki/Edgar_Allan_Poe",
    "goodreads": "https://www.goodreads.com/author/show/4624490"
+  },
+  "Edmond Deda": {
+   "wikidata": "Q12727383",
+   "wikipedia": "https://ro.wikipedia.org/wiki/Edmond_Deda"
   },
   "Edmondo De Amicis": {
    "wikidata": "Q240576",
@@ -1746,6 +1942,17 @@
    "wikipedia": "https://en.wikipedia.org/wiki/Erich_K%C3%A4stner",
    "goodreads": "https://www.goodreads.com/author/show/6519"
   },
+  "Ernest Hemingway": {
+   "wikidata": "Q23434",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/ErnestHemingway.jpg/330px-ErnestHemingway.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:ErnestHemingway.jpg",
+    "license": "Public domain",
+    "by": "Lloyd Arnold"
+   },
+   "wikipedia": "https://en.wikipedia.org/wiki/Ernest_Hemingway",
+   "goodreads": "https://www.goodreads.com/author/show/1455"
+  },
   "Esop": {
    "wikidata": "Q43423",
    "photo": {
@@ -1846,6 +2053,17 @@
    },
    "wikipedia": "https://ro.wikipedia.org/wiki/Eugeniu_Ureche"
   },
+  "Eusebiu Camilar": {
+   "wikidata": "Q12727914",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Eusebiu_Camilar.jpg/330px-Eusebiu_Camilar.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Eusebiu_Camilar.jpg",
+    "license": "Attribution",
+    "by": "The National Museum of Romanian History"
+   },
+   "wikipedia": "https://ro.wikipedia.org/wiki/Eusebiu_Camilar",
+   "goodreads": "https://www.goodreads.com/author/show/4064593"
+  },
   "Eusebiu Ștefănescu": {
    "wikidata": "Q12727910",
    "photo": {
@@ -1859,6 +2077,11 @@
   "Evgheni Permeak": {
    "wikidata": "Q4351577",
    "goodreads": "https://www.goodreads.com/author/show/9846986"
+  },
+  "Evgheni Șvarț": {
+   "wikidata": "Q268111",
+   "wikipedia": "https://en.wikipedia.org/wiki/Evgeny_Schwartz",
+   "goodreads": "https://www.goodreads.com/author/show/2752770"
   },
   "Fazekas Mihály": {
    "wikidata": "Q929369",
@@ -1874,6 +2097,16 @@
   "Felicia Filip": {
    "wikidata": "Q3742243",
    "wikipedia": "https://ro.wikipedia.org/wiki/Felicia_Filip"
+  },
+  "Felix Aderca": {
+   "wikidata": "Q925452",
+   "photo": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/1/1c/F._Aderca_1936.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:F._Aderca_1936.jpg",
+    "license": "Public domain",
+    "by": "Romanian newspaper Adevĕrul , anul L, 31 octombrie 1936, nr. 16187, p. 3."
+   },
+   "wikipedia": "https://ro.wikipedia.org/wiki/Felix_Aderca"
   },
   "Felix Salten": {
    "wikidata": "Q163747",
@@ -1927,6 +2160,16 @@
    "wikidata": "Q18538455",
    "wikipedia": "https://ro.wikipedia.org/wiki/Florin_Busuioc"
   },
+  "Florin Călinescu": {
+   "wikidata": "Q304766",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Victor_Stroe_-_Florin_C%C4%83linescu_in_March_1984.png/330px-Victor_Stroe_-_Florin_C%C4%83linescu_in_March_1984.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Victor_Stroe_-_Florin_C%C4%83linescu_in_March_1984.png",
+    "license": "Public domain",
+    "by": "Victor Stroe"
+   },
+   "wikipedia": "https://ro.wikipedia.org/wiki/Florin_C%C4%83linescu"
+  },
   "Florin Petrescu": {
    "wikidata": "Q18545326",
    "wikipedia": "https://ro.wikipedia.org/wiki/Florin_Petrescu"
@@ -1974,6 +2217,16 @@
     "by": null
    },
    "wikipedia": "https://ro.wikipedia.org/wiki/Florin_Zamfirescu"
+  },
+  "Florina Cercel": {
+   "wikidata": "Q12728444",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Florina_Cercel_in_1973.jpg/330px-Florina_Cercel_in_1973.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Florina_Cercel_in_1973.jpg",
+    "license": "CC BY 3.0",
+    "by": "Casa de Producție TVR, cropped"
+   },
+   "wikipedia": "https://ro.wikipedia.org/wiki/Florina_Cercel"
   },
   "Fory Etterle": {
    "wikidata": "Q12728522",
@@ -2158,6 +2411,16 @@
    },
    "wikipedia": "https://ro.wikipedia.org/wiki/George_Demetru"
   },
+  "George Grigore": {
+   "wikidata": "Q956692",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/George_Grigore.jpg/330px-George_Grigore.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:George_Grigore.jpg",
+    "license": "Public domain",
+    "by": "Gomor04"
+   },
+   "wikipedia": "https://ro.wikipedia.org/wiki/George_Grigore"
+  },
   "George Ivașcu": {
    "wikidata": "Q12728978",
    "photo": {
@@ -2195,6 +2458,16 @@
     "by": "Ileana Muncaciu"
    },
    "wikipedia": "https://ro.wikipedia.org/wiki/George_Motoi"
+  },
+  "George Murnu": {
+   "wikidata": "Q3541260",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/George_Murnu.jpg/330px-George_Murnu.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:George_Murnu.jpg",
+    "license": "Public domain",
+    "by": "Revista Luceafarul din anul 1913"
+   },
+   "wikipedia": "https://ro.wikipedia.org/wiki/George_Murnu"
   },
   "George Niculescu-Mizil": {
    "goodreads": "https://www.goodreads.com/author/show/14421365"
@@ -2234,6 +2507,16 @@
    "wikidata": "Q12729011",
    "wikipedia": "https://ro.wikipedia.org/wiki/George_%C8%98ovu",
    "goodreads": "https://www.goodreads.com/author/show/14626881"
+  },
+  "George Topârceanu": {
+   "wikidata": "Q927459",
+   "photo": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/9/9d/GeorgeTop%C3%AErceanu.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:GeorgeTop%C3%AErceanu.jpg",
+    "license": "Public domain",
+    "by": "The original uploader was Antidote at English Wikipedia ."
+   },
+   "wikipedia": "https://ro.wikipedia.org/wiki/George_Top%C3%AErceanu"
   },
   "George Vraca": {
    "wikidata": "Q12729008",
@@ -2496,6 +2779,38 @@
    "wikidata": "Q64743855",
    "wikipedia": "https://en.wikipedia.org/wiki/Guy_Parker-Rees"
   },
+  "H. G. Wells": {
+   "wikidata": "Q42511",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/H.G._Wells_by_Beresford.jpg/330px-H.G._Wells_by_Beresford.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:H.G._Wells_by_Beresford.jpg",
+    "license": "Public domain",
+    "by": "George Charles Beresford"
+   },
+   "wikipedia": "https://en.wikipedia.org/wiki/H._G._Wells",
+   "goodreads": "https://www.goodreads.com/author/show/880695"
+  },
+  "H. Nicolaide": {
+   "wikidata": "Q61086799",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Hristu_Nicolaide.01.jpg/330px-Hristu_Nicolaide.01.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Hristu_Nicolaide.01.jpg",
+    "license": "Public domain",
+    "by": "Realitatea Ilustrată magazine from November 20, 1941 (No. 773, year XV), available at Digiteca Arcanum . This is a cropp"
+   },
+   "wikipedia": "https://ro.wikipedia.org/wiki/Hristu_Nicolaide"
+  },
+  "Haim-Nahman Bialik": {
+   "wikidata": "Q359705",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Hayyim_Nahman_Bialik_1923.jpg/330px-Hayyim_Nahman_Bialik_1923.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Hayyim_Nahman_Bialik_1923.jpg",
+    "license": "Public domain",
+    "by": "Avraham Soskin"
+   },
+   "wikipedia": "https://en.wikipedia.org/wiki/Hayim_Nahman_Bialik",
+   "goodreads": "https://www.goodreads.com/author/show/245801"
+  },
   "Hamdi Cerchez": {
    "wikidata": "Q12729839",
    "wikipedia": "https://ro.wikipedia.org/wiki/Hamdi_Cerchez"
@@ -2510,6 +2825,17 @@
    },
    "wikipedia": "https://en.wikipedia.org/wiki/Hans_Christian_Andersen",
    "goodreads": "https://www.goodreads.com/author/show/6378"
+  },
+  "Harriet Beecher Stowe": {
+   "wikidata": "Q102513",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Beecher-Stowe.jpg/330px-Beecher-Stowe.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Beecher-Stowe.jpg",
+    "license": "Public domain",
+    "by": "not specified"
+   },
+   "wikipedia": "https://en.wikipedia.org/wiki/Harriet_Beecher_Stowe",
+   "goodreads": "https://www.goodreads.com/author/show/26242"
   },
   "Harry Maiorovici": {
    "wikidata": "Q24005175",
@@ -2557,6 +2883,17 @@
    "wikipedia": "https://en.wikipedia.org/wiki/Henry_Wadsworth_Longfellow",
    "goodreads": "https://www.goodreads.com/author/show/2697"
   },
+  "Homer": {
+   "wikidata": "Q6691",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Homer_bust%2C_Farnese_collection_%28Naples%29.jpg/330px-Homer_bust%2C_Farnese_collection_%28Naples%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Homer_bust,_Farnese_collection_(Naples).jpg",
+    "license": "CC BY-SA 4.0",
+    "by": "NikonZ7II"
+   },
+   "wikipedia": "https://en.wikipedia.org/wiki/Homer",
+   "goodreads": "https://www.goodreads.com/author/show/903"
+  },
   "Horia Căciulescu": {
    "wikidata": "Q18538516",
    "wikipedia": "https://ro.wikipedia.org/wiki/Horia_C%C4%83ciulescu"
@@ -2599,6 +2936,16 @@
    "wikidata": "Q26973843",
    "wikipedia": "https://ro.wikipedia.org/wiki/Ica_Matache"
   },
+  "Ileana Predescu": {
+   "wikidata": "Q16593611",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Ileana_Predescu_1957.jpg/330px-Ileana_Predescu_1957.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Ileana_Predescu_1957.jpg",
+    "license": "Public domain",
+    "by": "Flacăra, 1 mai 1957"
+   },
+   "wikipedia": "https://ro.wikipedia.org/wiki/Ileana_Predescu"
+  },
   "Ileana Stana Ionescu": {
    "wikidata": "Q12730298",
    "photo": {
@@ -2612,6 +2959,10 @@
   "Ilene Cooper": {
    "wikidata": "Q23302872",
    "wikipedia": "https://en.wikipedia.org/wiki/Ilene_Cooper"
+  },
+  "Ilie Todorov": {
+   "wikidata": "Q18548618",
+   "wikipedia": "https://ro.wikipedia.org/wiki/Ilie_Todorov"
   },
   "Ilinca Manolache": {
    "wikidata": "Q107480211",
@@ -2703,6 +3054,16 @@
     "license": "Public domain",
     "by": "Publisher: Biblioteca Județeană \"Octavian Goga\" Cluj / \"Octavian Goga\" Cluj County Library"
    }
+  },
+  "Ion Anestin": {
+   "wikidata": "Q12730783",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Ion_Anestin.jpg/330px-Ion_Anestin.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Ion_Anestin.jpg",
+    "license": "Public domain",
+    "by": "Flacăra, 1 decembrie 1955"
+   },
+   "wikipedia": "https://ro.wikipedia.org/wiki/Ion_Anestin"
   },
   "Ion Anghel": {
    "wikidata": "Q12730787",
@@ -2903,6 +3264,16 @@
    "wikidata": "Q12730949",
    "wikipedia": "https://ro.wikipedia.org/wiki/Ion_Siminie"
   },
+  "Ion Talianu": {
+   "wikidata": "Q12730963",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Ion_Talianu.01.jpg/330px-Ion_Talianu.01.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Ion_Talianu.01.jpg",
+    "license": "Public domain",
+    "by": "Rampa newspaper from July 13, 1936 (No. 5548), available at Digiteca Arcanum . This is a cropped version of the image on"
+   },
+   "wikipedia": "https://ro.wikipedia.org/wiki/Ion_Talianu"
+  },
   "Ion Ungureanu": {
    "wikidata": "Q6063372",
    "photo": {
@@ -2996,6 +3367,17 @@
     "by": "The National Museum of Romanian History"
    },
    "wikipedia": "https://ro.wikipedia.org/wiki/Irina_R%C4%83chi%C8%9Beanu"
+  },
+  "Isaac Asimov": {
+   "wikidata": "Q34981",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Isaac.Asimov01.jpg/330px-Isaac.Asimov01.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Isaac.Asimov01.jpg",
+    "license": "Public domain",
+    "by": "Phillip Leonian [ 1 ] from New York World-Telegram & Sun. [ 2 ]"
+   },
+   "wikipedia": "https://en.wikipedia.org/wiki/Isaac_Asimov",
+   "goodreads": "https://www.goodreads.com/author/show/16667"
   },
   "Isaac Bashevis Singer": {
    "wikidata": "Q75612",
@@ -3124,6 +3506,17 @@
    },
    "wikipedia": "https://en.wikipedia.org/wiki/James_Oliver_Curwood",
    "goodreads": "https://www.goodreads.com/author/show/66979"
+  },
+  "Jan Drda": {
+   "wikidata": "Q575815",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Jan_Drda_%281915-1970%29.jpg/330px-Jan_Drda_%281915-1970%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Jan_Drda_(1915-1970).jpg",
+    "license": "Public domain",
+    "by": "nezjištěn (neznámí)"
+   },
+   "wikipedia": "https://en.wikipedia.org/wiki/Jan_Drda",
+   "goodreads": "https://www.goodreads.com/author/show/1922919"
   },
   "Jean de La Fontaine": {
    "wikidata": "Q49496",
@@ -3305,9 +3698,29 @@
    "wikipedia": "https://en.wikipedia.org/wiki/Jules_Verne",
    "goodreads": "https://www.goodreads.com/author/show/696805"
   },
+  "Julia Donaldson": {
+   "wikidata": "Q1711833",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Julia_Donaldson.jpg/330px-Julia_Donaldson.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Julia_Donaldson.jpg",
+    "license": "CC0",
+    "by": "Christoph Rieger"
+   },
+   "wikipedia": "https://en.wikipedia.org/wiki/Julia_Donaldson",
+   "goodreads": "https://www.goodreads.com/author/show/103243"
+  },
   "Julieta Strâmbeanu": {
    "wikidata": "Q64370827",
    "wikipedia": "https://ro.wikipedia.org/wiki/Julieta_Str%C3%A2mbeanu"
+  },
+  "Julieta Szönyi": {
+   "wikidata": "Q12731499",
+   "photo": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/2/24/Julieta_Sz%C3%B6nyi_Felix_%C8%99i_Otilia_%28cropped%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Julieta_Sz%C3%B6nyi_Felix_%C8%99i_Otilia_(cropped).jpg",
+    "license": "Public domain"
+   },
+   "wikipedia": "https://ro.wikipedia.org/wiki/Julieta_Sz%C3%B6nyi"
   },
   "Junji Kinoshita": {
    "wikidata": "Q552579",
@@ -3498,6 +3911,16 @@
   "Liviu Lucaci": {
    "wikidata": "Q20430372",
    "wikipedia": "https://ro.wikipedia.org/wiki/Liviu_Lucaci"
+  },
+  "Lucia Demetrius": {
+   "wikidata": "Q12734507",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Lucia_Demetrius.jpg/330px-Lucia_Demetrius.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Lucia_Demetrius.jpg",
+    "license": "Public domain",
+    "by": "Ileana Muncaciu"
+   },
+   "wikipedia": "https://ro.wikipedia.org/wiki/Lucia_Demetrius"
   },
   "Lucia Mara Vrabie": {
    "wikidata": "Q135689220",
@@ -3774,6 +4197,16 @@
    },
    "wikipedia": "https://ro.wikipedia.org/wiki/Mariella_Petrescu"
   },
+  "Marieta Deculescu": {
+   "wikidata": "Q95714837",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Marietta_Deculescu.02.jpg/330px-Marietta_Deculescu.02.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Marietta_Deculescu.02.jpg",
+    "license": "Public domain",
+    "by": "Realitatea Ilustrată magazine from October 20 – November 5, 1945 (No. 937–938), available at Digiteca Arcanum . This is "
+   },
+   "wikipedia": "https://ro.wikipedia.org/wiki/Marietta_Deculescu"
+  },
   "Marieta Rareș": {
    "wikidata": "Q95738602",
    "photo": {
@@ -3888,6 +4321,17 @@
    "wikipedia": "https://ro.wikipedia.org/wiki/Matei_Vi%C8%99niec",
    "goodreads": "https://www.goodreads.com/author/show/3171846"
   },
+  "Matt de la Peña": {
+   "wikidata": "Q16210052",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Matt_de_la_pena_2013.jpg/330px-Matt_de_la_pena_2013.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Matt_de_la_pena_2013.jpg",
+    "license": "CC BY 4.0",
+    "by": "Larry D. Moore"
+   },
+   "wikipedia": "https://en.wikipedia.org/wiki/Matt_de_la_Pe%C3%B1a",
+   "goodreads": "https://www.goodreads.com/author/show/204966"
+  },
   "Maurice Baring": {
    "wikidata": "Q1363814",
    "photo": {
@@ -3992,6 +4436,10 @@
    "wikidata": "Q12735430",
    "wikipedia": "https://ro.wikipedia.org/wiki/Mihaela_Tatu"
   },
+  "Mihai Berechet": {
+   "wikidata": "Q85976603",
+   "wikipedia": "https://ro.wikipedia.org/wiki/Mihai_Berechet"
+  },
   "Mihai Bisericanu": {
    "wikidata": "Q18538083",
    "wikipedia": "https://ro.wikipedia.org/wiki/Mihai_Bisericanu"
@@ -4022,6 +4470,10 @@
   "Mihai Constantin": {
    "wikidata": "Q18539232",
    "wikipedia": "https://ro.wikipedia.org/wiki/Mihai_Constantin_(actor)"
+  },
+  "Mihai Constantinescu": {
+   "wikidata": "Q12735453",
+   "wikipedia": "https://ro.wikipedia.org/wiki/Mihai_Constantinescu_(regizor)"
   },
   "Mihai Curagău": {
    "wikidata": "Q12735456",
@@ -4343,6 +4795,17 @@
    },
    "wikipedia": "https://ro.wikipedia.org/wiki/Mitzura_Arghezi"
   },
+  "Molière": {
+   "wikidata": "Q687",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Pierre_Mignard_-_Portrait_de_Jean-Baptiste_Poquelin_dit_Moli%C3%A8re_%281622-1673%29_-_Google_Art_Project_%28cropped%29.jpg/330px-Pierre_Mignard_-_Portrait_de_Jean-Baptiste_Poquelin_dit_Moli%C3%A8re_%281622-1673%29_-_Google_Art_Project_%28cropped%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Pierre_Mignard_-_Portrait_de_Jean-Baptiste_Poquelin_dit_Moli%C3%A8re_(1622-1673)_-_Google_Art_Project_(cropped).jpg",
+    "license": "Public domain",
+    "by": "Pierre Mignard I"
+   },
+   "wikipedia": "https://en.wikipedia.org/wiki/Moli%C3%A8re",
+   "goodreads": "https://www.goodreads.com/author/show/29837"
+  },
   "Monica Ghiuță": {
    "wikidata": "Q14630440",
    "photo": {
@@ -4622,6 +5085,16 @@
    },
    "wikipedia": "https://ro.wikipedia.org/wiki/Olga_Buc%C4%83taru"
   },
+  "Olga Delia Mateescu": {
+   "wikidata": "Q12737131",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Olga_Delia_Mateescu.01.jpg/330px-Olga_Delia_Mateescu.01.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Olga_Delia_Mateescu.01.jpg",
+    "license": "Public domain",
+    "by": "Flacăra magazine from December 13, 1975 (No. 49, year XXIV), available at Digiteca Arcanum . This is a cropped version o"
+   },
+   "wikipedia": "https://ro.wikipedia.org/wiki/Olga_Delia_Mateescu"
+  },
   "Olga Tudorache": {
    "wikidata": "Q12737130",
    "photo": {
@@ -4831,6 +5304,10 @@
   "Petrică Popa": {
    "wikidata": "Q108628665",
    "wikipedia": "https://ro.wikipedia.org/wiki/Petric%C4%83_Popa"
+  },
+  "Petru Baracci": {
+   "wikidata": "Q4077655",
+   "wikipedia": "https://ro.wikipedia.org/wiki/Petru_Baracci"
   },
   "Petru Ciubotaru": {
    "wikidata": "Q66481425",
@@ -5187,6 +5664,16 @@
    },
    "wikipedia": "https://ro.wikipedia.org/wiki/Silvia_Dumitrescu-Timic%C4%83"
   },
+  "Silvia Fulda": {
+   "wikidata": "Q12740840",
+   "photo": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/4/41/Sylvia_Fulda.01.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Sylvia_Fulda.01.jpg",
+    "license": "Public domain",
+    "by": "Rampa newspaper from August 5, 1937 (No. 5868), available at Digiteca Arcanum . This is a cropped version of the image o"
+   },
+   "wikipedia": "https://ro.wikipedia.org/wiki/Silvia_Fulda"
+  },
   "Silvia Kerim": {
    "wikidata": "Q66385736",
    "goodreads": "https://www.goodreads.com/author/show/4794209"
@@ -5218,10 +5705,18 @@
    },
    "wikipedia": "https://ro.wikipedia.org/wiki/Silviu_St%C4%83nculescu"
   },
+  "Simona Bondoc": {
+   "wikidata": "Q42907779",
+   "wikipedia": "https://ro.wikipedia.org/wiki/Simona_Bondoc"
+  },
   "Sînziana Popescu": {
    "wikidata": "Q12741817",
    "wikipedia": "https://ro.wikipedia.org/wiki/S%C3%AEnziana_Popescu",
    "goodreads": "https://www.goodreads.com/author/show/4495911"
+  },
+  "Sorana Coroamă-Stanca": {
+   "wikidata": "Q12741098",
+   "wikipedia": "https://ro.wikipedia.org/wiki/Sorana_Coroam%C4%83-Stanca"
   },
   "Sorin Dinculescu": {
    "photo": {
@@ -5267,6 +5762,17 @@
    },
    "wikipedia": "https://ro.wikipedia.org/wiki/Spiridon_Vangheli",
    "goodreads": "https://www.goodreads.com/author/show/6571970"
+  },
+  "Stanisław Lem": {
+   "wikidata": "Q6530",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/St_Lem_resize.jpg/330px-St_Lem_resize.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:St_Lem_resize.jpg",
+    "license": "CC BY-SA 3.0",
+    "by": "Courtesy of Lem's secretary, Wojciech Zemek. Resize and digital processing by Masur."
+   },
+   "wikipedia": "https://en.wikipedia.org/wiki/Stanis%C5%82aw_Lem",
+   "goodreads": "https://www.goodreads.com/author/show/10991"
   },
   "Stef Wade": {
    "goodreads": "https://www.goodreads.com/author/show/17697287"
@@ -5381,6 +5887,10 @@
     "by": "Cinema magazine from June 1, 1964 (No. 6, year II), available at Digiteca Arcanum . This is a cropped version of the ima"
    },
    "wikipedia": "https://ro.wikipedia.org/wiki/%C8%98tefan_Mih%C4%83ilescu-Br%C4%83ila"
+  },
+  "Ștefan Oprea": {
+   "wikidata": "Q27450839",
+   "wikipedia": "https://ro.wikipedia.org/wiki/%C8%98tefan_Oprea_(critic_de_teatru_%C8%99i_film)"
   },
   "Ștefan Radof": {
    "wikidata": "Q12744327",
@@ -5614,6 +6124,28 @@
    "wikipedia": "https://ro.wikipedia.org/wiki/Tudor_Arghezi",
    "goodreads": "https://www.goodreads.com/author/show/787513"
   },
+  "Tudor Măinescu": {
+   "wikidata": "Q28648771",
+   "wikipedia": "https://ro.wikipedia.org/wiki/Tudor_M%C4%83inescu"
+  },
+  "Tudor Mușatescu": {
+   "wikidata": "Q4685505",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Tudor_Musatescu.jpg/330px-Tudor_Musatescu.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Tudor_Musatescu.jpg",
+    "license": "Attribution",
+    "by": "The National Museum of Romanian History"
+   },
+   "wikipedia": "https://ro.wikipedia.org/wiki/Tudor_Mu%C8%99atescu"
+  },
+  "Tudor Negoiță": {
+   "wikidata": "Q55452545",
+   "wikipedia": "https://ro.wikipedia.org/wiki/Tudor_Negoi%C8%9B%C4%83"
+  },
+  "Tudor Popescu": {
+   "wikidata": "Q12742641",
+   "wikipedia": "https://ro.wikipedia.org/wiki/Tudor_Popescu"
+  },
   "Tudorel Filimon": {
    "wikidata": "Q26973839",
    "photo": {
@@ -5738,6 +6270,10 @@
    },
    "wikipedia": "https://ro.wikipedia.org/wiki/Vasile_Alecsandri",
    "goodreads": "https://www.goodreads.com/author/show/867159"
+  },
+  "Vasile Boghiță": {
+   "wikidata": "Q18538147",
+   "wikipedia": "https://ro.wikipedia.org/wiki/Vasile_Boghi%C8%9B%C4%83"
   },
   "Vasile Groza": {
    "goodreads": "https://www.goodreads.com/author/show/18756780"
@@ -5872,6 +6408,10 @@
    },
    "wikipedia": "https://ro.wikipedia.org/wiki/Victor_Kernbach"
   },
+  "Victor Moldovan": {
+   "wikidata": "Q12743395",
+   "wikipedia": "https://ro.wikipedia.org/wiki/Victor_Moldovan_(actor)"
+  },
   "Victor Rebengiuc": {
    "wikidata": "Q554690",
    "photo": {
@@ -5958,6 +6498,10 @@
    "wikidata": "Q12743557",
    "wikipedia": "https://ro.wikipedia.org/wiki/Virginia_Rogin"
   },
+  "Vistrian Roman": {
+   "wikidata": "Q12743575",
+   "wikipedia": "https://ro.wikipedia.org/wiki/Vistrian_Roman"
+  },
   "Vlad Ivanov": {
    "wikidata": "Q6273945",
    "photo": {
@@ -6020,6 +6564,28 @@
    "wikipedia": "https://en.wikipedia.org/wiki/Wilhelm_Hauff",
    "goodreads": "https://www.goodreads.com/author/show/286123"
   },
+  "William Austin": {
+   "wikidata": "Q8004709",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/William_Austin_-_Henry_C._Pratt_%28page_8_crop%29.jpg/330px-William_Austin_-_Henry_C._Pratt_%28page_8_crop%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:William_Austin_-_Henry_C._Pratt_(page_8_crop).jpg",
+    "license": "Public domain",
+    "by": "Walter Austin"
+   },
+   "wikipedia": "https://en.wikipedia.org/wiki/William_Austin_(American_writer)",
+   "goodreads": "https://www.goodreads.com/author/show/7075583"
+  },
+  "William Saroyan": {
+   "wikidata": "Q207356",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/William_Saroyan.jpg/330px-William_Saroyan.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:William_Saroyan.jpg",
+    "license": "Public domain",
+    "by": "Al Aumuller, World-Telegram staff photographer"
+   },
+   "wikipedia": "https://en.wikipedia.org/wiki/William_Saroyan",
+   "goodreads": "https://www.goodreads.com/author/show/4095"
+  },
   "Willy Ronea": {
    "wikidata": "Q114025361",
    "photo": {
@@ -6044,6 +6610,16 @@
   "Zizi Șerban": {
    "wikidata": "Q12744057",
    "wikipedia": "https://ro.wikipedia.org/wiki/Zizi_%C8%98erban"
+  },
+  "Zoe Dumitrescu-Bușulenga": {
+   "wikidata": "Q12744067",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Ion_Predo%C8%99anu_-_Zoe_Dumitrescu-Bu%C8%99ulenga_in_1975.png/330px-Ion_Predo%C8%99anu_-_Zoe_Dumitrescu-Bu%C8%99ulenga_in_1975.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Ion_Predo%C8%99anu_-_Zoe_Dumitrescu-Bu%C8%99ulenga_in_1975.png",
+    "license": "Public domain",
+    "by": "Ion Predoșanu"
+   },
+   "wikipedia": "https://ro.wikipedia.org/wiki/Zoe_Dumitrescu-Bu%C8%99ulenga"
   }
  },
  "stories": {
@@ -6067,6 +6643,10 @@
   },
   "acul-si-barosul": {
    "goodreads": "https://www.goodreads.com/book/show/20256105"
+  },
+  "aelita": {
+   "wikidata": "Q2604167",
+   "wikipedia": "https://en.wikipedia.org/wiki/Aelita_(novel)"
   },
   "alba-ca-zapada": {
    "wikidata": "Q11831",
@@ -6113,6 +6693,10 @@
   "atelierul-de-jucarii-al-lui-mos-craciun": {
    "wikidata": "Q2061716",
    "wikipedia": "https://en.wikipedia.org/wiki/Santa%27s_Workshop_(film)"
+  },
+  "aventura-granatului-albastru": {
+   "wikidata": "Q1140678",
+   "wikipedia": "https://en.wikipedia.org/wiki/The_Adventure_of_the_Blue_Carbuncle"
   },
   "aventuri-in-tinutul-uitat": {
    "wikidata": "Q785255",
@@ -6161,6 +6745,10 @@
    "wikidata": "Q2627025",
    "wikipedia": "https://ro.wikipedia.org/wiki/Baba_Dochia"
   },
+  "bacalaureat-caragiale": {
+   "wikidata": "Q12721411",
+   "wikipedia": "https://ro.wikipedia.org/wiki/Bacalaureat_(schi%C8%9B%C4%83_literar%C4%83)"
+  },
   "bambi-sau-povestea-unui-pui-de-caprioara": {
    "wikidata": "Q742753",
    "wikipedia": "https://en.wikipedia.org/wiki/Bambi%2C_a_Life_in_the_Woods",
@@ -6175,8 +6763,17 @@
   "barnabe-vindeca-planeta": {
    "goodreads": "https://www.goodreads.com/book/show/60830154"
   },
+  "batranul-si-marea": {
+   "wikidata": "Q26505",
+   "wikipedia": "https://en.wikipedia.org/wiki/The_Old_Man_and_the_Sea",
+   "goodreads": "https://www.goodreads.com/work/editions/69741"
+  },
   "ber-caciula": {
    "goodreads": "https://www.goodreads.com/book/show/259497682"
+  },
+  "bomboanele-fermecate": {
+   "wikidata": "Q4743720",
+   "wikipedia": "https://en.wikipedia.org/wiki/American_Fairy_Tales"
   },
   "bucle-aurii": {
    "wikipedia": "https://en.wikipedia.org/wiki/Goldilocks_and_the_Three_Bears"
@@ -6402,10 +6999,20 @@
   "cocosul": {
    "goodreads": "https://www.goodreads.com/book/show/20889519-din-lumea-celor-care-nu-cuvanta"
   },
+  "coliba-unchiului-tom": {
+   "wikidata": "Q2222",
+   "wikipedia": "https://en.wikipedia.org/wiki/Uncle_Tom%27s_Cabin",
+   "goodreads": "https://www.goodreads.com/work/editions/2478635"
+  },
   "comoara-din-insula": {
    "wikidata": "Q185118",
    "wikipedia": "https://en.wikipedia.org/wiki/Treasure_Island",
    "goodreads": "https://www.goodreads.com/work/editions/3077988"
+  },
+  "contele-de-monte-cristo": {
+   "wikidata": "Q191838",
+   "wikipedia": "https://en.wikipedia.org/wiki/The_Count_of_Monte_Cristo",
+   "goodreads": "https://www.goodreads.com/work/editions/391568"
   },
   "copiii-capitanului-grant": {
    "wikidata": "Q1213902",
@@ -6441,6 +7048,10 @@
    "wikidata": "Q326838",
    "wikipedia": "https://en.wikipedia.org/wiki/The_Brave_Little_Tailor",
    "goodreads": "https://www.goodreads.com/book/show/6267729"
+  },
+  "cufarul-cu-banditi": {
+   "wikidata": "Q4743720",
+   "wikipedia": "https://en.wikipedia.org/wiki/American_Fairy_Tales"
   },
   "cufarul-zburator": {
    "wikidata": "Q692649",
@@ -6491,6 +7102,10 @@
    "wikidata": "Q11870",
    "wikipedia": "https://en.wikipedia.org/wiki/Thumbelina",
    "goodreads": "https://www.goodreads.com/book/show/22713861"
+  },
+  "devotatul-nostru-robot": {
+   "wikidata": "Q1048615",
+   "wikipedia": "https://en.wikipedia.org/wiki/The_Cyberiad"
   },
   "din-porunca-stiucii": {
    "wikidata": "Q4175455",
@@ -6646,6 +7261,10 @@
    "wikipedia": "https://en.wikipedia.org/wiki/The_Wishing-Table%2C_the_Gold-Ass%2C_and_the_Cudgel_in_the_Sack",
    "goodreads": "https://www.goodreads.com/book/show/25618678"
   },
+  "fetita-care-avea-un-urs": {
+   "wikidata": "Q4743720",
+   "wikipedia": "https://en.wikipedia.org/wiki/American_Fairy_Tales"
+  },
   "fetita-cu-chibriturile": {
    "wikidata": "Q11876",
    "wikipedia": "https://en.wikipedia.org/wiki/The_Little_Match_Girl",
@@ -6674,6 +7293,10 @@
    "wikidata": "Q111502",
    "wikipedia": "https://en.wikipedia.org/wiki/Pied_Piper_of_Hamelin",
    "goodreads": "https://www.goodreads.com/book/show/141595011"
+  },
+  "florita-din-codru": {
+   "wikidata": "Q96193965",
+   "wikipedia": "https://ro.wikipedia.org/wiki/Flori%C8%9Ba_din_Codru"
   },
   "fram-am-un-nume": {
    "wikidata": "Q12728549",
@@ -6751,6 +7374,11 @@
   },
   "grivei": {
    "goodreads": "https://www.goodreads.com/book/show/20889519-din-lumea-celor-care-nu-cuvanta"
+  },
+  "gruffalo": {
+   "wikidata": "Q775917",
+   "wikipedia": "https://en.wikipedia.org/wiki/The_Gruffalo",
+   "goodreads": "https://www.goodreads.com/work/editions/999507"
   },
   "gulliver-in-tara-piticilor": {
    "wikidata": "Q181488",
@@ -6848,6 +7476,10 @@
    "wikipedia": "https://en.wikipedia.org/wiki/Adventures_of_Huckleberry_Finn",
    "goodreads": "https://www.goodreads.com/work/editions/1835605"
   },
+  "humpty-dumpty-frank-baum": {
+   "wikidata": "Q4743720",
+   "wikipedia": "https://en.wikipedia.org/wiki/American_Fairy_Tales"
+  },
   "iacob-nas-lung": {
    "wikidata": "Q8109325",
    "wikipedia": "https://en.wikipedia.org/wiki/Dwarf_Nose",
@@ -6900,6 +7532,10 @@
   },
   "inelul-fermecat-brentano": {
    "goodreads": "https://www.goodreads.com/book/show/209890975"
+  },
+  "inima-de-piatra-hauff": {
+   "wikidata": "Q1171377",
+   "wikipedia": "https://en.wikipedia.org/wiki/The_Cold_Heart"
   },
   "inima-rece": {
    "wikidata": "Q1171377",
@@ -6983,6 +7619,10 @@
    "wikipedia": "https://en.wikipedia.org/wiki/Aladdin",
    "goodreads": "https://www.goodreads.com/book/show/18945048"
   },
+  "lantul-slabiciunilor": {
+   "wikidata": "Q12731944",
+   "wikipedia": "https://ro.wikipedia.org/wiki/Lan%C8%9Bul_sl%C4%83biciunilor"
+  },
   "lebedele": {
    "wikidata": "Q11883",
    "wikipedia": "https://en.wikipedia.org/wiki/The_Wild_Swans",
@@ -7041,6 +7681,10 @@
   },
   "mai-sus": {
    "goodreads": "https://www.goodreads.com/book/show/20889519-din-lumea-celor-care-nu-cuvanta"
+  },
+  "mandarinul-si-fluturele": {
+   "wikidata": "Q4743720",
+   "wikipedia": "https://en.wikipedia.org/wiki/American_Fairy_Tales"
   },
   "manusa-ucraineana": {
    "wikipedia": "https://en.wikipedia.org/wiki/The_Mitten_(folk_tale)"
@@ -7154,6 +7798,10 @@
    "wikipedia": "https://en.wikipedia.org/wiki/The_Survivors_of_the_%22Jonathan%22",
    "goodreads": "https://www.goodreads.com/book/show/13624273"
   },
+  "neamul-soimarestilor": {
+   "wikidata": "Q18544278",
+   "wikipedia": "https://ro.wikipedia.org/wiki/Neamul_%C8%98oim%C4%83re%C8%99tilor_(roman)"
+  },
   "nedespartite": {
    "goodreads": "https://www.goodreads.com/book/show/20889519-din-lumea-celor-care-nu-cuvanta"
   },
@@ -7199,6 +7847,11 @@
    "wikipedia": "https://en.wikipedia.org/wiki/Around_the_World_in_Eighty_Days",
    "goodreads": "https://www.goodreads.com/work/editions/4537271"
   },
+  "odiseea": {
+   "wikidata": "Q35160",
+   "wikipedia": "https://en.wikipedia.org/wiki/Odyssey",
+   "goodreads": "https://www.goodreads.com/work/editions/3356006"
+  },
   "oliver-twist": {
    "wikidata": "Q164974",
    "wikipedia": "https://en.wikipedia.org/wiki/Oliver_Twist",
@@ -7209,6 +7862,11 @@
    "wikipedia": "https://en.wikipedia.org/wiki/Culhwch_and_Olwen",
    "goodreads": "https://www.goodreads.com/book/show/51523335"
   },
+  "omul-cu-masca-de-fier": {
+   "wikidata": "Q769001",
+   "wikipedia": "https://en.wikipedia.org/wiki/The_Viscount_of_Bragelonne/Between_Two_Kings",
+   "goodreads": "https://www.goodreads.com/work/editions/2971402"
+  },
   "omul-de-flori-cu-barba-de-matase": {
    "goodreads": "https://www.goodreads.com/book/show/74044472"
   },
@@ -7216,6 +7874,15 @@
    "wikidata": "Q2483367",
    "wikipedia": "https://en.wikipedia.org/wiki/The_Snowman_(fairy_tale)",
    "goodreads": "https://www.goodreads.com/work/editions/27151323"
+  },
+  "omul-invizibil": {
+   "wikidata": "Q1539509",
+   "wikipedia": "https://en.wikipedia.org/wiki/The_Invisible_Man",
+   "goodreads": "https://www.goodreads.com/work/editions/1326579"
+  },
+  "oul-de-cristal": {
+   "wikidata": "Q7728338",
+   "wikipedia": "https://en.wikipedia.org/wiki/The_Crystal_Egg"
   },
   "pacala-creanga": {
    "wikidata": "Q2908201",
@@ -7312,6 +7979,10 @@
    "wikipedia": "https://en.wikipedia.org/wiki/Peter_Pan_(play_and_novel)",
    "goodreads": "https://www.goodreads.com/work/editions/1358908"
   },
+  "peter-rugg-disparutul": {
+   "wikidata": "Q7176705",
+   "wikipedia": "https://en.wikipedia.org/wiki/Peter_Rugg"
+  },
   "petrica-si-lupul": {
    "wikidata": "Q677403",
    "wikipedia": "https://en.wikipedia.org/wiki/Peter_and_the_Wolf",
@@ -7345,6 +8016,10 @@
    "wikipedia": "https://en.wikipedia.org/wiki/The_Aristocats",
    "goodreads": "https://www.goodreads.com/book/show/13012421"
   },
+  "piticul-bucatar": {
+   "wikidata": "Q8109325",
+   "wikipedia": "https://en.wikipedia.org/wiki/Dwarf_Nose"
+  },
   "piticul-zis-cinabru": {
    "wikidata": "Q454606",
    "wikipedia": "https://en.wikipedia.org/wiki/Little_Zaches_called_Cinnabar",
@@ -7360,6 +8035,10 @@
   },
   "pomul-cu-merele-de-aur": {
    "wikipedia": "https://en.wikipedia.org/wiki/One-Eye,_Two-Eyes,_and_Three-Eyes"
+  },
+  "popa-tanda": {
+   "wikidata": "Q12738346",
+   "wikipedia": "https://ro.wikipedia.org/wiki/Popa_Tanda"
   },
   "popeye-marinarul": {
    "wikidata": "Q199796",
@@ -7464,6 +8143,10 @@
   "printesa-curajoasa": {
    "goodreads": "https://www.goodreads.com/book/show/13576314-nezbedn-poh-dky"
   },
+  "printesa-turandot": {
+   "wikidata": "Q354748",
+   "wikipedia": "https://en.wikipedia.org/wiki/Turandot_(Gozzi)"
+  },
   "printul-blestemat": {
    "wikidata": "Q467520",
    "wikipedia": "https://en.wikipedia.org/wiki/Tale_of_the_Doomed_Prince",
@@ -7534,8 +8217,17 @@
    "wikipedia": "https://en.wikipedia.org/wiki/The_Ugly_Duckling",
    "goodreads": "https://www.goodreads.com/book/show/33655231"
   },
+  "razboiul-lumilor": {
+   "wikidata": "Q213019",
+   "wikipedia": "https://en.wikipedia.org/wiki/The_War_of_the_Worlds",
+   "goodreads": "https://www.goodreads.com/work/editions/3194841"
+  },
   "regele-cerb": {
    "goodreads": "https://www.goodreads.com/book/show/27989661"
+  },
+  "regina-din-quok": {
+   "wikidata": "Q4743720",
+   "wikipedia": "https://en.wikipedia.org/wiki/American_Fairy_Tales"
   },
   "ridichea-uriasa": {
    "wikidata": "Q2068935",
@@ -7564,6 +8256,10 @@
    "wikidata": "Q322188",
    "wikipedia": "https://en.wikipedia.org/wiki/Rumpelstiltskin"
   },
+  "s-a-pierdut-un-robot": {
+   "wikidata": "Q785202",
+   "wikipedia": "https://en.wikipedia.org/wiki/Little_Lost_Robot"
+  },
   "sageata-neagra": {
    "wikidata": "Q1196792",
    "wikipedia": "https://en.wikipedia.org/wiki/The_Black_Arrow:_A_Tale_of_the_Two_Roses",
@@ -7584,6 +8280,10 @@
    "wikidata": "Q11838",
    "wikipedia": "https://en.wikipedia.org/wiki/Little_Red_Riding_Hood",
    "goodreads": "https://www.goodreads.com/book/show/44451748"
+  },
+  "secretul-padurii-batrane": {
+   "wikidata": "Q3227042",
+   "wikipedia": "https://en.wikipedia.org/wiki/Il_segreto_del_Bosco_Vecchio"
   },
   "sfinxul-ghetarilor": {
    "wikidata": "Q1212137",
@@ -7619,6 +8319,11 @@
   },
   "spiridusul-mura-si-mierla-din-miezul-iernii": {
    "goodreads": "https://www.goodreads.com/book/show/29434569"
+  },
+  "splat-un-cotoi-ca-un-zgamboi": {
+   "wikidata": "Q7578418",
+   "wikipedia": "https://en.wikipedia.org/wiki/Splat_the_Cat",
+   "goodreads": "https://www.goodreads.com/work/editions/3520607"
   },
   "steaua-sudului": {
    "wikidata": "Q959582",
@@ -7701,6 +8406,10 @@
    "wikipedia": "https://en.wikipedia.org/wiki/Three_Men_in_a_Boat",
    "goodreads": "https://www.goodreads.com/work/editions/4476508"
   },
+  "triumful-talentului": {
+   "wikidata": "Q12742565",
+   "wikipedia": "https://ro.wikipedia.org/wiki/Triumful_talentului"
+  },
   "trompa-elefantului": {
    "wikidata": "Q1247723",
    "wikipedia": "https://en.wikipedia.org/wiki/Just_So_Stories",
@@ -7714,6 +8423,10 @@
   },
   "ulcica-fermecata": {
    "goodreads": "https://www.goodreads.com/book/show/40993461"
+  },
+  "ultima-statie-pe-strada-pietei": {
+   "wikidata": "Q24965396",
+   "wikipedia": "https://en.wikipedia.org/wiki/Last_Stop_on_Market_Street"
   },
   "un-colind-de-craciun-partea-1": {
    "wikidata": "Q62879",
@@ -7745,6 +8458,11 @@
    "wikipedia": "https://en.wikipedia.org/wiki/A_Christmas_Carol",
    "goodreads": "https://www.goodreads.com/work/editions/3097440"
   },
+  "un-yankeu-la-curtea-regelui-arthur": {
+   "wikidata": "Q848612",
+   "wikipedia": "https://en.wikipedia.org/wiki/A_Connecticut_Yankee_in_King_Arthur%27s_Court",
+   "goodreads": "https://www.goodreads.com/work/editions/2621763"
+  },
   "urashima-si-broasca-testoasa": {
    "wikidata": "Q55617997",
    "wikipedia": "https://en.wikipedia.org/wiki/Urashima_Tar%C5%8D"
@@ -7771,6 +8489,10 @@
    "wikidata": "Q4180222",
    "wikipedia": "https://en.wikipedia.org/wiki/The_Life_and_Adventures_of_Santa_Claus",
    "goodreads": "https://www.goodreads.com/book/show/244431585"
+  },
+  "vicleniile-lui-scapin": {
+   "wikidata": "Q2469735",
+   "wikipedia": "https://en.wikipedia.org/wiki/Scapin_the_Schemer"
   },
   "vizita": {
    "wikidata": "Q12743600",
@@ -7810,6 +8532,56 @@
    "wikidata": "Q828542",
    "wikipedia": "https://en.wikipedia.org/wiki/Winnetou",
    "goodreads": "https://www.goodreads.com/book/show/32202557"
+  },
+  "winnie-ursuletul-capitolul-1": {
+   "wikidata": "Q3766392",
+   "wikipedia": "https://en.wikipedia.org/wiki/Winnie-the-Pooh_(book)",
+   "goodreads": "https://www.goodreads.com/work/editions/1225592"
+  },
+  "winnie-ursuletul-capitolul-10": {
+   "wikidata": "Q3766392",
+   "wikipedia": "https://en.wikipedia.org/wiki/Winnie-the-Pooh_(book)",
+   "goodreads": "https://www.goodreads.com/work/editions/1225592"
+  },
+  "winnie-ursuletul-capitolul-2": {
+   "wikidata": "Q3766392",
+   "wikipedia": "https://en.wikipedia.org/wiki/Winnie-the-Pooh_(book)",
+   "goodreads": "https://www.goodreads.com/work/editions/1225592"
+  },
+  "winnie-ursuletul-capitolul-3": {
+   "wikidata": "Q3766392",
+   "wikipedia": "https://en.wikipedia.org/wiki/Winnie-the-Pooh_(book)",
+   "goodreads": "https://www.goodreads.com/work/editions/1225592"
+  },
+  "winnie-ursuletul-capitolul-4": {
+   "wikidata": "Q3766392",
+   "wikipedia": "https://en.wikipedia.org/wiki/Winnie-the-Pooh_(book)",
+   "goodreads": "https://www.goodreads.com/work/editions/1225592"
+  },
+  "winnie-ursuletul-capitolul-5": {
+   "wikidata": "Q3766392",
+   "wikipedia": "https://en.wikipedia.org/wiki/Winnie-the-Pooh_(book)",
+   "goodreads": "https://www.goodreads.com/work/editions/1225592"
+  },
+  "winnie-ursuletul-capitolul-6": {
+   "wikidata": "Q3766392",
+   "wikipedia": "https://en.wikipedia.org/wiki/Winnie-the-Pooh_(book)",
+   "goodreads": "https://www.goodreads.com/work/editions/1225592"
+  },
+  "winnie-ursuletul-capitolul-7": {
+   "wikidata": "Q3766392",
+   "wikipedia": "https://en.wikipedia.org/wiki/Winnie-the-Pooh_(book)",
+   "goodreads": "https://www.goodreads.com/work/editions/1225592"
+  },
+  "winnie-ursuletul-capitolul-8": {
+   "wikidata": "Q3766392",
+   "wikipedia": "https://en.wikipedia.org/wiki/Winnie-the-Pooh_(book)",
+   "goodreads": "https://www.goodreads.com/work/editions/1225592"
+  },
+  "winnie-ursuletul-capitolul-9": {
+   "wikidata": "Q3766392",
+   "wikipedia": "https://en.wikipedia.org/wiki/Winnie-the-Pooh_(book)",
+   "goodreads": "https://www.goodreads.com/work/editions/1225592"
   },
   "zana-muntilor": {
    "goodreads": "https://www.goodreads.com/book/show/39098548"

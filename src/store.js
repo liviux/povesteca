@@ -3,7 +3,7 @@ import { DICT } from './i18n.js';
 
 // --- tiny global store: everything personal lives in localStorage, nothing leaves the browser
 const KEY = 'povesteca:v1';
-const DEFAULTS = { lang: 'ro', theme: 'clasic', favStories: [], favVersions: [], favPeople: [], favSources: [], favCols: [], history: [], pos: {}, votes: {}, lastVoteAt: 0, rate: 1, volume: 100, muted: false, maxAge: 10, ageAsked: false };
+const DEFAULTS = { lang: 'ro', theme: 'clasic', favStories: [], favVersions: [], favPeople: [], favSources: [], favCols: [], history: [], pos: {}, votes: {}, lastVoteAt: 0, rate: 1, volume: 100, muted: false, maxAge: 14, ageAsked: false };
 let saved = {};
 try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch {}
 
@@ -17,13 +17,13 @@ export const state = {
   filtersReady: false, // the sorted filter lists have arrived (loadBrowse in data.js)
   player: { id: null, status: 'idle', time: 0, duration: 0, sleepAt: 0, sleepEnd: false, night: false, link: 0 },
 };
-// the oldest age shown, 3 to 10; 10 shows everything (every story is for 10 or younger). 0 was "every age" before 1.32.5
-if (!(state.maxAge >= 3 && state.maxAge <= 10)) state.maxAge = 10;
+// the oldest age shown, 3 to 14; 14 shows everything (every story is for 14 or younger). 0 was "every age" before 1.32.5
+if (!(state.maxAge >= 3 && state.maxAge <= 14)) state.maxAge = 14;
 if (!(typeof state.volume === 'number' && Number.isFinite(state.volume) && state.volume >= 0 && state.volume <= 100)) state.volume = 100;
 state.volume = Math.round(state.volume);
 state.muted = Boolean(state.muted);
 // returning visitors who already picked a younger age in Settings don't need to be asked again
-if (saved.ageAsked === undefined && saved.maxAge >= 3 && saved.maxAge < 10) state.ageAsked = true;
+if (saved.ageAsked === undefined && saved.maxAge >= 3 && saved.maxAge < 14) state.ageAsked = true;
 const subs = new Set();
 const PERSIST = Object.keys(DEFAULTS);
 let saveTimer;

@@ -291,6 +291,15 @@
     "Diana Tivu": {
       "goodreads": "https://www.goodreads.com/author/show/18786311"
     },
+    "Dina Cocea": {
+      "wikidata": "Q459587",
+      "photo": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Dina_Cocea.jpg/330px-Dina_Cocea.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Dina_Cocea.jpg",
+        "license": "Public domain",
+        "by": "Ileana Muncaciu"
+      }
+    },
     "Dmitri Naghișkin": {
       "goodreads": "https://www.goodreads.com/author/show/2106855"
     },
@@ -391,6 +400,10 @@
       "goodreads": "https://www.goodreads.com/author/show/9846986",
       "wikidata": "Q4351577"
     },
+    "Evgheni Șvarț": {
+      "wikidata": "Q268111",
+      "goodreads": "https://www.goodreads.com/author/show/2752770"
+    },
     "Fazekas Mihály": {
       "wikidata": "Q929369",
       "goodreads": "https://www.goodreads.com/author/show/1169208"
@@ -490,6 +503,15 @@
     "George Coșbuc": {
       "goodreads": "https://www.goodreads.com/author/show/5553609"
     },
+    "George Grigore": {
+      "wikidata": "Q956692",
+      "photo": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/George_Grigore.jpg/330px-George_Grigore.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:George_Grigore.jpg",
+        "license": "Public domain",
+        "by": "Gomor04"
+      }
+    },
     "George Marcu": {
       "wikidata": "Q28113864"
     },
@@ -567,6 +589,16 @@
     "Gundi Herget": {
       "goodreads": "https://www.goodreads.com/author/show/14968433"
     },
+    "Haim-Nahman Bialik": {
+      "wikidata": "Q359705",
+      "goodreads": "https://www.goodreads.com/author/show/245801",
+      "photo": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Hayyim_Nahman_Bialik_1923.jpg/330px-Hayyim_Nahman_Bialik_1923.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Hayyim_Nahman_Bialik_1923.jpg",
+        "license": "Public domain",
+        "by": "Avraham Soskin"
+      }
+    },
     "Helen Aberson": {
       "wikidata": "Q3129587",
       "goodreads": "https://www.goodreads.com/author/show/4293774"
@@ -580,6 +612,9 @@
     },
     "I. C. Vissarion": {
       "goodreads": "https://www.goodreads.com/author/show/14268386"
+    },
+    "Ilie Todorov": {
+      "wikidata": "Q18548618"
     },
     "Ioan Alexandru Brătescu-Voinești": {
       "goodreads": "https://www.goodreads.com/author/show/17935125"
@@ -1489,6 +1524,16 @@
       "wikidata": "Q79025",
       "goodreads": "https://www.goodreads.com/author/show/4345"
     },
+    "William Austin": {
+      "wikidata": "Q8004709",
+      "goodreads": "https://www.goodreads.com/author/show/7075583",
+      "photo": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/William_Austin_-_Henry_C._Pratt_%28page_8_crop%29.jpg/330px-William_Austin_-_Henry_C._Pratt_%28page_8_crop%29.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:William_Austin_-_Henry_C._Pratt_(page_8_crop).jpg",
+        "license": "Public domain",
+        "by": "Walter Austin"
+      }
+    },
     "William Shakespeare": {
       "wikidata": "Q692",
       "goodreads": "https://www.goodreads.com/author/show/947"
@@ -1498,6 +1543,15 @@
     },
     "Zizi Șerban": {
       "wikidata": "Q12744057"
+    },
+    "Zoe Dumitrescu-Bușulenga": {
+      "wikidata": "Q12744067",
+      "photo": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Ion_Predo%C8%99anu_-_Zoe_Dumitrescu-Bu%C8%99ulenga_in_1975.png/330px-Ion_Predo%C8%99anu_-_Zoe_Dumitrescu-Bu%C8%99ulenga_in_1975.png",
+        "page": "https://commons.wikimedia.org/wiki/File:Ion_Predo%C8%99anu_-_Zoe_Dumitrescu-Bu%C8%99ulenga_in_1975.png",
+        "license": "Public domain",
+        "by": "Ion Predoșanu"
+      }
     }
   },
   "stories": {
@@ -1552,6 +1606,10 @@
     "atelierul-de-jucarii-al-lui-mos-craciun": {
       "wikidata": "Q2061716",
       "wikipedia": "https://en.wikipedia.org/wiki/Santa%27s_Workshop_(film)"
+    },
+    "aventura-granatului-albastru": {
+      "wikidata": "Q1140678",
+      "wikipedia": "https://en.wikipedia.org/wiki/The_Adventure_of_the_Blue_Carbuncle"
     },
     "aventuri-in-tinutul-uitat": {
       "wikidata": "Q785255",
@@ -1616,6 +1674,10 @@
     },
     "ber-caciula": {
       "goodreads": "https://www.goodreads.com/book/show/259497682"
+    },
+    "bomboanele-fermecate": {
+      "wikidata": "Q4743720",
+      "wikipedia": "https://en.wikipedia.org/wiki/American_Fairy_Tales"
     },
     "bucle-aurii": {
       "wikipedia": "https://en.wikipedia.org/wiki/Goldilocks_and_the_Three_Bears"
@@ -1847,6 +1909,10 @@
     "croitorasul-cel-viteaz": {
       "goodreads": "https://www.goodreads.com/book/show/6267729"
     },
+    "cufarul-cu-banditi": {
+      "wikidata": "Q4743720",
+      "wikipedia": "https://en.wikipedia.org/wiki/American_Fairy_Tales"
+    },
     "cufarul-zburator": {
       "wikidata": "Q692649",
       "wikipedia": "https://en.wikipedia.org/wiki/The_Flying_Trunk",
@@ -1892,6 +1958,10 @@
     },
     "degetica": {
       "goodreads": "https://www.goodreads.com/book/show/22713861"
+    },
+    "devotatul-nostru-robot": {
+      "wikidata": "Q1048615",
+      "wikipedia": "https://en.wikipedia.org/wiki/The_Cyberiad"
     },
     "din-porunca-stiucii": {
       "wikidata": "Q4175455",
@@ -2032,6 +2102,10 @@
       "wikipedia": "https://en.wikipedia.org/wiki/The_Wishing-Table%2C_the_Gold-Ass%2C_and_the_Cudgel_in_the_Sack",
       "goodreads": "https://www.goodreads.com/book/show/25618678"
     },
+    "fetita-care-avea-un-urs": {
+      "wikidata": "Q4743720",
+      "wikipedia": "https://en.wikipedia.org/wiki/American_Fairy_Tales"
+    },
     "fetita-cu-lalele-in-par": {
       "goodreads": "https://www.goodreads.com/book/show/45695721"
     },
@@ -2133,6 +2207,11 @@
     "grivei": {
       "goodreads": "https://www.goodreads.com/book/show/20889519-din-lumea-celor-care-nu-cuvanta"
     },
+    "gruffalo": {
+      "wikidata": "Q775917",
+      "wikipedia": "https://en.wikipedia.org/wiki/The_Gruffalo",
+      "goodreads": "https://www.goodreads.com/work/editions/999507"
+    },
     "gulliver-in-tara-piticilor": {
       "wikidata": "Q181488",
       "wikipedia": "https://en.wikipedia.org/wiki/Gulliver's_Travels",
@@ -2212,6 +2291,10 @@
       "wikipedia": "https://en.wikipedia.org/wiki/Adventures_of_Huckleberry_Finn",
       "goodreads": "https://www.goodreads.com/work/editions/1835605"
     },
+    "humpty-dumpty-frank-baum": {
+      "wikidata": "Q4743720",
+      "wikipedia": "https://en.wikipedia.org/wiki/American_Fairy_Tales"
+    },
     "iacob-nas-lung": {
       "wikidata": "Q8109325",
       "wikipedia": "https://en.wikipedia.org/wiki/Dwarf_Nose",
@@ -2264,6 +2347,10 @@
     },
     "inelul-fermecat-brentano": {
       "goodreads": "https://www.goodreads.com/book/show/209890975"
+    },
+    "inima-de-piatra-hauff": {
+      "wikidata": "Q1171377",
+      "wikipedia": "https://en.wikipedia.org/wiki/The_Cold_Heart"
     },
     "insir-te-margarite": {
       "goodreads": "https://www.goodreads.com/book/show/35580113"
@@ -2389,6 +2476,10 @@
     },
     "mai-sus": {
       "goodreads": "https://www.goodreads.com/book/show/20889519-din-lumea-celor-care-nu-cuvanta"
+    },
+    "mandarinul-si-fluturele": {
+      "wikidata": "Q4743720",
+      "wikipedia": "https://en.wikipedia.org/wiki/American_Fairy_Tales"
     },
     "manusa-ucraineana": {
       "wikipedia": "https://en.wikipedia.org/wiki/The_Mitten_(folk_tale)"
@@ -2516,6 +2607,11 @@
       "wikipedia": "https://en.wikipedia.org/wiki/Culhwch_and_Olwen",
       "goodreads": "https://www.goodreads.com/book/show/51523335"
     },
+    "omul-cu-masca-de-fier": {
+      "wikidata": "Q769001",
+      "wikipedia": "https://en.wikipedia.org/wiki/The_Viscount_of_Bragelonne/Between_Two_Kings",
+      "goodreads": "https://www.goodreads.com/work/editions/2971402"
+    },
     "omul-de-flori-cu-barba-de-matase": {
       "goodreads": "https://www.goodreads.com/book/show/74044472"
     },
@@ -2615,6 +2711,10 @@
       "wikipedia": "https://en.wikipedia.org/wiki/Peter_Pan_(play_and_novel)",
       "goodreads": "https://www.goodreads.com/work/editions/1358908"
     },
+    "peter-rugg-disparutul": {
+      "wikidata": "Q7176705",
+      "wikipedia": "https://en.wikipedia.org/wiki/Peter_Rugg"
+    },
     "petrica-si-lupul": {
       "wikidata": "Q677403",
       "wikipedia": "https://en.wikipedia.org/wiki/Peter_and_the_Wolf",
@@ -2638,6 +2738,10 @@
       "wikidata": "Q184701",
       "wikipedia": "https://en.wikipedia.org/wiki/The_Aristocats",
       "goodreads": "https://www.goodreads.com/book/show/13012421"
+    },
+    "piticul-bucatar": {
+      "wikidata": "Q8109325",
+      "wikipedia": "https://en.wikipedia.org/wiki/Dwarf_Nose"
     },
     "piticul-zis-cinabru": {
       "wikidata": "Q454606",
@@ -2753,6 +2857,10 @@
     "printesa-curajoasa": {
       "goodreads": "https://www.goodreads.com/book/show/13576314-nezbedn-poh-dky"
     },
+    "printesa-turandot": {
+      "wikidata": "Q354748",
+      "wikipedia": "https://en.wikipedia.org/wiki/Turandot_(Gozzi)"
+    },
     "printul-blestemat": {
       "wikidata": "Q467520",
       "wikipedia": "https://en.wikipedia.org/wiki/Tale_of_the_Doomed_Prince",
@@ -2823,8 +2931,17 @@
       "wikipedia": "https://en.wikipedia.org/wiki/The_Ugly_Duckling",
       "goodreads": "https://www.goodreads.com/book/show/33655231"
     },
+    "razboiul-lumilor": {
+      "wikidata": "Q213019",
+      "wikipedia": "https://en.wikipedia.org/wiki/The_War_of_the_Worlds",
+      "goodreads": "https://www.goodreads.com/work/editions/3194841"
+    },
     "regele-cerb": {
       "goodreads": "https://www.goodreads.com/book/show/27989661"
+    },
+    "regina-din-quok": {
+      "wikidata": "Q4743720",
+      "wikipedia": "https://en.wikipedia.org/wiki/American_Fairy_Tales"
     },
     "ridichea-uriasa": {
       "wikidata": "Q2068935",
@@ -2869,6 +2986,10 @@
       "wikipedia": "https://en.wikipedia.org/wiki/Little_Red_Riding_Hood",
       "goodreads": "https://www.goodreads.com/book/show/44451748"
     },
+    "secretul-padurii-batrane": {
+      "wikidata": "Q3227042",
+      "wikipedia": "https://en.wikipedia.org/wiki/Il_segreto_del_Bosco_Vecchio"
+    },
     "soarecele-de-la-oras-si-soarecele-de-la-tara": {
       "wikidata": "Q53841930",
       "wikipedia": "https://en.wikipedia.org/wiki/The_Town_Mouse_and_the_Country_Mouse"
@@ -2893,6 +3014,11 @@
     },
     "spiridusul-mura-si-mierla-din-miezul-iernii": {
       "goodreads": "https://www.goodreads.com/book/show/29434569"
+    },
+    "splat-un-cotoi-ca-un-zgamboi": {
+      "wikidata": "Q7578418",
+      "wikipedia": "https://en.wikipedia.org/wiki/Splat_the_Cat",
+      "goodreads": "https://www.goodreads.com/work/editions/3520607"
     },
     "steaua-sudului": {
       "goodreads": "https://www.goodreads.com/book/show/13612744"
@@ -2980,6 +3106,10 @@
     "ulcica-fermecata": {
       "goodreads": "https://www.goodreads.com/book/show/40993461"
     },
+    "ultima-statie-pe-strada-pietei": {
+      "wikidata": "Q24965396",
+      "wikipedia": "https://en.wikipedia.org/wiki/Last_Stop_on_Market_Street"
+    },
     "un-colind-de-craciun-partea-1": {
       "wikidata": "Q62879",
       "wikipedia": "https://en.wikipedia.org/wiki/A_Christmas_Carol",
@@ -3066,6 +3196,56 @@
       "wikidata": "Q828542",
       "wikipedia": "https://en.wikipedia.org/wiki/Winnetou",
       "goodreads": "https://www.goodreads.com/book/show/32202557"
+    },
+    "winnie-ursuletul-capitolul-1": {
+      "wikidata": "Q3766392",
+      "wikipedia": "https://en.wikipedia.org/wiki/Winnie-the-Pooh_(book)",
+      "goodreads": "https://www.goodreads.com/work/editions/1225592"
+    },
+    "winnie-ursuletul-capitolul-10": {
+      "wikidata": "Q3766392",
+      "wikipedia": "https://en.wikipedia.org/wiki/Winnie-the-Pooh_(book)",
+      "goodreads": "https://www.goodreads.com/work/editions/1225592"
+    },
+    "winnie-ursuletul-capitolul-2": {
+      "wikidata": "Q3766392",
+      "wikipedia": "https://en.wikipedia.org/wiki/Winnie-the-Pooh_(book)",
+      "goodreads": "https://www.goodreads.com/work/editions/1225592"
+    },
+    "winnie-ursuletul-capitolul-3": {
+      "wikidata": "Q3766392",
+      "wikipedia": "https://en.wikipedia.org/wiki/Winnie-the-Pooh_(book)",
+      "goodreads": "https://www.goodreads.com/work/editions/1225592"
+    },
+    "winnie-ursuletul-capitolul-4": {
+      "wikidata": "Q3766392",
+      "wikipedia": "https://en.wikipedia.org/wiki/Winnie-the-Pooh_(book)",
+      "goodreads": "https://www.goodreads.com/work/editions/1225592"
+    },
+    "winnie-ursuletul-capitolul-5": {
+      "wikidata": "Q3766392",
+      "wikipedia": "https://en.wikipedia.org/wiki/Winnie-the-Pooh_(book)",
+      "goodreads": "https://www.goodreads.com/work/editions/1225592"
+    },
+    "winnie-ursuletul-capitolul-6": {
+      "wikidata": "Q3766392",
+      "wikipedia": "https://en.wikipedia.org/wiki/Winnie-the-Pooh_(book)",
+      "goodreads": "https://www.goodreads.com/work/editions/1225592"
+    },
+    "winnie-ursuletul-capitolul-7": {
+      "wikidata": "Q3766392",
+      "wikipedia": "https://en.wikipedia.org/wiki/Winnie-the-Pooh_(book)",
+      "goodreads": "https://www.goodreads.com/work/editions/1225592"
+    },
+    "winnie-ursuletul-capitolul-8": {
+      "wikidata": "Q3766392",
+      "wikipedia": "https://en.wikipedia.org/wiki/Winnie-the-Pooh_(book)",
+      "goodreads": "https://www.goodreads.com/work/editions/1225592"
+    },
+    "winnie-ursuletul-capitolul-9": {
+      "wikidata": "Q3766392",
+      "wikipedia": "https://en.wikipedia.org/wiki/Winnie-the-Pooh_(book)",
+      "goodreads": "https://www.goodreads.com/work/editions/1225592"
     },
     "zana-muntilor": {
       "goodreads": "https://www.goodreads.com/book/show/39098548"

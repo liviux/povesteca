@@ -2,6 +2,15 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.51.0] - 2026-12-13
+
+### Added
+- **Povești noi:** 250 de povești și 313 înregistrări noi din sursele existente ale catalogului, inclusiv romane de aventuri și teatru radiofonic pentru copii de 11–14 ani (precum „Omul cu masca de fier”, „Războiul lumilor”, „Omul invizibil”, „Un dac la Roma”, „Un yankeu la curtea regelui Arthur”, „Bătrânul și marea”, „Neamul Șoimăreștilor”, „Winnie Ursulețul” sau „Călătoria lui Orfeu”), alături de 20 de colecții și serii noi.
+
+### Changed
+- Am extins catalogul pentru copii de până la 14 ani (în loc de 10 ani), cu vârstele de la 3 la 14 ani în Setări și la prima deschidere a site-ului, și am actualizat pagina „Despre proiect”.
+- Am adăugat 340 de surse alternative (audio direct, YouTube și Internet Archive) pe înregistrări existente, am actualizat estimările de vârstă acolo unde verificarea a arătat o vârstă mai mare și am completat paginile noilor autori, actori, regizori și cărți cu legături spre Wikipedia, Goodreads și portrete libere.
+
 ## [1.50.2] - 2026-12-06
 
 ### Fixed

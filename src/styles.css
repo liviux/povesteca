@@ -152,9 +152,10 @@ img { display: block; max-width: 100%; }
 .set-hint { margin: -4px 0 8px; font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .set-group .chips { gap: 4px; }
 .set-group .chip { min-width: 44px; justify-content: center; padding: 0 10px; }
-/* the ages 3 … 10 share one line: equal buttons, 44 px tall; on the narrowest phones they get a little narrower */
-.age-chips { flex-wrap: nowrap; }
-.age-chips .chip { flex: 1 1 0; min-width: 0; padding: 0; }
+/* the ages 3 … 14 in two tidy rows of 6 (or three rows of 4 on narrow phones), all >= 44 px tall */
+.age-chips { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
+.age-chips .chip { min-width: 0; padding: 0; }
+@media (max-width: 399px) { .age-chips { grid-template-columns: repeat(4, minmax(44px, 1fr)); } }
 .swatches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
 .swatch { display: flex; align-items: center; gap: 10px; min-height: 44px; min-width: 0; padding: 0 8px; border: 2px solid transparent; border-radius: 10px; background: none; font-weight: 800; text-align: left; }
 .swatch:hover { background: var(--surface-2); }
@@ -497,7 +498,7 @@ dialog.age-gate::backdrop {
 }
 .age-gate-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-top: 2px; }
 .age-gate-note { flex: 1 1 200px; min-width: 0; font-size: 14px; line-height: 1.45; color: var(--muted); }
-@media (min-width: 500px) { .age-gate-grid { grid-template-columns: repeat(8, minmax(44px, 1fr)); } }
+@media (min-width: 440px) { .age-gate-grid { grid-template-columns: repeat(6, minmax(44px, 1fr)); } }
 @media (max-width: 380px) {
   .age-gate-inner { padding: 16px; gap: 12px; }
   .age-gate-foot .btn { width: 100%; }
