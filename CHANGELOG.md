@@ -2,6 +2,14 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.54.2] - 2026-12-13
+
+### Changed
+- Filtrul „Interval de vârstă” din Explorează este acum un cursor vizual cu vârsta maximă din Setări deja fixată pe bară și capătul inferior glisabil între 3 ani și vârsta maximă aleasă.
+
+### Fixed
+- La trecerea la altă poveste (inclusiv prin „Surprinde-mă!”), nu mai rămâne afișată coperta veche cât timp se încarcă noua imagine.
+
 ## [1.54.1] - 2026-12-13
 
 ### Changed

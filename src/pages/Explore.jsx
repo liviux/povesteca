@@ -291,11 +291,21 @@ export function Explore({ query }) {
     : k === 'minAge' ? t.ageRange(v, maxAge) : k === 'age' ? t.ageOpt(v) : k === 'dur' ? t.durOpt[v] : k === 'theme' ? label('themes', v, lang)
     : k === 'source' ? sourceById.get(v)?.name : k === 'col' ? collectionById.get(v)?.title
     : ENUMS[k]?.[v] ? label(k, v, lang) : v;
-  const minAges = [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14].filter((n) => n <= maxAge && L.available.minAge?.has(n));
-  const selMin = f.minAge ? +f.minAge : null;
+  const [dragMin, setDragMin] = useState(null);
+  useEffect(() => { setDragMin(null); }, [f.minAge, maxAge]);
   useEffect(() => {
     if (f.minAge && +f.minAge > maxAge) update('minAge', '');
   }, [maxAge, f.minAge]);
+  const committedMin = f.minAge ? Math.max(3, Math.min(+f.minAge, maxAge)) : 3;
+  const curMin = dragMin ?? committedMin;
+  const pMin = ((curMin - 3) / 11) * 100;
+  const pMax = ((maxAge - 3) / 11) * 100;
+  const commitMin = (raw) => {
+    const v = Math.max(3, Math.min(+raw, maxAge));
+    setDragMin(null);
+    const next = v > 3 ? String(v) : '';
+    if (next !== (f.minAge || '')) update('minAge', next);
+  };
 
   const originItems = useMemo(() => L.origins.map((o) => [o, label('origin', o, lang), L.storiesFrom.get(o)]).sort((a, b) => compareRo(a[1], b[1])), [L, lang]);
   const themeItems = useMemo(() => L.themes.map((th) => [th, label('themes', th, lang), L.storiesWithTheme.get(th)]).sort((a, b) => compareRo(a[1], b[1])), [L, lang]);
@@ -328,21 +338,47 @@ export function Explore({ query }) {
       <div class="explore-grid">
         <aside ref={filtersRef} class={'filters' + (open ? ' open' : '')} aria-label={t.filters}>
           <fieldset class="fgroup"><legend>{t.f.show}</legend><div class="chips">{opt('show', 'povesti', t.storiesH)}{opt('show', 'inregistrari', t.recordings)}</div></fieldset>
-          {minAges.length > 1 && (
-            <fieldset class="fgroup age-range-group">
-              <legend>{t.f.minAge} <span class={'age-range-val' + (selMin != null ? ' active' : '')}>{t.ageRange(selMin ?? minAges[0], maxAge)}</span></legend>
-              <div class="chips min-age-chips">
-                {minAges.map((n) => {
-                  const on = f.minAge === String(n);
-                  const inRange = selMin != null && n > selMin && n <= maxAge;
-                  return (
-                    <button key={n} type="button" class={'chip' + (inRange ? ' in-range' : '')}
-                      aria-pressed={on} aria-label={t.ageRange(n, maxAge)}
-                      onClick={() => update('minAge', on ? '' : String(n))}>{n}</button>
-                  );
-                })}
+          {maxAge > 3 && (
+            <div class="fgroup age-range-group">
+              <div class="age-range-head">
+                <label class="legend" for="f-minAge">{t.f.minAge}</label>
+                <span class={'age-range-pill' + (curMin > 3 ? ' active' : '')}>{t.ageRange(curMin, maxAge)}</span>
               </div>
-            </fieldset>
+              <div class="age-slider" style={{ '--pmin': `${pMin}%`, '--pmax': `${pMax}%` }}>
+                <div class="age-slider-track" aria-hidden="true">
+                  <span class="age-slider-fill" />
+                  {maxAge < 14 && <span class="age-slider-locked" />}
+                  <span class="age-slider-max" title={t.maxAgeOn(maxAge)} />
+                </div>
+                <input
+                  id="f-minAge"
+                  type="range"
+                  class="age-slider-input"
+                  min="3"
+                  max="14"
+                  step="1"
+                  value={curMin}
+                  aria-valuemin={3}
+                  aria-valuemax={maxAge}
+                  aria-valuenow={curMin}
+                  aria-valuetext={t.ageRange(curMin, maxAge)}
+                  onInput={(e) => {
+                    const v = Math.max(3, Math.min(+e.currentTarget.value, maxAge));
+                    if (v !== +e.currentTarget.value) e.currentTarget.value = String(v);
+                    setDragMin(v);
+                  }}
+                  onChange={(e) => commitMin(e.currentTarget.value)}
+                  onPointerUp={() => dragMin != null && commitMin(dragMin)}
+                  onPointerCancel={() => setDragMin(null)}
+                  onBlur={() => setDragMin(null)}
+                />
+              </div>
+              <div class="age-slider-scale" aria-hidden="true" style={{ '--pmax': `${pMax}%` }}>
+                <span class="age-tick-start">3</span>
+                <span class={'age-tick-max' + (maxAge === 14 ? ' at-end' : '')}>{maxAge}</span>
+                {maxAge <= 11 && <span class="age-tick-end">14</span>}
+              </div>
+            </div>
           )}
           {chips('genre')}{chips('kind')}{chips('voices')}{chips('sfx')}{chips('music')}{chips('mood', 'moods')}
           <fieldset class="fgroup"><legend>{t.f.dur}</legend><div class="chips">{Object.keys(DURATIONS).map((d) => opt('dur', d, t.durOpt[d]))}</div></fieldset>

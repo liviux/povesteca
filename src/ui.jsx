@@ -124,7 +124,7 @@ export function Cover({ src, title, seed, size = 180, eager = false }) {
   }
   return (
     <div ref={box} class="cover" data-initial={title?.[0]}>
-      {src && seen && <img src={src} alt="" width={size} height={size} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async" onError={() => setFailed(src)} />}
+      {src && seen && <img key={src} src={src} alt="" width={size} height={size} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async" onError={() => setFailed(src)} />}
     </div>
   );
 }

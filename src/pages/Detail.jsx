@@ -425,7 +425,7 @@ export function PersonPage({ name }) {
   return (
     <main id="main" tabindex="-1" class="wrap page">
       <header class={'page-head' + (w?.photo ? ' person-head' : '')}>
-        {w?.photo && <img class="person-photo" src={portrait(w.photo.src, 160)} alt="" width="160" height="160" onError={(e) => { e.currentTarget.style.display = 'none'; }} />}
+        {w?.photo && <img key={w.photo.src} class="person-photo" src={portrait(w.photo.src, 160)} alt="" width="160" height="160" onError={(e) => { e.currentTarget.style.display = 'none'; }} />}
         {!w?.photo && !ready && <span class="person-photo skeleton" aria-hidden="true" />}
         <div class="person-text">
           <p class="eyebrow"><a href="/explorare">{t.explore}</a> · {roles.map((r) => t.roleNames[r]).join(' · ')}</p>

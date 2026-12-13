@@ -745,7 +745,7 @@ export function Dock() {
       {v && (
         <div class="dock-bar" role="region" aria-label={t.nowPlaying}>
           <a class="dock-info" href={`/inregistrare/${v.id}`}>
-            <Cover src={cover(v, 56)} title={storyById.get(v.storyId).title} seed={v.id} size={56} />
+            <Cover src={cover(v, 56)} title={storyById.get(v.storyId).title} seed={v.id} size={56} eager />
             <span class="dock-text">
               <strong>{storyById.get(v.storyId).title}</strong>
               <small>{sub}</small>
@@ -823,7 +823,7 @@ export function Night() {
         </header>
         {v ? (
           <section class="night-now">
-            <Cover src={cover(v, 180)} title={storyById.get(v.storyId).title} seed={v.id} />
+            <Cover src={cover(v, 180)} title={storyById.get(v.storyId).title} seed={v.id} eager />
             <h3>{storyById.get(v.storyId).title}</h3>
             <p class="muted">{v.title}</p>
             {multi && (

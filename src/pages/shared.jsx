@@ -97,7 +97,7 @@ export const ext = (href, txt, cls = 'btn ghost') => href && <a class={cls} href
 
 export function PersonLink({ name }) {
   const photo = personInfo(name)?.photo;
-  return <a class="person-link" href={personUrl(name)}>{photo && <img class="avatar" src={portrait(photo.src, 32)} alt="" width="32" height="32" loading="lazy" onError={(e) => { e.currentTarget.style.display = 'none'; }} />}{name}</a>;
+  return <a class="person-link" href={personUrl(name)}>{photo && <img key={photo.src} class="avatar" src={portrait(photo.src, 32)} alt="" width="32" height="32" loading="lazy" onError={(e) => { e.currentTarget.style.display = 'none'; }} />}{name}</a>;
 }
 
 export const Authors = ({ s }) => authorsOf(s).map((a, i) => <>{i ? ', ' : ''}<PersonLink name={a} /></>);

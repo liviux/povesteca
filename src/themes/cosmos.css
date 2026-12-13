@@ -67,3 +67,5 @@
 [data-theme='cosmos'] .site-foot { border-top-color: var(--line); }
 [data-theme='cosmos'] .dock-vol .vol-range::-webkit-slider-thumb { box-shadow: 0 0 10px color-mix(in srgb, var(--primary) 65%, transparent); }
 [data-theme='cosmos'] .dock-vol .vol-range::-moz-range-thumb { box-shadow: 0 0 10px color-mix(in srgb, var(--primary) 65%, transparent); }
+[data-theme='cosmos'] .age-slider-input::-webkit-slider-thumb { box-shadow: 0 0 12px color-mix(in srgb, var(--primary) 65%, transparent); }
+[data-theme='cosmos'] .age-slider-input::-moz-range-thumb { box-shadow: 0 0 12px color-mix(in srgb, var(--primary) 65%, transparent); }

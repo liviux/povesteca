@@ -2,6 +2,14 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.54.2] - 2026-12-13
+
+### Changed
+- Replaced Browse's “Age range” buttons with a visual range slider where the upper age from Settings is already pinned on the bar and the minimum age slides from 3 up to that limit.
+
+### Fixed
+- Switching to another story (including via “Surprise me!”) no longer keeps showing the previous cover while the new image loads.
+
 ## [1.54.1] - 2026-12-13
 
 ### Changed
