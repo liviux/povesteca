@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'preact/hooks';
-import { storyById, authorsOf, cover, storyCover, bestVersion, versionsByStory, linkUrl } from './data.js';
+import { storyById, authorsOf, cover, storyCover, bestVersion, versionsByStory, linkUrl, linksOf, hasParts } from './data.js';
 import { label, fmtDur } from './i18n.js';
 import { useStore, useT, toggleIn } from './store.js';
 import { play, toggle, closePlayer } from './player.jsx';
@@ -27,6 +27,8 @@ const P = {
   gear: <g><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" /></g>,
   left: <path d="M14.5 5.5L8 12l6.5 6.5" />,
   right: <path d="M9.5 5.5L16 12l-6.5 6.5" />,
+  prevTrack: <g fill="currentColor" stroke="none"><rect x="5" y="5" width="2.5" height="14" rx="1" /><path d="M19 5.8v12.4a.7.7 0 0 1-1.1.6L9.4 12.6a.7.7 0 0 1 0-1.2l8.5-6.2a.7.7 0 0 1 1.1.6z" /></g>,
+  nextTrack: <g fill="currentColor" stroke="none"><rect x="16.5" y="5" width="2.5" height="14" rx="1" /><path d="M5 5.8v12.4a.7.7 0 0 0 1.1.6l8.5-6.2a.7.7 0 0 0 0-1.2L6.1 5.2A.7.7 0 0 0 5 5.8z" /></g>,
   disc: <g><circle cx="12" cy="12" r="8.5" /><circle cx="12" cy="12" r="2.3" /></g>,
   filter: <path d="M4 6h16M7 12h10M10 18h4" />,
   library: <g><path d="M5 4.5v15M9.5 4.5v15M14 5.5l4.3 14" /><path d="M3 19.5h18" /></g>,
@@ -121,7 +123,7 @@ export function PlayButton({ v, cls = 'play-btn', label: text, from }) {
   const s = useStore();
   const [t] = useT();
   const story = storyById.get(v.storyId);
-  const firstLink = v.links[0];
+  const firstLink = linksOf(v, 0)[0];
   if (firstLink.type === 'link') {
     return (
       <a class={cls} href={linkUrl(firstLink)} target="_blank" rel="noopener"
@@ -193,7 +195,7 @@ export function VersionCard({ v, progress, badge }) {
           {badge && <span class="badge">{badge}</span>}
           <p class="card-kind">{label('kind', v.kind, lang)}</p>
           <h3 class="card-title">{s.title}</h3>
-          <p class="card-sub">{authorsOf(s).join(', ')} · {fmtDur(v.duration)}{v.year ? ` · ${v.year}` : ''}</p>
+          <p class="card-sub">{authorsOf(s).join(', ')} · {fmtDur(v.duration)}{hasParts(v) ? ` · ${t.nParts(v.parts.length)}` : ''}{v.year ? ` · ${v.year}` : ''}</p>
           <div class="card-foot"><Traits v={v} /><Rating id={v.id} compact /></div>
           {progress != null && <div class="progress" role="presentation"><i style={{ width: `${Math.min(100, progress * 100)}%` }} /></div>}
         </div>

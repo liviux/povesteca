@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { versionById, storyById, sourceById, cover, audioUrl, linkUrl, linkLabel, versions, shuffle } from './data.js';
-import { fmtTime } from './i18n.js';
+import { versionById, storyById, sourceById, cover, audioUrl, linkUrl, linkLabel, versions, shuffle, partsOf, linksOf, hasParts } from './data.js';
+import { fmtDur, fmtTime } from './i18n.js';
 import { state, set, setPlayer, useStore, useT, addHistory, navigate } from './store.js';
 import { Icon, Cover, Pick } from './ui.jsx';
 
@@ -15,37 +15,61 @@ import { Icon, Cover, Pick } from './ui.jsx';
 let audio, hls, yt, ytHost, ytApi, poll, sleepTimer, lastSave = 0;
 let audioActive = false, pendingSeek = null, loadSeq = 0;
 let lastVol = state.volume > 0 ? state.volume : 100;
-let ytReady = false, prevYtMuted = null, prevYtVol = null;
+let ytReady = false, prevYtMuted = null, prevYtVol = null, ytStart = 0, ytCheckedStart = true;
 
 // time changes every second; keep it out of the main store so pages don't re-render
 const clock = { time: 0, duration: 0 };
 const clockSubs = new Set();
-const spanOf = (v, i = state.player.link) => {
-  const l = v?.links?.[i];
-  return { start: l?.start ?? v?.start ?? 0, end: l?.end ?? v?.end ?? 0 };
+const partOf = (v, partIdx = state.player.part) => {
+  const ps = partsOf(v);
+  return ps[Math.max(0, Math.min(partIdx || 0, ps.length - 1))];
 };
-const spanEnd = (v, i = state.player.link, dur = clock.duration) => {
-  const { start, end } = spanOf(v, i);
-  return end || (dur > start ? dur : start + (v?.duration || 0));
+const spanOf = (v, i = state.player.link, partIdx = state.player.part) => {
+  const pt = partOf(v, partIdx);
+  const l = pt?.links?.[i];
+  return { start: l?.start ?? pt?.start ?? v?.start ?? 0, end: l?.end ?? pt?.end ?? v?.end ?? 0 };
 };
-export function savedOffset(v, raw = state.pos[v?.id]) {
-  if (!v || !raw) return 0;
-  return Math.max(0, raw - spanOf(v, 0).start);
+const spanEnd = (v, i = state.player.link, dur = clock.duration, partIdx = state.player.part) => {
+  const pt = partOf(v, partIdx);
+  const { start, end } = spanOf(v, i, partIdx);
+  return end || (dur > start ? dur : start + (pt?.duration || v?.duration || 0));
+};
+export function savedPartPos(v, raw = state.pos[v?.id]) {
+  if (!v || raw == null) return { part: 0, offset: 0, totalOffset: 0 };
+  if (hasParts(v) && typeof raw === 'object') {
+    const ps = partsOf(v);
+    const part = Math.max(0, Math.min(raw.p || 0, ps.length - 1));
+    const offset = Math.max(0, (raw.t || 0) - spanOf(v, 0, part).start);
+    const before = ps.slice(0, part).reduce((s, p) => s + p.duration, 0);
+    return { part, offset, totalOffset: before + offset };
+  }
+  const num = typeof raw === 'number' ? raw : raw?.t || 0;
+  const offset = Math.max(0, num - spanOf(v, 0, 0).start);
+  return { part: 0, offset, totalOffset: offset };
 }
-function saveTime(v, linkIdx, time) {
-  const { start } = spanOf(v, linkIdx);
+export function savedOffset(v, raw = state.pos[v?.id]) {
+  return savedPartPos(v, raw).totalOffset;
+}
+function saveTime(v, partIdx, linkIdx, time) {
+  const { start } = spanOf(v, linkIdx, partIdx);
   const rel = Math.max(0, time - start);
+  if (hasParts(v)) {
+    if (partIdx === 0 && rel <= 5) return;
+    const canonical = spanOf(v, 0, partIdx).start + Math.floor(rel);
+    set({ pos: { ...state.pos, [v.id]: { p: partIdx, t: canonical } } });
+    return;
+  }
   if (rel <= 5) return;
-  const canonical = spanOf(v, 0).start + Math.floor(rel);
+  const canonical = spanOf(v, 0, 0).start + Math.floor(rel);
   set({ pos: { ...state.pos, [v.id]: canonical } });
 }
 function tick(time, duration) {
   clock.time = time;
   if (duration > 0 && Number.isFinite(duration)) clock.duration = duration;
   clockSubs.forEach((f) => f());
-  const p = state.player, v = versionById.get(p.id), { start, end } = spanOf(v, p.link);
+  const p = state.player, v = versionById.get(p.id), { start, end } = spanOf(v, p.link, p.part);
   if (end && time >= end) return finish();
-  if (v && Date.now() - lastSave > 15000 && time > start + 5) { lastSave = Date.now(); saveTime(v, p.link, time); }
+  if (v && Date.now() - lastSave > 15000 && time > start + 5) { lastSave = Date.now(); saveTime(v, p.part, p.link, time); }
   if (p.sleepAt) applyVolume();
 }
 export function useClock() {
@@ -59,7 +83,7 @@ const isHls = (url) => /\.m3u8(\?|$)/i.test(url || '');
 const isPlayable = (l) => isAudio(l?.type) || l?.type === 'youtube';
 const playbackError = (status) => status === 408 || status === 429 || (status >= 500 && status < 600)
   ? 'sourceUnavailable' : 'playErr';
-const engineType = () => versionById.get(state.player.id)?.links[state.player.link]?.type;
+const engineType = () => linksOf(versionById.get(state.player.id), state.player.part)[state.player.link]?.type;
 const fadeFactor = () => {
   const { sleepAt } = state.player;
   return sleepAt ? Math.max(0, Math.min(1, (sleepAt - Date.now()) / 10000)) : 1;
@@ -84,27 +108,55 @@ function applyVolume(ytTarget = yt, fade = fadeFactor()) {
   }
 }
 
-export function play(id, from, linkIdx = 0) {
+export function play(id, from, linkIdx = 0, partIdx = null) {
   const v = versionById.get(id);
   if (!v) return;
-  const idx = Math.max(0, Math.min(linkIdx, (v.links?.length || 1) - 1));
-  const link = v.links[idx];
+  const ps = partsOf(v);
+  const clampLink = (p, l) => Math.max(0, Math.min(l, (ps[p]?.links?.length || 1) - 1));
+  let pIdx, idx, start;
+  if (partIdx != null) {
+    pIdx = Math.max(0, Math.min(partIdx, ps.length - 1));
+    idx = clampLink(pIdx, linkIdx);
+    const { start: s0 } = spanOf(v, idx, pIdx);
+    start = typeof from === 'number' ? from : s0;
+  } else if (from === 'start') {
+    pIdx = 0;
+    idx = clampLink(0, linkIdx);
+    start = spanOf(v, idx, 0).start;
+  } else if (typeof from === 'number') {
+    pIdx = state.player.id === id ? Math.max(0, Math.min(state.player.part || 0, ps.length - 1)) : 0;
+    idx = clampLink(pIdx, linkIdx);
+    start = from;
+  } else {
+    const sp = savedPartPos(v, state.pos[id]);
+    const resumable = hasParts(v)
+      ? (sp.part > 0 || sp.offset > 10) && sp.totalOffset < v.duration - 20
+      : sp.offset > 10 && sp.offset < v.duration - 20;
+    pIdx = resumable ? sp.part : 0;
+    idx = clampLink(pIdx, linkIdx);
+    const { start: s0 } = spanOf(v, idx, pIdx);
+    start = resumable ? s0 + sp.offset : s0;
+  }
+  const link = ps[pIdx]?.links?.[idx];
   if (link?.type === 'link') {
     closePlayer();
     window.open(linkUrl(link), '_blank', 'noopener');
     return;
   }
   stopEngines();
-  const { start: s0, end: e0 } = spanOf(v, idx);
-  const savedRel = savedOffset(v, state.pos[id]);
-  const lim = e0 || (s0 + v.duration);
-  const start = from === 'start' ? s0 : typeof from === 'number' ? from
-    : savedRel > 10 && savedRel < v.duration - 20 ? s0 + savedRel : s0;
-  setPlayer({ id, status: 'loading', link: idx, error: null });
+  const { start: s0, end: e0 } = spanOf(v, idx, pIdx);
+  const lim = e0 || (s0 + (ps[pIdx]?.duration || v.duration));
+  setPlayer({ id, status: 'loading', part: pIdx, link: idx, error: null });
   clock.duration = lim;
   tick(start, lim);
   addHistory(id);
-  startLink(v, idx, start);
+  if (hasParts(v) && pIdx > 0 && start === s0) {
+    set({ pos: { ...state.pos, [id]: { p: pIdx, t: spanOf(v, 0, pIdx).start } } });
+  } else if (pIdx === 0 && from === 'start' && state.pos[id] != null) {
+    const pos = { ...state.pos }; delete pos[id];
+    set({ pos });
+  }
+  startLink(v, pIdx, idx, start);
 }
 // Every story has the same chance, however many recordings it has. No story comes back until all the
 // others in the list have had their turn, and stories in the history come last.
@@ -124,37 +176,46 @@ export function surprise(list = versions) {
   play(v.id);
   navigate(`/inregistrare/${v.id}`);
 }
-export function switchLink(idx) {
+export function switchPart(idx) {
   const v = versionById.get(state.player.id);
-  if (!v || v.links.length < 2) return;
-  const next = typeof idx === 'number' ? idx : (state.player.link + 1) % v.links.length;
-  const { start: sNext, end: eNext } = spanOf(v, next);
-  const at = sNext + Math.max(0, clock.time - spanOf(v, state.player.link).start);
+  if (!v || !hasParts(v)) return;
+  const next = Math.max(0, Math.min(idx, v.parts.length - 1));
+  play(v.id, 'start', 0, next);
+}
+export function switchLink(idx) {
+  const { id, part, link } = state.player;
+  const v = versionById.get(id);
+  const links = linksOf(v, part);
+  if (!v || links.length < 2) return;
+  const next = typeof idx === 'number' ? idx : (link + 1) % links.length;
+  const { start: sNext, end: eNext } = spanOf(v, next, part);
+  const at = sNext + Math.max(0, clock.time - spanOf(v, link, part).start);
   stopEngines();
   setPlayer({ status: 'loading', link: next, error: null });
-  const lim = eNext || (sNext + v.duration);
+  const lim = eNext || (sNext + (partOf(v, part)?.duration || v.duration));
   clock.duration = lim;
   tick(at, lim);
-  startLink(v, next, at);
+  startLink(v, part, next, at);
 }
 
-function startLink(v, i, at) {
-  const l = v.links[i];
+function startLink(v, partIdx, i, at) {
+  const l = linksOf(v, partIdx)[i];
   if (!isPlayable(l)) return setPlayer({ status: 'error' });
-  setPlayer({ link: i, status: 'loading' });
+  setPlayer({ part: partIdx, link: i, status: 'loading' });
   (isAudio(l.type) ? startAudio : startYouTube)(v, l, at);
-  mediaSession(v);
+  mediaSession(v, partIdx);
 }
 function nextLink(error = 'playErr') {
-  const { id, link } = state.player;
+  const { id, part, link } = state.player;
   const v = versionById.get(id);
+  const links = linksOf(v, part);
   stopEngines();
   const next = link + 1;
-  if (!isPlayable(v?.links[next])) return setPlayer({ status: 'error', error });
-  const { start: sNext, end: eNext } = spanOf(v, next);
-  const at = sNext + Math.max(0, clock.time - spanOf(v, link).start);
-  clock.duration = eNext || (sNext + v.duration);
-  startLink(v, next, at);
+  if (!isPlayable(links[next])) return setPlayer({ status: 'error', error });
+  const { start: sNext, end: eNext } = spanOf(v, next, part);
+  const at = sNext + Math.max(0, clock.time - spanOf(v, link, part).start);
+  clock.duration = eNext || (sNext + (partOf(v, part)?.duration || v.duration));
+  startLink(v, part, next, at);
 }
 
 function applyPendingSeek() {
@@ -192,15 +253,16 @@ function ensureAudio() {
   audio.addEventListener('ended', () => audioActive && finish());
   audio.addEventListener('error', async () => {
     if (!audioActive || hls) return;
-    const { id, link } = state.player;
+    const { id, part, link } = state.player;
     const v = versionById.get(id);
-    if (isPlayable(v?.links[link + 1])) return nextLink();
+    const links = linksOf(v, part);
+    if (isPlayable(links[link + 1])) return nextLink();
     const seq = loadSeq;
     let status;
     // shortcut: native audio hides HTTP errors, so check headers when the source allows it.
     if ([MediaError.MEDIA_ERR_NETWORK, MediaError.MEDIA_ERR_SRC_NOT_SUPPORTED].includes(audio.error?.code)) {
       try {
-        const response = await fetch(audioUrl(v.links[link]), { method: 'HEAD', signal: AbortSignal.timeout(2500) });
+        const response = await fetch(audioUrl(links[link]), { method: 'HEAD', signal: AbortSignal.timeout(2500) });
         status = response.status;
       } catch {}
     }
@@ -285,8 +347,9 @@ async function startYouTube(v, l, at) {
   if (!window.YT?.Player) return nextLink();
   const el = document.createElement('div');
   ytHost.replaceChildren(el);
-  const { end } = spanOf(v, state.player.link);
-  let checkedStart = !(at > 0);
+  const { end } = spanOf(v, state.player.link, state.player.part);
+  ytStart = at;
+  ytCheckedStart = !(at > 0);
   try {
     yt = new window.YT.Player(el, {
       host: 'https://www.youtube-nocookie.com', videoId: l.id, width: '100%', height: '100%',
@@ -304,9 +367,9 @@ async function startYouTube(v, l, at) {
           if (seq !== loadSeq) return;
           const S = window.YT.PlayerState;
           if (e.data === S.PLAYING) {
-            if (!checkedStart) {
-              checkedStart = true;
-              if ((e.target.getCurrentTime?.() || 0) < at - 5) e.target.seekTo(at, true);
+            if (!ytCheckedStart) {
+              ytCheckedStart = true;
+              if ((e.target.getCurrentTime?.() || 0) < ytStart - 5) e.target.seekTo(ytStart, true);
             }
             setPlayer({ status: 'playing' });
           }
@@ -325,7 +388,8 @@ async function startYouTube(v, l, at) {
     if (!yt?.getCurrentTime) return;
     const t = yt.getCurrentTime();
     const st = yt.getPlayerState?.();
-    if (at > 0 && t < 1 && st !== window.YT.PlayerState.PLAYING) return;
+    if (state.player.status === 'loading' && st === window.YT.PlayerState.ENDED) return;
+    if (ytStart > 0 && t < 1 && st !== window.YT.PlayerState.PLAYING) return;
     // keep our slider in sync if the listener adjusts mute/volume inside the YouTube frame
     if (ytReady && !state.player.sleepAt && st === window.YT.PlayerState.PLAYING) {
       try {
@@ -355,12 +419,44 @@ async function startYouTube(v, l, at) {
 }
 
 function savePos() {
-  const { id, link } = state.player;
+  const { id, part, link } = state.player;
   const v = versionById.get(id);
-  if (v) saveTime(v, link, clock.time);
+  if (v) saveTime(v, part, link, clock.time);
 }
 function finish() {
-  const { id } = state.player;
+  const { id, part, sleepEnd } = state.player;
+  const v = versionById.get(id);
+  const ps = partsOf(v);
+  if (v && part < ps.length - 1) {
+    const nextPart = part + 1;
+    if (sleepEnd) {
+      pauseEngines();
+      const sNext = spanOf(v, 0, nextPart).start;
+      set({
+        pos: { ...state.pos, [id]: { p: nextPart, t: sNext } },
+        player: { ...state.player, status: 'ended', sleepAt: 0, sleepEnd: false },
+      });
+      return;
+    }
+    const nextLinkObj = ps[nextPart]?.links?.[0];
+    if (engineType() === 'youtube' && nextLinkObj?.type === 'youtube' && yt && ytReady && typeof yt.loadVideoById === 'function') {
+      try {
+        const { start: s0, end: e0 } = spanOf(v, 0, nextPart);
+        const lim = e0 || (s0 + (ps[nextPart]?.duration || v.duration));
+        ytStart = s0;
+        ytCheckedStart = !(s0 > 0);
+        setPlayer({ status: 'loading', part: nextPart, link: 0, error: null });
+        clock.duration = lim;
+        tick(s0, lim);
+        set({ pos: { ...state.pos, [id]: { p: nextPart, t: spanOf(v, 0, nextPart).start } } });
+        mediaSession(v, nextPart);
+        yt.loadVideoById({ videoId: nextLinkObj.id, startSeconds: Math.floor(s0), ...(e0 ? { endSeconds: e0 } : {}) });
+        return;
+      } catch {}
+    }
+    play(id, 'start', 0, nextPart);
+    return;
+  }
   pauseEngines();
   const pos = { ...state.pos }; delete pos[id];
   set({ pos, player: { ...state.player, status: 'ended', sleepAt: 0, sleepEnd: false } });
@@ -386,7 +482,7 @@ function pauseEngines() {
 export function toggle() {
   const p = state.player;
   if (p.status === 'error') return;
-  if (p.status === 'ended') return play(p.id, 'start');
+  if (p.status === 'ended') return play(p.id, state.pos[p.id] ? undefined : 'start');
   if (p.status === 'playing' || p.status === 'loading') return pauseEngines();
   applyVolume();
   if (isAudio(engineType())) audio.play().catch(() => {}); else yt?.playVideo?.();
@@ -424,7 +520,7 @@ export const seekBy = (d) => {
 };
 export function closePlayer() {
   savePos(); stopEngines(); clearTimeout(sleepTimer);
-  setPlayer({ id: null, status: 'idle', sleepAt: 0, sleepEnd: false, night: false });
+  setPlayer({ id: null, status: 'idle', sleepAt: 0, sleepEnd: false, night: false, part: 0, link: 0 });
 }
 
 export function setSleep(min) {
@@ -437,12 +533,27 @@ export function setSleep(min) {
   setPlayer({ sleepAt: at, sleepMin: min, sleepEnd: false });
 }
 
-function mediaSession(v) {
+function mediaSession(v, partIdx = state.player.part) {
   if (!('mediaSession' in navigator)) return;
   const s = storyById.get(v.storyId);
+  const ps = partsOf(v);
+  const pt = hasParts(v) ? ps[partIdx] : null;
   const pic = cover(v, 180, 'jpg');
-  navigator.mediaSession.metadata = new MediaMetadata({ title: s.title, artist: v.title, album: 'Povesteca', artwork: pic ? [{ src: pic, sizes: '360x360', type: 'image/jpeg' }] : [] });
-  const h = { play: toggle, pause: toggle, seekbackward: () => seekBy(-15), seekforward: () => seekBy(30), stop: closePlayer };
+  navigator.mediaSession.metadata = new MediaMetadata({
+    title: pt ? `${s.title} · ${pt.title}` : s.title,
+    artist: v.title,
+    album: 'Povesteca',
+    artwork: pic ? [{ src: pic, sizes: '360x360', type: 'image/jpeg' }] : [],
+  });
+  const h = {
+    play: toggle,
+    pause: toggle,
+    seekbackward: () => seekBy(-15),
+    seekforward: () => seekBy(30),
+    previoustrack: hasParts(v) && partIdx > 0 ? () => switchPart(partIdx - 1) : null,
+    nexttrack: hasParts(v) && partIdx < ps.length - 1 ? () => switchPart(partIdx + 1) : null,
+    stop: closePlayer,
+  };
   for (const k in h) try { navigator.mediaSession.setActionHandler(k, h[k]); } catch {}
 }
 
@@ -523,16 +634,21 @@ function Controls({ big }) {
   const s = useStore();
   const [t] = useT();
   const p = s.player;
+  const v = versionById.get(p.id);
+  const multi = hasParts(v);
+  const ps = partsOf(v);
   const busy = p.status === 'playing' || p.status === 'loading';
   return (
     <div class={'controls' + (big ? ' big' : '')}>
       {!big && <span class="dock-m-only controls-start"><RatePick /></span>}
       <span class="controls-mid">
+        {multi && !big && <button type="button" class="icon-btn part-nav" aria-label={t.prevPart} title={t.prevPart} disabled={p.part <= 0} onClick={() => switchPart(p.part - 1)}><Icon n="prevTrack" size={18} /></button>}
         <button type="button" class="icon-btn skip" aria-label={t.back15} onClick={() => seekBy(-15)}><Icon n="back" /><small>15</small></button>
         <button type="button" class={'main-play' + (p.status === 'loading' ? ' loading' : '')} aria-label={busy ? t.pause : t.play} onClick={toggle}>
           <Icon n={busy ? 'pause' : 'play'} size={big ? 34 : 26} />
         </button>
         <button type="button" class="icon-btn skip" aria-label={t.fwd30} onClick={() => seekBy(30)}><Icon n="fwd" /><small>30</small></button>
+        {multi && !big && <button type="button" class="icon-btn part-nav" aria-label={t.nextPart} title={t.nextPart} disabled={p.part >= ps.length - 1} onClick={() => switchPart(p.part + 1)}><Icon n="nextTrack" size={18} /></button>}
       </span>
       {!big && (
         <span class="controls-end">
@@ -544,25 +660,35 @@ function Controls({ big }) {
   );
 }
 
-// looks like a pill, opens the list of the recording's links, so any one can be picked
-function SourcePick({ v, p, cls, children }) {
+function PartPick({ v, p, cls, children }) {
   const [t] = useT();
-  const src = sourceById.get(v.sourceId);
+  const ps = partsOf(v);
   return (
-    <Pick label={t.switchSource} cls={cls} value={p.link} items={v.links.map((l, i) => [i, linkLabel(l, src, v.links)])} onPick={switchLink}>
+    <Pick label={t.switchPart} cls={cls} value={p.part} items={ps.map((pt, i) => [i, `${i + 1}. ${pt.title} (${fmtDur(pt.duration)})`])} onPick={switchPart}>
       {children}<Icon n="right" size={14} style={{ transform: 'rotate(90deg)' }} />
     </Pick>
   );
 }
 
-function SleepChip() {
+// looks like a pill, opens the list of the recording's links, so any one can be picked
+function SourcePick({ v, p, links, cls, children }) {
+  const [t] = useT();
+  const src = sourceById.get(v.sourceId);
+  return (
+    <Pick label={t.switchSource} cls={cls} value={p.link} items={links.map((l, i) => [i, linkLabel(l, src, links)])} onPick={switchLink}>
+      {children}<Icon n="right" size={14} style={{ transform: 'rotate(90deg)' }} />
+    </Pick>
+  );
+}
+
+function SleepChip({ multi }) {
   const s = useStore();
   useClock(); // re-render each second for the countdown
   const [t] = useT();
   if (!s.player.sleepAt && !s.player.sleepEnd) return null;
   return (
     <span class="sleep-chip"><Icon n="moon" size={14} />
-      {s.player.sleepEnd ? t.atEnd : fmtTime((s.player.sleepAt - Date.now()) / 1000)}
+      {s.player.sleepEnd ? (multi ? t.atPartEnd : t.atEnd) : fmtTime((s.player.sleepAt - Date.now()) / 1000)}
     </span>
   );
 }
@@ -572,9 +698,16 @@ export function Dock() {
   const [t] = useT();
   const p = s.player;
   const v = versionById.get(p.id);
-  const link = v?.links[p.link];
+  const multi = hasParts(v);
+  const curParts = partsOf(v);
+  const curPart = curParts[p.part] || curParts[0];
+  const curLinks = linksOf(v, p.part);
+  const link = curLinks[p.link];
   const hasVideo = link?.type === 'youtube' && p.status !== 'error';
-  const mirrorName = link && v.links.length > 1 ? linkLabel(link, sourceById.get(v.sourceId), v.links) : null;
+  const mirrorName = link && curLinks.length > 1 ? linkLabel(link, sourceById.get(v.sourceId), curLinks) : null;
+  const sub = p.status === 'loading' ? t.loading
+    : multi ? `${curPart?.title} (${p.part + 1}/${curParts.length})${mirrorName ? ` · ${mirrorName}` : ''}`
+    : mirrorName ? `${v.title} · ${mirrorName}` : v?.title;
   useEffect(pinDock); // its height changes when it opens, closes or shows a video
   return (
     <div class={'dock' + (v ? ' open' : '') + (hasVideo ? ' has-video' : '') + (p.status === 'playing' ? ' playing' : '')} aria-hidden={!v}>
@@ -586,7 +719,7 @@ export function Dock() {
             <Cover src={cover(v, 56)} title={storyById.get(v.storyId).title} seed={v.id} size={56} />
             <span class="dock-text">
               <strong>{storyById.get(v.storyId).title}</strong>
-              <small>{p.status === 'loading' ? t.loading : mirrorName ? `${v.title} · ${mirrorName}` : v.title}</small>
+              <small>{sub}</small>
             </span>
           </a>
           {p.status === 'error'
@@ -594,17 +727,20 @@ export function Dock() {
               <div class="dock-err-actions">
                 <p class="dock-error" role="alert">{t[p.error] || t.playErr}</p>
                 <div class="dock-error-buttons">
-                  {v.links.length > 1 && <button type="button" class="btn primary small" onClick={() => switchLink()}>{`${t.switchShort} (${((p.link + 1) % v.links.length) + 1}/${v.links.length})`}</button>}
-                  <a class="btn ghost small dock-open-source" href={linkUrl(link || v.links[0])} target="_blank" rel="noopener" aria-label={t.openAt} title={t.openAt}><span>{t.openAt}</span><Icon n="ext" size={16} /></a>
+                  {curLinks.length > 1 && <button type="button" class="btn primary small" onClick={() => switchLink()}>{`${t.switchShort} (${((p.link + 1) % curLinks.length) + 1}/${curLinks.length})`}</button>}
+                  <a class="btn ghost small dock-open-source" href={linkUrl(link || curLinks[0])} target="_blank" rel="noopener" aria-label={t.openAt} title={t.openAt}><span>{t.openAt}</span><Icon n="ext" size={16} /></a>
                 </div>
               </div>
             )
             : <div class="dock-main"><Controls /><Progress /></div>}
           <div class="dock-side">
-            {v.links.length > 1 && p.status !== 'error' && (
-              <SourcePick v={v} p={p} cls="dock-switch">{`${p.link + 1}/${v.links.length}`}<span class="sw-txt">{` · ${t.switchShort}`}</span></SourcePick>
+            {multi && (
+              <PartPick v={v} p={p} cls="dock-part">{`${p.part + 1}/${curParts.length}`}</PartPick>
             )}
-            <SleepChip />
+            {curLinks.length > 1 && p.status !== 'error' && (
+              <SourcePick v={v} p={p} links={curLinks} cls="dock-switch">{`${p.link + 1}/${curLinks.length}`}<span class="sw-txt">{` · ${t.switchShort}`}</span></SourcePick>
+            )}
+            <SleepChip multi={multi} />
             {p.status !== 'error' && <VolumeControl />}
             <span class="dock-d-only dock-d-rate"><RatePick /></span>
             <button type="button" class="icon-btn dock-d-only" aria-label={t.night} title={t.night} onClick={() => setPlayer({ night: true })}><Icon n="moon" /></button>
@@ -621,6 +757,10 @@ export function Night() {
   const [t] = useT();
   const p = s.player;
   const v = versionById.get(p.id);
+  const multi = hasParts(v);
+  const curParts = partsOf(v);
+  const curPart = curParts[p.part] || curParts[0];
+  const curLinks = linksOf(v, p.part);
   const ref = useRef();
   useEffect(() => {
     const onKey = (e) => e.key === 'Escape' && setPlayer({ night: false });
@@ -644,7 +784,7 @@ export function Night() {
     ...versions.filter((x) => x.moods.includes('somn')),
   ].filter((x, i, a) => x.id !== p.id && a.indexOf(x) === i);
   const [picks] = useState(() => shuffle(sleepy).slice(0, 4));
-  const controllable = isPlayable(v?.links[p.link]) && p.status !== 'error';
+  const controllable = isPlayable(curLinks[p.link]) && p.status !== 'error';
   const timers = [10, 20, 30];
   return (
     <div class="night" ref={ref} role="dialog" aria-modal="true" aria-label={t.nightH}>
@@ -658,10 +798,17 @@ export function Night() {
             <Cover src={cover(v, 180)} title={storyById.get(v.storyId).title} seed={v.id} />
             <h3>{storyById.get(v.storyId).title}</h3>
             <p class="muted">{v.title}</p>
-            {v.links.length > 1 && (
+            {multi && (
+              <div class="night-parts">
+                <button type="button" class="icon-btn" aria-label={t.prevPart} title={t.prevPart} disabled={p.part <= 0} onClick={() => switchPart(p.part - 1)}><Icon n="prevTrack" size={18} /></button>
+                <PartPick v={v} p={p} cls="chip">{`${curPart?.title} (${p.part + 1}/${curParts.length})`}</PartPick>
+                <button type="button" class="icon-btn" aria-label={t.nextPart} title={t.nextPart} disabled={p.part >= curParts.length - 1} onClick={() => switchPart(p.part + 1)}><Icon n="nextTrack" size={18} /></button>
+              </div>
+            )}
+            {curLinks.length > 1 && (
               <p class="night-source">
-                <span>{linkLabel(v.links[p.link], sourceById.get(v.sourceId), v.links)}</span>
-                <SourcePick v={v} p={p} cls="chip">{`${t.switchShort} (${p.link + 1}/${v.links.length})`}</SourcePick>
+                <span>{linkLabel(curLinks[p.link], sourceById.get(v.sourceId), curLinks)}</span>
+                <SourcePick v={v} p={p} links={curLinks} cls="chip">{`${t.switchShort} (${p.link + 1}/${curLinks.length})`}</SourcePick>
               </p>
             )}
             {p.status === 'error' ? <p role="alert">{t[p.error] || t.playErr}</p> : <><Controls big /><Progress big /><VolumeControl big /></>}
@@ -670,11 +817,11 @@ export function Night() {
               {controllable ? (
                 <div class="chips" role="group" aria-label={t.stopAfter}>
                   {timers.map((m) => <button type="button" class="chip" aria-pressed={!!p.sleepAt && p.sleepMin === m} onClick={() => setSleep(m)}>{m} min</button>)}
-                  <button type="button" class="chip" aria-pressed={p.sleepEnd} onClick={() => setSleep('end')}>{t.atEnd}</button>
+                  <button type="button" class="chip" aria-pressed={p.sleepEnd} onClick={() => setSleep('end')}>{multi ? t.atPartEnd : t.atEnd}</button>
                   <button type="button" class="chip" aria-pressed={!p.sleepAt && !p.sleepEnd} onClick={() => setSleep(0)}>{t.noTimer}</button>
                 </div>
               ) : <p class="muted">{t.noControl}</p>}
-              <p class="muted small" aria-live="polite">{p.sleepEnd ? t.stopsAtEnd : p.sleepAt ? <SleepLine /> : ''}</p>
+              <p class="muted small" aria-live="polite">{p.sleepEnd ? (multi ? t.stopsAtPartEnd : t.stopsAtEnd) : p.sleepAt ? <SleepLine /> : ''}</p>
             </div>
           </section>
         ) : (

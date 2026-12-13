@@ -2,6 +2,15 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.52.0] - 2026-12-13
+
+### Added
+- Suport pentru înregistrări cu mai multe părți sau episoade: poveștile împărțite în mai multe fișiere au acum lista completă de părți pe pagina înregistrării, trec automat de la o parte la alta, au selector rapid în player și în Modul Noapte și rețin exact partea și minutul de unde ai rămas.
+- În Modul Noapte, opțiunea „La finalul părții” oprește redarea când se termină partea curentă și pregătește reluarea de la partea următoare.
+
+### Changed
+- Am unit 48 de producții care apăreau împărțite pe mai multe părți, episoade sau capitole (printre care „Povestea lui Harap-Alb” de la Teatrul „Puck”, „Un colind de Crăciun”, „Zâna Zorilor”, „Tulnicele Iancului”, „Aventurile lui Tom Sawyer”, „Winnie Ursulețul”, „Ninigra și Aligru”, „Andilandi” și „Călătoria lui Vlad în celălalt tărâm”) în înregistrări unitare, păstrând separat seriile cu povești independente și continuările.
+
 ## [1.51.0] - 2026-12-13
 
 ### Added

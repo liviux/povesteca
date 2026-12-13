@@ -1273,7 +1273,10 @@
       "en": "Old miser Scrooge is visited on Christmas Eve by three spirits who show him his past, present and future."
     },
     "year": 1843,
-    "origin": "british"
+    "origin": "british",
+    "altTitles": [
+      "Un colind de Crăciun"
+    ]
   },
   {
     "id": "lampa-lui-aladin",
@@ -1914,18 +1917,20 @@
       "mitologie",
       "calatorie",
       "prietenie",
-      "curaj"
+      "curaj",
+      "intelepciune"
     ],
     "summary": {
-      "ro": "Ghilgameș, regele cetății Uruk, își asuprește oamenii, iar zeii îl fac pe Enkidu, un om sălbatic, ca să-i țină piept. Cei doi își încearcă puterile, apoi devin prieteni și pornesc împreună spre Pădurea de Cedri, păzită de monstrul Humbaba.",
-      "en": "Gilgamesh, king of Uruk, oppresses his people, so the gods create Enkidu, a wild man, to stand up to him. The two test their strength, become friends and set off together for the Cedar Forest, guarded by the monster Humbaba."
+      "ro": "Ghilgameș, regele cetății Uruk, și prietenul său Enkidu pornesc împreună spre Pădurea de Cedri împotriva monstrului Humbaba. După moartea lui Enkidu, Ghilgameș străbate un drum primejdios până la Utnapiștim pentru a afla taina vieții veșnice și înțelege că oamenii nu pot fi nemuritori.",
+      "en": "Gilgamesh, king of Uruk, and his friend Enkidu journey together to the Cedar Forest to face the monster Humbaba. After Enkidu dies, Gilgamesh sets out on a perilous quest to Utnapishtim to learn the secret of eternal life and discovers that mortals cannot live forever."
     },
     "age": 7,
     "addedAt": "2026-11-22",
     "characters": [
       "Ghilgameș",
       "Enkidu",
-      "Humbaba"
+      "Humbaba",
+      "Utnapiștim"
     ]
   },
   {
@@ -2113,30 +2118,6 @@
       "Gunther",
       "Brunhilde",
       "Hagen"
-    ]
-  },
-  {
-    "id": "cartile-de-lut-partea-a-ii-a",
-    "title": "Cărțile de lut. Partea a II-a",
-    "author": "Ina Sterescu",
-    "origin": "oriental",
-    "genre": "poveste",
-    "themes": [
-      "mitologie",
-      "calatorie",
-      "intelepciune",
-      "prietenie"
-    ],
-    "summary": {
-      "ro": "După moartea prietenului său Enkidu, Ghilgameș, regele din Uruk, pornește într-un drum lung și primejdios ca să afle taina vieții veșnice. Ajunge la Utnapiștim, singurul om scăpat din potop, și află că oamenii nu pot fi nemuritori.",
-      "en": "After the death of his friend Enkidu, Gilgamesh, king of Uruk, sets out on a long and dangerous journey to find the secret of eternal life. He reaches Utnapishtim, the only man who survived the flood, and learns that people cannot live forever."
-    },
-    "age": 7,
-    "addedAt": "2026-11-22",
-    "characters": [
-      "Ghilgameș",
-      "Enkidu",
-      "Utnapiștim"
     ]
   },
   {
@@ -2959,17 +2940,21 @@
       "arte",
       "magie",
       "harnicie",
-      "copilarie"
+      "copilarie",
+      "frati",
+      "calatorie"
     ],
     "summary": {
-      "ro": "În prima parte a poveștii, o mamă săracă țese în mătase un tablou atât de frumos încât pare viu. Un vânt puternic îl ia pe sus din fața colibei, iar mama bolnavă rămâne să-l aștepte, în timp ce fiul ei pornește la drum să îl aducă înapoi.",
-      "en": "In the first part of the tale, a poor mother weaves a silk painting so lifelike it seems real. A sudden wind carries it away from her hut, leaving the sick mother waiting while her son sets out to bring it back."
+      "ro": "O mamă săracă țese în mătase un tablou atât de frumos încât pare viu, dar un vânt năprasnic îl ia pe sus. Cei trei fii ai ei pleacă să-l caute: frații mai mari se lasă ademeniți de aur și pierd totul, în timp ce mezinul alege tabloul mamei și se întoarce acasă, unde pictura prinde viață.",
+      "en": "A poor mother weaves a silk painting so lifelike it seems real, until a sudden wind carries it away. Her three sons set out to recover it: the older brothers choose gold and squander it, while the youngest brings back his mother’s painting, which comes to life at home."
     },
     "age": 5,
     "addedAt": "2026-11-22",
     "characters": [
       "Mama",
-      "Cei trei fii"
+      "Cei trei fii",
+      "Mezinul",
+      "Frații cei mari"
     ]
   },
   {
@@ -3172,31 +3157,6 @@
       "Fiica Soarelui",
       "Împăratul",
       "Soarele"
-    ]
-  },
-  {
-    "id": "tabloul-cel-viu-partea-a-ii-a",
-    "title": "Tabloul cel viu. Partea a II-a",
-    "author": "poveste populară",
-    "origin": "universal",
-    "genre": "poveste",
-    "themes": [
-      "familie",
-      "frati",
-      "arte",
-      "magie",
-      "calatorie"
-    ],
-    "summary": {
-      "ro": "În partea a doua a poveștii, cei trei fii ai mamei pleacă să caute tabloul de mătase luat de vânt. Frații cei mari se lasă ademeniți de aur, îl cheltuiesc la oraș și ajung cerșetori, în timp ce mezinul alege tabloul mamei și se întoarce acasă, unde pictura prinde viață.",
-      "en": "In the second part of the tale, the mother's three sons set out to find the silk painting carried off by the wind. The older brothers choose gold, squander it in the city and end up beggars, while the youngest recovers his mother's painting and brings it home, where it comes to life."
-    },
-    "age": 5,
-    "addedAt": "2026-11-22",
-    "characters": [
-      "Mezinul",
-      "Mama",
-      "Frații cei mari"
     ]
   },
   {
@@ -3885,98 +3845,6 @@
     ]
   },
   {
-    "id": "calatoria-lui-vlad-in-celalalt-taram-episodul-1",
-    "title": "Călătoria lui Vlad în celălalt tărâm. Episodul 1",
-    "author": "Sînziana Popescu",
-    "origin": "romanian",
-    "genre": "roman",
-    "themes": [
-      "aventura",
-      "calatorie",
-      "magie",
-      "mitologie"
-    ],
-    "summary": {
-      "ro": "În satul bunicii, Vlad Ionescu ascultă sceptic poveștile sătenilor despre iele, solomonari și strigoi. Întâlnirea cu strigoiul Iona îl aruncă într-un vârtej care îl poartă pe Celălalt Tărâm, unde devine cărăuș al păsării măiastre Andilandi, alături de zâna Mărunțica și Calul Năzdrăvan.",
-      "en": "In his grandmother's village, Vlad Ionescu listens sceptically to local tales of fairies, weather-wizards and strigoi. Running into the strigoi Iona sweeps him in a whirlwind into the Other Realm, where he becomes the carrier of the wondrous bird Andilandi alongside the fairy Mărunțica and the Magic Horse."
-    },
-    "age": 6,
-    "addedAt": "2026-11-22",
-    "year": 2005,
-    "characters": [
-      "Vlad Ionescu",
-      "Andilandi",
-      "Mărunțica",
-      "Calul Năzdrăvan",
-      "Iona",
-      "Blajinul Ion",
-      "Ursitoarele",
-      "Sfânta Duminică"
-    ]
-  },
-  {
-    "id": "andilandi-episodul-1",
-    "title": "Andilandi. Episodul 1",
-    "author": "Sînziana Popescu",
-    "origin": "romanian",
-    "genre": "roman",
-    "themes": [
-      "frati",
-      "calatorie",
-      "magie",
-      "padure",
-      "mitologie"
-    ],
-    "summary": {
-      "ro": "După întoarcerea lui Vlad, vine rândul gemenilor Andrei și Lucia să plece pe Celălalt Tărâm ca să salveze pasărea măiastră Andilandi, însoțiți de Mărunțica și Calul Năzdrăvan. Supărat după o ceartă de acasă, Andrei adoarme, iar Pădurea Bogății se preface în tărâmul fermecat, unde frații dau peste copaci vorbitori și cete de iele.",
-      "en": "After Vlad's return, it is the turn of his younger twin siblings Andrei and Lucia to enter the Other Realm and save the wondrous bird Andilandi, guided by Mărunțica and the Magic Horse. After a quarrel at home, Andrei falls asleep and the Rich Forest transforms into the enchanted realm, where the twins meet talking trees and fairies."
-    },
-    "age": 5,
-    "addedAt": "2026-11-22",
-    "year": 2009,
-    "characters": [
-      "Andrei",
-      "Lucia",
-      "Andilandi",
-      "Mărunțica",
-      "Calul Năzdrăvan",
-      "Vlad Ionescu",
-      "Iana",
-      "Smara"
-    ]
-  },
-  {
-    "id": "calatoria-lui-vlad-in-celalalt-taram-episodul-2",
-    "title": "Călătoria lui Vlad în celălalt tărâm. Episodul 2",
-    "author": "Sînziana Popescu",
-    "origin": "romanian",
-    "genre": "roman",
-    "themes": [
-      "aventura",
-      "calatorie",
-      "magie",
-      "mitologie",
-      "empatie"
-    ],
-    "summary": {
-      "ro": "În lumea Blajinilor și a Sânzienelor, Vlad și Calul Năzdrăvan încearcă să o ascundă pe pasărea Andilandi de rusalce și de ielele pornite pe urmele lor. Vrăjit, calul amuțește, iar Vlad trebuie să reziste amenințărilor vrăjitoarei Ruja și să descopere puterea milei.",
-      "en": "Among the Meek People and the Sânziene fairies, Vlad and the Magic Horse try to hide the bird Andilandi from the water-sprites and fairies hunting them. Put under a spell, the horse loses his voice, leaving Vlad to resist the threats of the witch Ruja and learn the strength of mercy."
-    },
-    "age": 6,
-    "addedAt": "2026-11-22",
-    "year": 2005,
-    "characters": [
-      "Vlad Ionescu",
-      "Andilandi",
-      "Calul Năzdrăvan",
-      "Mărunțica",
-      "Ruja",
-      "Iona",
-      "Blajinul Ion",
-      "Sfânta Duminică"
-    ]
-  },
-  {
     "id": "gulliver-in-tara-uriasilor",
     "title": "Gulliver în Țara Uriașilor",
     "author": "Jonathan Swift",
@@ -4026,68 +3894,6 @@
       "Împăratul din Lilliput",
       "Împărăteasa",
       "Flimnap"
-    ]
-  },
-  {
-    "id": "andilandi-episodul-2",
-    "title": "Andilandi. Episodul 2",
-    "author": "Sînziana Popescu",
-    "origin": "romanian",
-    "genre": "roman",
-    "themes": [
-      "frati",
-      "aventura",
-      "magie",
-      "padure",
-      "curaj"
-    ],
-    "summary": {
-      "ro": "Porniți spre Poiana Vie prin Pădurea Fiarelor, gemenii Andrei și Lucia dau peste o casă primitoare, fără să bănuiască capcana rusalcei Ruxanda, care îl vrăjește pe Calul Năzdrăvan. Rămași fără sfatul lui, copiii întâlnesc doi balauri flămânzi și un pitic ascuns în tufiș.",
-      "en": "Heading toward the Living Glade through the Forest of Beasts, twins Andrei and Lucia come upon a welcoming cottage, unaware of a trap by the sprite Ruxanda, who puts the Magic Horse under a spell. Left without his guidance, the children run into two hungry dragons and a dwarf hiding in the bushes."
-    },
-    "age": 5,
-    "addedAt": "2026-11-22",
-    "year": 2009,
-    "characters": [
-      "Andrei",
-      "Lucia",
-      "Andilandi",
-      "Mărunțica",
-      "Calul Năzdrăvan",
-      "Rusalca Ruxanda",
-      "Piticul Barbă-Roșie",
-      "Balaurul Venin"
-    ]
-  },
-  {
-    "id": "calatoria-lui-vlad-in-celalalt-taram-episodul-3",
-    "title": "Călătoria lui Vlad în celălalt tărâm. Episodul 3",
-    "author": "Sînziana Popescu",
-    "origin": "romanian",
-    "genre": "roman",
-    "themes": [
-      "aventura",
-      "calatorie",
-      "zmei",
-      "curaj",
-      "mitologie"
-    ],
-    "summary": {
-      "ro": "Scăpați din lumea ielelor și a blajinilor, Vlad și Calul Năzdrăvan ajung la hotarul împărăției zmeilor, urmăriți de Ruja și Iona. Ispitit de Craiul Aram să intre în palat împotriva sfatului calului, băiatul se strecoară în sala armelor și se trezește față în față cu zmeii.",
-      "en": "Having escaped the fairies and the Meek People, Vlad and the Magic Horse reach the border of the dragons' realm, pursued by Ruja and Iona. Lured into the palace by King Aram against the horse's warning, Vlad slips into the weapon hall and comes face to face with the dragons."
-    },
-    "age": 6,
-    "addedAt": "2026-11-22",
-    "year": 2005,
-    "characters": [
-      "Vlad Ionescu",
-      "Andilandi",
-      "Calul Năzdrăvan",
-      "Mărunțica",
-      "Craiul Aram",
-      "Ruja",
-      "Iona",
-      "Zmeoaica Zbârcia"
     ]
   },
   {
@@ -4171,37 +3977,6 @@
     ]
   },
   {
-    "id": "andilandi-episodul-3",
-    "title": "Andilandi. Episodul 3",
-    "author": "Sînziana Popescu",
-    "origin": "romanian",
-    "genre": "roman",
-    "themes": [
-      "frati",
-      "aventura",
-      "mitologie",
-      "magie",
-      "cooperare"
-    ],
-    "summary": {
-      "ro": "Scăpați din Pădurea Fiarelor, Andrei și Lucia pornesc să caute iarba fiarelor pentru a-i elibera pe pitici de sub stăpânirea balaurilor și a solomonarului Mar. Între timp, vicleanul Mar uneltește cu balaurii să pună mâna pe Andilandi, iar piticii recunoscători îi trimit pe gemeni mai departe cu un trenuleț roșu fermecat.",
-      "en": "Escaping the Forest of Beasts, Andrei and Lucia set out to find the herb of iron to free the dwarfs from the dragons and the wizard Mar. Meanwhile, scheming Mar plots with the dragons to seize Andilandi, while grateful dwarfs send the twins onward in a magical red little train."
-    },
-    "age": 5,
-    "addedAt": "2026-11-22",
-    "year": 2009,
-    "characters": [
-      "Andrei",
-      "Lucia",
-      "Andilandi",
-      "Calul Năzdrăvan",
-      "Solomonarul Mar",
-      "Piticul Barbă-Albastră",
-      "Piticul Barbă-Roșie",
-      "Balaurul Văpaie"
-    ]
-  },
-  {
     "id": "klaus-cel-mic-si-klaus-cel-mare",
     "title": "Klaus cel Mic și Klaus cel Mare",
     "author": "Hans Christian Andersen",
@@ -4226,37 +4001,6 @@
       "Bunica",
       "Țăranul",
       "Dascălul"
-    ]
-  },
-  {
-    "id": "calatoria-lui-vlad-in-celalalt-taram-episodul-4",
-    "title": "Călătoria lui Vlad în celălalt tărâm. Episodul 4",
-    "author": "Sînziana Popescu",
-    "origin": "romanian",
-    "genre": "roman",
-    "themes": [
-      "aventura",
-      "calatorie",
-      "curaj",
-      "istetime",
-      "mitologie"
-    ],
-    "summary": {
-      "ro": "Prins în capcana lui Craiul Aram, Vlad scapă cu ajutorul aripii primite de la crăiasa albinelor și trece zidul spre regatul căpcânilor, pe care îi păcălește cu un măr de aur. Poposește apoi la ultimii uriași blânzi și își încheie călătoria spre Sânziene.",
-      "en": "Caught in King Aram's trap, Vlad escapes using the wing gifted by the bee queen and crosses the wall into the ogres' kingdom, outwitting them with a golden apple. He then visits the last gentle giants and completes his journey to the Sânziene."
-    },
-    "age": 6,
-    "addedAt": "2026-11-22",
-    "year": 2005,
-    "characters": [
-      "Vlad Ionescu",
-      "Andilandi",
-      "Calul Năzdrăvan",
-      "Mărunțica",
-      "Craiul Aram",
-      "Uriașa Lucia",
-      "Sânziana",
-      "Solomonarul Mar"
     ]
   },
   {
@@ -4318,36 +4062,6 @@
     ]
   },
   {
-    "id": "andilandi-episodul-4",
-    "title": "Andilandi. Episodul 4",
-    "author": "Sînziana Popescu",
-    "origin": "romanian",
-    "genre": "roman",
-    "themes": [
-      "frati",
-      "aventura",
-      "prietenie",
-      "magie",
-      "mitologie"
-    ],
-    "summary": {
-      "ro": "Ieșiți din munți cu trenulețul roșu, Andrei, Lucia și Calul Năzdrăvan ajung în ținutul uriașilor, unde munții vorbesc și prietenia se împletește cu joaca. Copiii împodobesc un pom uriaș, sar pe trambuline de nori stârnind ninsoarea în vale și îl înfruntă pe bătrânul care cere pasărea Andilandi.",
-      "en": "Emerging from the mountains in the little red train, Andrei, Lucia and the Magic Horse reach the land of the giants, where even the mountains speak. The children decorate an enormous tree, bounce on cloud trampolines that bring snow to the valley below, and stand up to an old foe demanding Andilandi."
-    },
-    "age": 5,
-    "addedAt": "2026-11-22",
-    "year": 2009,
-    "characters": [
-      "Andrei",
-      "Lucia",
-      "Andilandi",
-      "Calul Năzdrăvan",
-      "Statu-Palmă-Barbă-Cot",
-      "Zâna Păsărilor",
-      "Rusalca Ruxanda"
-    ]
-  },
-  {
     "id": "piele-de-magar",
     "title": "Piele de măgar",
     "author": "Charles Perrault",
@@ -4371,37 +4085,6 @@
       "Regele",
       "Prințul",
       "Zâna"
-    ]
-  },
-  {
-    "id": "andilandi-episodul-5",
-    "title": "Andilandi. Episodul 5",
-    "author": "Sînziana Popescu",
-    "origin": "romanian",
-    "genre": "roman",
-    "themes": [
-      "frati",
-      "aventura",
-      "mister",
-      "magie",
-      "mitologie"
-    ],
-    "summary": {
-      "ro": "Ajunși în regatul căpcânilor, Andrei și Lucia descoperă cu uimire că fioroasele făpturi au transformat gătitul într-o adevărată artă. Tot aici dau peste un măr fermecat în care sunt prinse ființe ce tânjesc după libertate, în timp ce dușmanii lor din Celălalt Tărâm pândesc din umbră.",
-      "en": "Arriving in the kingdom of the ogres, Andrei and Lucia are surprised to find that the fierce creatures have turned cooking into an art. There they also discover an enchanted apple holding captive beings who long for freedom, while their enemies in the Other Realm watch from the shadows."
-    },
-    "age": 5,
-    "addedAt": "2026-11-22",
-    "year": 2009,
-    "characters": [
-      "Andrei",
-      "Lucia",
-      "Andilandi",
-      "Calul Năzdrăvan",
-      "Căpcânul Boc",
-      "Iona",
-      "Craiul Aram",
-      "Ruja"
     ]
   },
   {
@@ -4432,37 +4115,6 @@
     ],
     "altTitles": [
       "Sălățica"
-    ]
-  },
-  {
-    "id": "andilandi-episodul-6",
-    "title": "Andilandi. Episodul 6",
-    "author": "Sînziana Popescu",
-    "origin": "romanian",
-    "genre": "roman",
-    "themes": [
-      "frati",
-      "aventura",
-      "curaj",
-      "zmei",
-      "mitologie"
-    ],
-    "summary": {
-      "ro": "În ultimul episod, Andrei, Lucia și Calul Năzdrăvan sunt răpiți și duși în ținutul zmeilor, unde o vrajă cu licurici încearcă să-i adoarmă. Salvați cu ajutorul albinelor, al naiului fermecat și al Blajinilor, gemenii duc la capăt misiunea păsării Andilandi și își rezolvă tulburările.",
-      "en": "In the final episode, Andrei, Lucia and the Magic Horse are carried off to the realm of the dragons, where a firefly spell tries to put them to sleep. Rescued by the bees, an enchanted panpipe and the Meek People, the twins complete Andilandi's mission and overcome their inner struggles."
-    },
-    "age": 5,
-    "addedAt": "2026-11-22",
-    "year": 2009,
-    "characters": [
-      "Andrei",
-      "Lucia",
-      "Andilandi",
-      "Calul Năzdrăvan",
-      "Vlad Ionescu",
-      "Blajina Maria",
-      "Crăiasa Albinelor",
-      "Solomonarul Mar"
     ]
   },
   {
@@ -5244,262 +4896,6 @@
     "year": 1853,
     "characters": [
       "Nastratin Hogea"
-    ]
-  },
-  {
-    "id": "cartea-cu-jucarii-partea-2",
-    "title": "Cartea cu jucării – partea 2",
-    "author": "Tudor Arghezi",
-    "origin": "romanian",
-    "genre": "poveste",
-    "themes": [
-      "copilarie",
-      "umor",
-      "familie",
-      "vis"
-    ],
-    "summary": {
-      "ro": "Baruțu încurcă vorbele și socotelile, iar tătuțu îl învață acasă, după regulile lui. Mițu se întreabă ce se ascunde în spatele operei și al filmului, iar copiii plănuiesc să joace într-un film împreună, până când o ceartă pentru recuzită îi trimite la culcare.",
-      "en": "Baruțu muddles words and sums while his father teaches him at home by his own rules. Mițu wonders what lies behind opera and cinema, and the children plan to act in a film together — until a quarrel over props sends them to bed."
-    },
-    "age": 5,
-    "addedAt": "2026-11-22",
-    "year": 1931,
-    "characters": [
-      "Mițu",
-      "Baruțu",
-      "Tătuțu",
-      "Măicuța"
-    ]
-  },
-  {
-    "id": "cartea-cu-jucarii-partea-3",
-    "title": "Cartea cu jucării – partea 3",
-    "author": "Tudor Arghezi",
-    "origin": "romanian",
-    "genre": "poveste",
-    "themes": [
-      "copilarie",
-      "familie",
-      "ascultare",
-      "umor"
-    ],
-    "summary": {
-      "ro": "Mițu și Baruțu mănâncă la măsuța lor, iar Baruțu nu înțelege de ce la masă nu e voie aproape nimic. Când răstoarnă castronul cu supă, tătuțu îl trimite la colț.",
-      "en": "Mițu and Baruțu eat at their little table, and Baruțu can't see why almost nothing is allowed at meals. When he tips over the bowl of soup, Daddy sends him to stand in the corner."
-    },
-    "age": 5,
-    "addedAt": "2026-11-22",
-    "year": 1931,
-    "characters": [
-      "Mițu",
-      "Baruțu",
-      "Tătuțu",
-      "Măicuța"
-    ]
-  },
-  {
-    "id": "cartea-cu-jucarii-partea-4",
-    "title": "Cartea cu jucării – partea 4",
-    "author": "Tudor Arghezi",
-    "origin": "romanian",
-    "genre": "poveste",
-    "themes": [
-      "animale",
-      "familie",
-      "prietenie",
-      "copilarie"
-    ],
-    "summary": {
-      "ro": "Mama le spune copiilor, Mițu și Baruțu, o poveste: un măgar trăiește cu o pisică, iar când ea se îmbolnăvește, pleacă să-i aducă mâncare. Un baci îl pune la muncă, dar măgarul fuge acasă, iar oile baciului vin după el.",
-      "en": "Mother tells the children, Mițu and Baruțu, a story: a donkey lives with a cat, and when she falls ill he goes out to find her food. A shepherd puts him to work, but the donkey runs home and the shepherd's sheep follow him."
-    },
-    "age": 5,
-    "addedAt": "2026-11-22",
-    "year": 1931,
-    "characters": [
-      "Mițu",
-      "Baruțu",
-      "Măicuța",
-      "Măgarul",
-      "Pisica",
-      "Baciul"
-    ]
-  },
-  {
-    "id": "cartea-cu-jucarii-partea-5",
-    "title": "Cartea cu jucării – partea 5",
-    "author": "Tudor Arghezi",
-    "origin": "romanian",
-    "genre": "poveste",
-    "themes": [
-      "copilarie",
-      "familie",
-      "umor"
-    ],
-    "summary": {
-      "ro": "Baruțu cere un plic ca să-i scrie lui Bașov, iar tătuțu îl lasă greu, de teamă să nu-l strice. Mițu vrea și ea ceva de la tatăl ei — ochelarii sau ceasul — și toată casa se pregătește de somnul de după-amiază.",
-      "en": "Baruțu asks for an envelope to write to Bașov, and his father reluctantly agrees for fear it will be ruined. Mițu wants something of her own from her father — his glasses or his watch — and the whole house settles down for the afternoon nap."
-    },
-    "age": 5,
-    "addedAt": "2026-11-22",
-    "year": 1931,
-    "characters": [
-      "Baruțu",
-      "Mițu",
-      "Tătuțu"
-    ]
-  },
-  {
-    "id": "cartea-cu-jucarii-partea-9",
-    "title": "Cartea cu jucării – partea 9",
-    "author": "Tudor Arghezi",
-    "origin": "romanian",
-    "genre": "poveste",
-    "themes": [
-      "natura",
-      "calatorie",
-      "padure",
-      "vis"
-    ],
-    "summary": {
-      "ro": "Fiindcă au fost cuminți, tătuțu îi duce pe Mițu și Baruțu într-o plimbare prin câmp, peste apă și pe lângă moară. Le arată un „pom cu păpuși” — un păpușoi — și le făgăduiește o lume întreagă de lucruri de descoperit.",
-      "en": "Because they have been good, father takes Mițu and Baruțu for a walk across the fields, over the water and past the mill. He shows them a \"doll tree\" — a maize stalk — and promises a whole world of things to discover."
-    },
-    "age": 5,
-    "addedAt": "2026-11-22",
-    "year": 1931,
-    "characters": [
-      "Tătuțu",
-      "Mițu",
-      "Baruțu",
-      "Grivei"
-    ]
-  },
-  {
-    "id": "cartea-cu-jucarii-partea-10",
-    "title": "Cartea cu jucării – partea 10",
-    "author": "Tudor Arghezi",
-    "origin": "romanian",
-    "genre": "poveste",
-    "themes": [
-      "umor",
-      "familie",
-      "istetime",
-      "jucarii"
-    ],
-    "summary": {
-      "ro": "Tătuțu le spune copiilor povestea unui ghem de păienjeniș găsit într-un cuib de pițigoi dintr-un plop. De la firul scos de viermele de mătase până la pânza plumburie a păianjenului, micul ghem ascunde deosebirea dintre catifelele colorate și plasa de prins muște și țânțari.",
-      "en": "Father tells the children about a tangled ball of cobwebs he found inside a titmouse's nest in a poplar tree. Comparing the silkworm's colorful threads to the spider's lead-gray silk, he explains how one weaves fine velvets while the other traps flies and mosquitoes."
-    },
-    "age": 5,
-    "addedAt": "2026-11-22",
-    "year": 1931,
-    "characters": [
-      "Tătuțu",
-      "Mițu",
-      "Baruțu"
-    ]
-  },
-  {
-    "id": "cartea-cu-jucarii-partea-12",
-    "title": "Cartea cu jucării – partea 12",
-    "author": "Tudor Arghezi",
-    "origin": "romanian",
-    "genre": "poveste",
-    "themes": [
-      "jucarii",
-      "umor",
-      "calatorie",
-      "copilarie"
-    ],
-    "summary": {
-      "ro": "Baruțu imită tot ce vede și încearcă să facă acasă un lac, un tren și alte minuni, cu urmări pe măsură. Apoi copiii comandă o locomotivă de jucărie și o gară minusculă și se ceartă cine are voie să conducă trenul.",
-      "en": "Baruțu imitates everything he sees and tries to make a lake, a train and other wonders at home, with predictable results. Then the children order a toy locomotive and a tiny station, and quarrel over who gets to drive the train."
-    },
-    "age": 5,
-    "addedAt": "2026-11-22",
-    "year": 1931,
-    "characters": [
-      "Baruțu",
-      "Mițu",
-      "Tătuțu",
-      "Măicuța"
-    ]
-  },
-  {
-    "id": "cartea-cu-jucarii-partea-13",
-    "title": "Cartea cu jucării – partea 13",
-    "author": "Tudor Arghezi",
-    "origin": "romanian",
-    "genre": "poveste",
-    "themes": [
-      "padure",
-      "natura",
-      "vis",
-      "copilarie"
-    ],
-    "summary": {
-      "ro": "Tătuțu îi povestește fetiței despre pădurea copilăriei lui, o pădure în care copacii umblau, iar animalele erau de cauciuc și se umflau cu pompa. La sfârșit, povestea se dovedește a fi un joc de duminică al copiilor din sat.",
-      "en": "Father tells his little girl about the forest of his childhood, where the trees walked and the animals were rubber toys inflated with a pump. In the end the story turns out to be a Sunday game played by the village children."
-    },
-    "age": 5,
-    "addedAt": "2026-11-22",
-    "year": 1931,
-    "characters": [
-      "Tătuțu",
-      "Mițu"
-    ]
-  },
-  {
-    "id": "cartea-cu-jucarii-partea-14",
-    "title": "Cartea cu jucării – partea 14",
-    "author": "Tudor Arghezi",
-    "origin": "romanian",
-    "genre": "poveste",
-    "themes": [
-      "jucarii",
-      "familie",
-      "umor",
-      "copilarie"
-    ],
-    "summary": {
-      "ro": "Baruțu trece printr-o serie de dezamăgiri: cade de pe scaun, răstoarnă farfuria cu friptură și crăpă oglinda dulapului. Ca să-l înveselească, tătuțu îi trimite prin poștă un armăsar de bumbac, cu coamă de coton și copite de mușama.",
-      "en": "Baruțu goes through one disappointment after another: he falls off a chair, tips over his plate of roast chicken and cracks the wardrobe mirror. To cheer him up, father sends him a cotton stallion by post, with a cotton-wool mane and oilcloth hooves."
-    },
-    "age": 5,
-    "addedAt": "2026-11-22",
-    "year": 1931,
-    "characters": [
-      "Baruțu",
-      "Mițu",
-      "Măicuța",
-      "Tătuțu"
-    ]
-  },
-  {
-    "id": "cartea-cu-jucarii-partea-15",
-    "title": "Cartea cu jucării – partea 15",
-    "author": "Tudor Arghezi",
-    "origin": "romanian",
-    "genre": "poveste",
-    "themes": [
-      "copilarie",
-      "familie",
-      "scoala",
-      "istetime"
-    ],
-    "summary": {
-      "ro": "La șapte ani, copiii încep școala, iar Mițu se întreabă cum va fi acolo. Mama o liniștește și îi descrie o sală curată, o profesoară blândă și un abecedar ca o ladă plină de comori, din care literele se strâng, an după an, ca niște mărgele.",
-      "en": "At seven, children start school, and Mițu wonders what it will be like. Her mother reassures her and describes a clean classroom, a gentle teacher and a primer like a chest full of treasures, from which letters are gathered year after year like beads."
-    },
-    "age": 5,
-    "addedAt": "2026-11-22",
-    "year": 1931,
-    "characters": [
-      "Mițu",
-      "Măicuța",
-      "Profesoara"
     ]
   },
   {
@@ -18502,336 +17898,6 @@
     "age": 5
   },
   {
-    "id": "harap-alb-partea-1",
-    "title": "Povestea lui Harap-Alb – partea 1",
-    "author": "Ion Creangă",
-    "genre": "basm",
-    "themes": [
-      "calatorie",
-      "curaj",
-      "magie",
-      "prietenie"
-    ],
-    "characters": [
-      "Harap-Alb",
-      "Spânul",
-      "Sfânta Duminică",
-      "Verde-Împărat"
-    ],
-    "summary": {
-      "ro": "Craiul își pune cei trei feciori la încercare la pod, iar mezinul pleacă spre împărăția lui Verde-Împărat alături de calul său năzdrăvan.",
-      "en": "The king tests his three sons at the bridge, and the youngest sets off for Green Emperor’s realm with his enchanted horse."
-    },
-    "origin": "romanian",
-    "year": 1877
-  },
-  {
-    "id": "harap-alb-partea-2",
-    "title": "Povestea lui Harap-Alb – partea 2",
-    "author": "Ion Creangă",
-    "genre": "basm",
-    "themes": [
-      "calatorie",
-      "curaj",
-      "magie",
-      "prietenie"
-    ],
-    "characters": [
-      "Harap-Alb",
-      "Spânul",
-      "Sfânta Duminică",
-      "Verde-Împărat"
-    ],
-    "summary": {
-      "ro": "Mezinul se rătăcește în pădure și, împotriva sfatului părintesc, îl ia drept călăuză pe Spân, care îl închide într-o fântână și îi fură numele.",
-      "en": "Lost in the forest, the prince ignores his father’s warning and hires the Beardless Man, who traps him in a well and steals his identity."
-    },
-    "origin": "romanian",
-    "year": 1877
-  },
-  {
-    "id": "harap-alb-partea-3",
-    "title": "Povestea lui Harap-Alb – partea 3",
-    "author": "Ion Creangă",
-    "genre": "basm",
-    "themes": [
-      "calatorie",
-      "curaj",
-      "magie",
-      "prietenie"
-    ],
-    "characters": [
-      "Harap-Alb",
-      "Spânul",
-      "Sfânta Duminică",
-      "Verde-Împărat"
-    ],
-    "summary": {
-      "ro": "Ajuns la curtea lui Verde-Împărat sub numele de Harap-Alb, flăcăul e trimis de Spân după sălățile din Grădina Ursului.",
-      "en": "At Green Emperor’s court under the name Harap-Alb, the young man is sent by the impostor to fetch lettuces from the Bear’s Garden."
-    },
-    "origin": "romanian",
-    "year": 1877
-  },
-  {
-    "id": "harap-alb-partea-4",
-    "title": "Povestea lui Harap-Alb – partea 4",
-    "author": "Ion Creangă",
-    "genre": "basm",
-    "themes": [
-      "calatorie",
-      "curaj",
-      "magie",
-      "prietenie"
-    ],
-    "characters": [
-      "Harap-Alb",
-      "Spânul",
-      "Sfânta Duminică",
-      "Verde-Împărat"
-    ],
-    "summary": {
-      "ro": "Cu ajutorul Sfintei Duminici, Harap-Alb scapă de urs și primește o nouă poruncă: să aducă pielea și capul cerbului cu nestemate.",
-      "en": "Helped by Saint Sunday, Harap-Alb survives the bear and faces a new order: to bring back the jewel-studded stag."
-    },
-    "origin": "romanian",
-    "year": 1877
-  },
-  {
-    "id": "harap-alb-partea-5",
-    "title": "Povestea lui Harap-Alb – partea 5",
-    "author": "Ion Creangă",
-    "genre": "basm",
-    "themes": [
-      "calatorie",
-      "curaj",
-      "magie",
-      "prietenie"
-    ],
-    "characters": [
-      "Harap-Alb",
-      "Spânul",
-      "Sfânta Duminică",
-      "Verde-Împărat"
-    ],
-    "summary": {
-      "ro": "Spânul îl trimite pe Harap-Alb tocmai la Împăratul Roș să-i aducă fata; pe drum, voinicul ajută furnicile și albinele.",
-      "en": "The Beardless Man sends Harap-Alb to fetch the Red Emperor’s daughter; along the way, the hero helps ants and bees."
-    },
-    "origin": "romanian",
-    "year": 1877
-  },
-  {
-    "id": "harap-alb-partea-6",
-    "title": "Povestea lui Harap-Alb – partea 6",
-    "author": "Ion Creangă",
-    "genre": "basm",
-    "themes": [
-      "calatorie",
-      "curaj",
-      "magie",
-      "prietenie"
-    ],
-    "characters": [
-      "Harap-Alb",
-      "Spânul",
-      "Sfânta Duminică",
-      "Verde-Împărat"
-    ],
-    "summary": {
-      "ro": "Harap-Alb își face cinci tovarăși năzdrăvani — Gerilă, Flămânzilă, Setilă, Ochilă și Păsări-Lăți-Lungilă — și ajunge la curtea lui Roș-Împărat.",
-      "en": "Harap-Alb befriends five wondrous companions — Gerilă, Flămânzilă, Setilă, Ochilă and Păsări-Lăți-Lungilă — and reaches the Red Emperor’s court."
-    },
-    "origin": "romanian",
-    "year": 1877
-  },
-  {
-    "id": "harap-alb-partea-7",
-    "title": "Povestea lui Harap-Alb – partea 7",
-    "author": "Ion Creangă",
-    "genre": "basm",
-    "themes": [
-      "calatorie",
-      "curaj",
-      "magie",
-      "prietenie"
-    ],
-    "characters": [
-      "Harap-Alb",
-      "Spânul",
-      "Sfânta Duminică",
-      "Verde-Împărat"
-    ],
-    "summary": {
-      "ro": "Împreună cu tovarășii săi, Harap-Alb trece prin casa de aramă înroșită, ospățul uriaș, alegerea macului de nisip și paza fetei de împărat.",
-      "en": "With his companions’ help, Harap-Alb survives the red-hot copper house, the endless feast, sorting poppy seeds from sand, and guarding the princess."
-    },
-    "origin": "romanian",
-    "year": 1877
-  },
-  {
-    "id": "harap-alb-partea-8",
-    "title": "Povestea lui Harap-Alb – partea 8",
-    "author": "Ion Creangă",
-    "genre": "basm",
-    "themes": [
-      "calatorie",
-      "curaj",
-      "magie",
-      "prietenie"
-    ],
-    "characters": [
-      "Harap-Alb",
-      "Spânul",
-      "Sfânta Duminică",
-      "Verde-Împărat"
-    ],
-    "summary": {
-      "ro": "Fata Împăratului Roș îl demască pe Spân, Harap-Alb este înviat cu apă vie și apă moartă și își recapătă tronul.",
-      "en": "The Red Emperor’s daughter exposes the impostor, Harap-Alb is revived with living water, and he claims his rightful throne."
-    },
-    "origin": "romanian",
-    "year": 1877
-  },
-  {
-    "id": "un-colind-de-craciun-partea-1",
-    "title": "Un colind de Crăciun – partea 1",
-    "author": "Charles Dickens",
-    "genre": "roman",
-    "themes": [
-      "craciun",
-      "bunatate",
-      "familie"
-    ],
-    "characters": [
-      "Ebenezer Scrooge",
-      "Bob Cratchit",
-      "Tiny Tim",
-      "Jacob Marley"
-    ],
-    "summary": {
-      "ro": "În Ajunul Crăciunului, bătrânul zgârcit Ebenezer Scrooge respinge orice bucurie a sărbătorii, apoi primește vizita fantomei fostului său asociat, Jacob Marley.",
-      "en": "On Christmas Eve, miserly Ebenezer Scrooge turns away holiday warmth before receiving a visit from the ghost of his late partner, Jacob Marley."
-    },
-    "origin": "british",
-    "year": 1843
-  },
-  {
-    "id": "un-colind-de-craciun-partea-2",
-    "title": "Un colind de Crăciun – partea 2",
-    "author": "Charles Dickens",
-    "genre": "roman",
-    "themes": [
-      "craciun",
-      "bunatate",
-      "familie"
-    ],
-    "characters": [
-      "Ebenezer Scrooge",
-      "Bob Cratchit",
-      "Tiny Tim",
-      "Jacob Marley"
-    ],
-    "summary": {
-      "ro": "Duhul Crăciunurilor Trecute îl poartă pe Scrooge înapoi în copilăria singuratică și în anii tinereții, când încă știa să se bucure alături de ceilalți.",
-      "en": "The Ghost of Christmas Past carries Scrooge back to his lonely boyhood and youth, when he still knew how to share joy with others."
-    },
-    "origin": "british",
-    "year": 1843
-  },
-  {
-    "id": "un-colind-de-craciun-partea-3",
-    "title": "Un colind de Crăciun – partea 3",
-    "author": "Charles Dickens",
-    "genre": "roman",
-    "themes": [
-      "craciun",
-      "bunatate",
-      "familie"
-    ],
-    "characters": [
-      "Ebenezer Scrooge",
-      "Bob Cratchit",
-      "Tiny Tim",
-      "Jacob Marley"
-    ],
-    "summary": {
-      "ro": "Duhul Crăciunului Prezent îi arată cum sărbătoresc oamenii prin oraș și îl duce în casa modestă a funcționarului său, Bob Cratchit, unde micul Tim zâmbește în ciuda bolii.",
-      "en": "The Ghost of Christmas Present shows Scrooge how the town celebrates and brings him to the modest home of his clerk Bob Cratchit and frail Tiny Tim."
-    },
-    "origin": "british",
-    "year": 1843
-  },
-  {
-    "id": "un-colind-de-craciun-partea-4",
-    "title": "Un colind de Crăciun – partea 4",
-    "author": "Charles Dickens",
-    "genre": "roman",
-    "themes": [
-      "craciun",
-      "bunatate",
-      "familie"
-    ],
-    "characters": [
-      "Ebenezer Scrooge",
-      "Bob Cratchit",
-      "Tiny Tim",
-      "Jacob Marley"
-    ],
-    "summary": {
-      "ro": "Scrooge privește din umbră petrecerea nepotului său Fred și descoperă ce cred oamenii despre răceala și avariția lui.",
-      "en": "Scrooge looks on at his nephew Fred’s lively gathering and hears what others truly think of his stinginess."
-    },
-    "origin": "british",
-    "year": 1843
-  },
-  {
-    "id": "un-colind-de-craciun-partea-5",
-    "title": "Un colind de Crăciun – partea 5",
-    "author": "Charles Dickens",
-    "genre": "roman",
-    "themes": [
-      "craciun",
-      "bunatate",
-      "familie"
-    ],
-    "characters": [
-      "Ebenezer Scrooge",
-      "Bob Cratchit",
-      "Tiny Tim",
-      "Jacob Marley"
-    ],
-    "summary": {
-      "ro": "Duhul Crăciunurilor Viitoare, tăcut și întunecat, îi dezvăluie lui Scrooge ce îl așteaptă dacă nu își schimbă felul de a trăi.",
-      "en": "The silent Ghost of Christmas Yet to Come reveals the grim future awaiting Scrooge if he refuses to change."
-    },
-    "origin": "british",
-    "year": 1843
-  },
-  {
-    "id": "un-colind-de-craciun-partea-6",
-    "title": "Un colind de Crăciun – partea 6",
-    "author": "Charles Dickens",
-    "genre": "roman",
-    "themes": [
-      "craciun",
-      "bunatate",
-      "familie"
-    ],
-    "characters": [
-      "Ebenezer Scrooge",
-      "Bob Cratchit",
-      "Tiny Tim",
-      "Jacob Marley"
-    ],
-    "summary": {
-      "ro": "Trezit în dimineața de Crăciun, Scrooge își schimbă viața pe loc: trimite cel mai mare curcan familiei Cratchit și redescoperă bucuria dărniciei.",
-      "en": "Waking on Christmas morning, Scrooge turns over a new leaf: he sends the finest turkey to the Cratchit family and embraces generosity."
-    },
-    "origin": "british",
-    "year": 1843
-  },
-  {
     "id": "tapul-si-sarpele",
     "title": "Țapul și șarpele",
     "author": "Petre Ispirescu",
@@ -19710,32 +18776,12 @@
       "copilarie"
     ],
     "characters": [
-      "Bubu"
-    ],
-    "summary": {
-      "ro": "Poveste muzicală de la Opera Comică pentru Copii: Bubu merge la grădina zoologică și face cunoștință cu animalele prin cântec și onomatopee.",
-      "en": "A musical toddler tale from the Bucharest Comic Opera for Children: Bubu visits the zoo and meets the animals through song and playful sounds."
-    },
-    "origin": "romanian",
-    "year": 2024
-  },
-  {
-    "id": "poveste-bubu-la-zoo-partea-2",
-    "title": "Poveste Bubu la zoo – partea a II-a",
-    "author": "Opera Comică pentru Copii",
-    "genre": "poveste",
-    "themes": [
-      "animale",
-      "muzica",
-      "copilarie"
-    ],
-    "characters": [
       "Bubu",
       "Dora"
     ],
     "summary": {
-      "ro": "Dora și Bubu își continuă plimbarea printre broscuțe, pești și canguri. Când răgetul leului îl sperie pe Bubu, Dora îl ajută să prindă curaj.",
-      "en": "Dora and Bubu continue their walk among frogs, fish and kangaroos. When the lion’s roar frightens Bubu, Dora helps him calm down and face his fear."
+      "ro": "Poveste muzicală de la Opera Comică pentru Copii: Bubu și Dora se plimbă prin grădina zoologică și fac cunoștință cu animalele prin cântec și onomatopee, de la broscuțe și canguri până la leul al cărui răget îl ajută Dora să îl înfrunte cu curaj.",
+      "en": "A musical toddler tale from the Bucharest Comic Opera for Children: Bubu and Dora stroll through the zoo meeting animals through song and playful sounds, from frogs and kangaroos to the lion whose roar Dora helps Bubu face bravely."
     },
     "origin": "romanian",
     "year": 2024
@@ -23873,80 +22919,6 @@
     },
     "addedAt": "2026-11-23",
     "year": 1981
-  },
-  {
-    "id": "aventurile-lui-tom-sawyer-partea-1",
-    "title": "Aventurile lui Tom Sawyer – Partea I: Câinii urlă a năpastă",
-    "author": "Mark Twain",
-    "origin": "american",
-    "genre": "roman",
-    "year": 1876,
-    "themes": [
-      "aventura",
-      "copilarie",
-      "prietenie",
-      "umor"
-    ],
-    "characters": [
-      "Tom Sawyer",
-      "Huckleberry Finn",
-      "Mătușa Polly",
-      "Becky Thatcher"
-    ],
-    "summary": {
-      "ro": "Prima parte a aventurilor lui Tom Sawyer pe malul fluviului Mississippi: șotiile de la școală, prietenia cu Huck Finn și o noapte plină de mister în cimitir.",
-      "en": "Part one of Tom Sawyer’s adventures along the Mississippi: schoolyard mischief, friendship with Huck Finn, and a mysterious midnight in the graveyard."
-    },
-    "addedAt": "2026-11-23"
-  },
-  {
-    "id": "aventurile-lui-tom-sawyer-partea-2",
-    "title": "Aventurile lui Tom Sawyer – Partea a II-a: Piratul brav ce avea să vină",
-    "author": "Mark Twain",
-    "origin": "american",
-    "genre": "roman",
-    "year": 1876,
-    "themes": [
-      "aventura",
-      "copilarie",
-      "prietenie",
-      "pirati"
-    ],
-    "characters": [
-      "Tom Sawyer",
-      "Huckleberry Finn",
-      "Joe Harper"
-    ],
-    "summary": {
-      "ro": "A doua parte a aventurilor lui Tom Sawyer: Tom, Huck și Joe fug pe insula Jackson ca să se facă pirați și se întorc tocmai când satul îi crede pierduți.",
-      "en": "Part two of Tom Sawyer’s adventures: Tom, Huck and Joe run away to Jackson’s Island to become pirates, returning just as the town mourns them."
-    },
-    "addedAt": "2026-11-23"
-  },
-  {
-    "id": "aventurile-lui-tom-sawyer-partea-3",
-    "title": "Aventurile lui Tom Sawyer – Partea a III-a: Șuvoiul de aur",
-    "author": "Mark Twain",
-    "origin": "american",
-    "genre": "roman",
-    "year": 1876,
-    "themes": [
-      "aventura",
-      "curaj",
-      "prietenie",
-      "copilarie"
-    ],
-    "characters": [
-      "Tom Sawyer",
-      "Huckleberry Finn",
-      "Becky Thatcher",
-      "Injun Joe"
-    ],
-    "summary": {
-      "ro": "Ultima parte a aventurilor lui Tom Sawyer: rătăcirea prin peștera McDougal, înfruntarea cu Injun Joe și descoperirea comorii ascunse.",
-      "en": "The final part of Tom Sawyer’s adventures: getting lost in McDougal’s Cave, escaping Injun Joe, and uncovering the hidden treasure."
-    },
-    "addedAt": "2026-11-23"
   },
   {
     "id": "peppi-ciorap-lung",
@@ -82908,150 +81880,6 @@
     "age": 10
   },
   {
-    "id": "tulnicele-iancului-episodul-1",
-    "title": "Tulnicele Iancului. Episodul 1: Onisie",
-    "author": "Dominic Stanca",
-    "origin": "romanian",
-    "genre": "legenda",
-    "themes": [
-      "istorie",
-      "eroi",
-      "curaj",
-      "libertate"
-    ],
-    "characters": [
-      "Avram Iancu",
-      "Onisie",
-      "Mărian din Coșaga"
-    ],
-    "summary": {
-      "ro": "În Munții Apuseni ai anului 1848, sunetul tulnicelor vestește adunarea moților în jurul tânărului tribun Avram Iancu, iar bătrânul Onisie rostește pildele rezistenței.",
-      "en": "In the Apuseni Mountains of 1848, alpine horns rally the locals around young leader Avram Iancu while old Onisie speaks the wisdom of resistance."
-    },
-    "addedAt": "2026-12-13",
-    "year": 1983
-  },
-  {
-    "id": "tulnicele-iancului-episodul-2",
-    "title": "Tulnicele Iancului. Episodul 2: Cireși pentru Iancu",
-    "author": "Dominic Stanca",
-    "origin": "romanian",
-    "genre": "legenda",
-    "themes": [
-      "istorie",
-      "eroi",
-      "curaj",
-      "libertate"
-    ],
-    "characters": [
-      "Avram Iancu",
-      "Onisie",
-      "Mărian din Coșaga"
-    ],
-    "summary": {
-      "ro": "În primăvara anului 1848, Avram Iancu își strânge oastea de moți prin satele Apusenilor, înfruntând iscoadele și pregătind apărarea munților.",
-      "en": "In the spring of 1848, Avram Iancu gathers his mountain army across the Apuseni villages, outmaneuvering scouts and preparing defenses."
-    },
-    "addedAt": "2026-12-13",
-    "year": 1983
-  },
-  {
-    "id": "tulnicele-iancului-episodul-3",
-    "title": "Tulnicele Iancului. Episodul 3: Mărian din Coșaga",
-    "author": "Dominic Stanca",
-    "origin": "romanian",
-    "genre": "legenda",
-    "themes": [
-      "istorie",
-      "eroi",
-      "curaj",
-      "libertate"
-    ],
-    "characters": [
-      "Avram Iancu",
-      "Onisie",
-      "Mărian din Coșaga"
-    ],
-    "summary": {
-      "ro": "Mărian din Coșaga pune la cale un plan curajos alături de moții din Apuseni pentru a sprijini tabăra lui Avram Iancu în zilele aprige ale anului 1848.",
-      "en": "Mărian of Coșaga hatches a daring plan with the mountain folk to back Avram Iancu’s camp during the 1848 uprising."
-    },
-    "addedAt": "2026-12-13",
-    "year": 1983
-  },
-  {
-    "id": "tulnicele-iancului-episodul-4",
-    "title": "Tulnicele Iancului. Episodul 4: Turnul de veghe din Rovina",
-    "author": "Dominic Stanca",
-    "origin": "romanian",
-    "genre": "legenda",
-    "themes": [
-      "istorie",
-      "eroi",
-      "curaj",
-      "libertate"
-    ],
-    "characters": [
-      "Avram Iancu",
-      "Onisie",
-      "Mărian din Coșaga"
-    ],
-    "summary": {
-      "ro": "De pe turnul de veghe din Rovina, oamenii lui Avram Iancu scrutează trecătorile și pregătesc apărarea satelor și pădurilor din Munții Apuseni.",
-      "en": "From the watchtower at Rovina, Avram Iancu’s men guard the mountain passes and ready the defense of the Apuseni valleys."
-    },
-    "addedAt": "2026-12-13",
-    "year": 1983
-  },
-  {
-    "id": "tulnicele-iancului-episodul-5",
-    "title": "Tulnicele Iancului. Episodul 5: Alunele",
-    "author": "Dominic Stanca",
-    "origin": "romanian",
-    "genre": "legenda",
-    "themes": [
-      "istorie",
-      "eroi",
-      "curaj",
-      "libertate"
-    ],
-    "characters": [
-      "Avram Iancu",
-      "Onisie",
-      "Mărian din Coșaga"
-    ],
-    "summary": {
-      "ro": "Într-un ceas de răgaz între luptele din Apuseni, Avram Iancu împarte alune oștenilor săi moți, întărindu-le nădejdea și frăția.",
-      "en": "During a brief pause in the mountain campaign, Avram Iancu shares hazelnuts with his soldiers, lifting spirits through camaraderie."
-    },
-    "addedAt": "2026-12-13",
-    "year": 1983
-  },
-  {
-    "id": "tulnicele-iancului-episodul-6",
-    "title": "Tulnicele Iancului. Episodul 6: Măria Sa, Moțul",
-    "author": "Dominic Stanca",
-    "origin": "romanian",
-    "genre": "legenda",
-    "themes": [
-      "istorie",
-      "eroi",
-      "curaj",
-      "libertate"
-    ],
-    "characters": [
-      "Avram Iancu",
-      "Onisie",
-      "Mărian din Coșaga"
-    ],
-    "summary": {
-      "ro": "Obosit și cu ochii împăienjeniți de drumuri lungi, Avram Iancu poposește la o casă de țărani moți unde este primit cu drag și cinste ca un frate.",
-      "en": "Weary from long journeys, Avram Iancu takes shelter in a peasant cottage where he is welcomed with quiet warmth and reverence."
-    },
-    "addedAt": "2026-12-13",
-    "year": 1983
-  },
-  {
     "id": "calatoria-lui-orfeu",
     "title": "Călătoria lui Orfeu",
     "author": "Mădălin Cristescu",
@@ -83904,523 +82732,6 @@
     "addedAt": "2026-12-13"
   },
   {
-    "id": "winnie-ursuletul-capitolul-1",
-    "title": "Winnie Ursulețul – Capitolul 1",
-    "author": "A. A. Milne",
-    "origin": "british",
-    "genre": "roman",
-    "themes": [
-      "animale",
-      "prietenie",
-      "umor",
-      "padure"
-    ],
-    "characters": [
-      "Winnie Ursulețul",
-      "Christopher Robin"
-    ],
-    "summary": {
-      "ro": "Winnie Ursulețul simte miros de miere sus într-un stejar și apelează la prietenul său Christopher Robin și la un balon albastru ca să se ridice până la albine, dând de bucluc.",
-      "en": "Winnie-the-Pooh smells honey high up in an oak tree and enlists Christopher Robin and a blue balloon to float up toward the bees, leading to sticky mishaps."
-    },
-    "age": 4,
-    "year": 1926,
-    "addedAt": "2026-12-13"
-  },
-  {
-    "id": "winnie-ursuletul-capitolul-2",
-    "title": "Winnie Ursulețul – Capitolul 2",
-    "author": "A. A. Milne",
-    "origin": "british",
-    "genre": "roman",
-    "themes": [
-      "animale",
-      "prietenie",
-      "umor"
-    ],
-    "characters": [
-      "Winnie Ursulețul",
-      "Iepurilă",
-      "Christopher Robin"
-    ],
-    "summary": {
-      "ro": "După ce își termină toată provizia de miere a lui Iepurilă, Winnie Ursulețul rămâne înțepenit în intrarea vizuinii și trebuie să postească o săptămână până când prietenii îl pot trage afară.",
-      "en": "After eating all of Rabbit’s honey and condensed milk, Pooh gets wedged tight in the doorway and has to stay put for a whole week until his friends can pull him free."
-    },
-    "age": 4,
-    "year": 1926,
-    "addedAt": "2026-12-13"
-  },
-  {
-    "id": "winnie-ursuletul-capitolul-3",
-    "title": "Winnie Ursulețul – Capitolul 3",
-    "author": "A. A. Milne",
-    "origin": "british",
-    "genre": "roman",
-    "themes": [
-      "animale",
-      "prietenie",
-      "umor",
-      "iarna"
-    ],
-    "characters": [
-      "Winnie Ursulețul",
-      "Purceluș",
-      "Christopher Robin"
-    ],
-    "summary": {
-      "ro": "Winnie Ursulețul și Purceluș urmăresc niște urme misterioase prin zăpadă în jurul unui pâlc de copaci, crezând că dau de un animal fioros, până când își dau seama că își urmăreau propriile urme.",
-      "en": "Pooh and Piglet track mysterious footprints around a spinney in the snow, convinced they are hunting a Woozle, before realizing they have been following their own tracks."
-    },
-    "age": 4,
-    "year": 1926,
-    "addedAt": "2026-12-13"
-  },
-  {
-    "id": "winnie-ursuletul-capitolul-4",
-    "title": "Winnie Ursulețul – Capitolul 4",
-    "author": "A. A. Milne",
-    "origin": "british",
-    "genre": "roman",
-    "themes": [
-      "animale",
-      "prietenie",
-      "umor"
-    ],
-    "characters": [
-      "Winnie Ursulețul",
-      "Ior",
-      "Bufnița",
-      "Christopher Robin"
-    ],
-    "summary": {
-      "ro": "Măgărușul Ior își pierde coada, iar Winnie Ursulețul merge la Bufnița cea învățată după sfat, unde descoperă că chiar cordonul de la soneria Bufniței era coada rătăcită.",
-      "en": "Eeyore loses his tail, so Pooh goes to Owl for help and soon discovers that Owl’s own bell-pull is actually his friend’s missing tail."
-    },
-    "age": 4,
-    "year": 1926,
-    "addedAt": "2026-12-13"
-  },
-  {
-    "id": "winnie-ursuletul-capitolul-5",
-    "title": "Winnie Ursulețul – Capitolul 5",
-    "author": "A. A. Milne",
-    "origin": "british",
-    "genre": "roman",
-    "themes": [
-      "animale",
-      "prietenie",
-      "umor"
-    ],
-    "characters": [
-      "Winnie Ursulețul",
-      "Purceluș",
-      "Christopher Robin"
-    ],
-    "summary": {
-      "ro": "Winnie Ursulețul și Purceluș sapă o groapă adâncă și pun un borcan cu miere drept momeală ca să prindă un lilifant, dar în capcană cade chiar Ursulețul pofticios.",
-      "en": "Pooh and Piglet dig a deep trap baited with a jar of honey to catch a Heffalump, only for hungry Pooh himself to get his head stuck in the jar inside the pit."
-    },
-    "age": 4,
-    "year": 1926,
-    "addedAt": "2026-12-13"
-  },
-  {
-    "id": "winnie-ursuletul-capitolul-6",
-    "title": "Winnie Ursulețul – Capitolul 6",
-    "author": "A. A. Milne",
-    "origin": "british",
-    "genre": "roman",
-    "themes": [
-      "animale",
-      "prietenie",
-      "cadouri",
-      "umor"
-    ],
-    "characters": [
-      "Ior",
-      "Winnie Ursulețul",
-      "Purceluș",
-      "Bufnița"
-    ],
-    "summary": {
-      "ro": "De ziua lui Ior, Winnie Ursulețul îi cumpără un borcan de miere pe care îl mănâncă pe drum, iar Purceluș sparge din greșeală balonul pe care voia să i-l dăruiască, dar Ior se bucură nespus de oala goală și de resturile balonului.",
-      "en": "For Eeyore’s birthday, Pooh eats the honey from his gift jar along the way and Piglet bursts the balloon he meant to give, yet Eeyore delights in putting the popped balloon in and out of the useful empty pot."
-    },
-    "age": 4,
-    "year": 1926,
-    "addedAt": "2026-12-13"
-  },
-  {
-    "id": "winnie-ursuletul-capitolul-7",
-    "title": "Winnie Ursulețul – Capitolul 7",
-    "author": "A. A. Milne",
-    "origin": "british",
-    "genre": "roman",
-    "themes": [
-      "animale",
-      "prietenie",
-      "pozne",
-      "umor"
-    ],
-    "characters": [
-      "Kanga",
-      "Micul Roo",
-      "Iepurilă",
-      "Winnie Ursulețul",
-      "Purceluș"
-    ],
-    "summary": {
-      "ro": "Iepurilă pune la cale un plan ca să-l schimbe pe micul Roo cu Purceluș din marsupiul lui Kanga, însă Kanga îi întoarce farsa, îi face lui Purceluș baie și îi dă leacul întăritor înainte ca toți să devină buni prieteni.",
-      "en": "Rabbit hatches a plot to swap Piglet for Baby Roo in Kanga’s pouch, but Kanga playfully turns the tables—giving Piglet a bath and spoonful of medicine—before welcoming the newcomers as friends."
-    },
-    "age": 4,
-    "year": 1926,
-    "addedAt": "2026-12-13"
-  },
-  {
-    "id": "winnie-ursuletul-capitolul-8",
-    "title": "Winnie Ursulețul – Capitolul 8",
-    "author": "A. A. Milne",
-    "origin": "british",
-    "genre": "roman",
-    "themes": [
-      "animale",
-      "aventura",
-      "calatorie",
-      "prietenie"
-    ],
-    "characters": [
-      "Christopher Robin",
-      "Winnie Ursulețul",
-      "Purceluș",
-      "Iepurilă"
-    ],
-    "summary": {
-      "ro": "Christopher Robin conduce toată ceata din Pădurea de o Sută de Acri într-o expediție pentru descoperirea Polului Nord, iar Winnie Ursulețul găsește prăjina salvatoare când micul Roo cade în apă.",
-      "en": "Christopher Robin leads the Hundred Acre Wood friends on an “Expotition” to the North Pole, where Pooh accidentally discovers the very Pole while fishing Baby Roo out of the stream."
-    },
-    "age": 4,
-    "year": 1926,
-    "addedAt": "2026-12-13"
-  },
-  {
-    "id": "winnie-ursuletul-capitolul-9",
-    "title": "Winnie Ursulețul – Capitolul 9",
-    "author": "A. A. Milne",
-    "origin": "british",
-    "genre": "roman",
-    "themes": [
-      "animale",
-      "prietenie",
-      "curaj",
-      "natura"
-    ],
-    "characters": [
-      "Purceluș",
-      "Winnie Ursulețul",
-      "Christopher Robin",
-      "Bufnița"
-    ],
-    "summary": {
-      "ro": "După zile întregi de ploaie, căsuța lui Purceluș e înconjurată de ape și el trimite un mesaj într-o sticlă; Winnie Ursulețul plutește pe un borcan mare de miere și, împreună cu Christopher Robin pe o umbrelă, îl salvează.",
-      "en": "After days of heavy rain leave Piglet’s house surrounded by floodwaters, he sends a message in a bottle; Pooh sails out on a giant honey pot and joins Christopher Robin in an overturned umbrella to rescue him."
-    },
-    "age": 4,
-    "year": 1926,
-    "addedAt": "2026-12-13"
-  },
-  {
-    "id": "winnie-ursuletul-capitolul-10",
-    "title": "Winnie Ursulețul – Capitolul 10",
-    "author": "A. A. Milne",
-    "origin": "british",
-    "genre": "roman",
-    "themes": [
-      "animale",
-      "prietenie",
-      "bucurie",
-      "cadouri"
-    ],
-    "characters": [
-      "Christopher Robin",
-      "Winnie Ursulețul",
-      "Purceluș",
-      "Ior"
-    ],
-    "summary": {
-      "ro": "Christopher Robin dă o petrecere festivă în cinstea lui Winnie Ursulețul pentru fapta sa de la inundație, iar prietenul său primește o cutie specială cu creioane colorate în aplauzele tuturor.",
-      "en": "Christopher Robin throws a grand party in honor of Pooh’s flood rescue, presenting his bear friend with a special box of pencils while everyone celebrates together."
-    },
-    "age": 4,
-    "year": 1926,
-    "addedAt": "2026-12-13"
-  },
-  {
-    "id": "ninigra-si-aligru-capitolul-1",
-    "title": "Ninigra și Aligru – Capitolul 1: Scurta întâlnire",
-    "author": "Nina Cassian",
-    "origin": "romanian",
-    "genre": "basm",
-    "themes": [
-      "animale",
-      "prietenie",
-      "curaj",
-      "aventura"
-    ],
-    "characters": [
-      "Ninigra",
-      "Aligru"
-    ],
-    "summary": {
-      "ro": "Doi pui de tigru, Ninigra cea curioasă și Aligru cel cumpătat, se întâlnesc la începutul călătoriei și devin prieteni nedespărțiți în pădurea plină de primejdii.",
-      "en": "Two tiger cubs, curious Ninigra and thoughtful Aligru, meet on the trail and become inseparable companions at the start of their forest journey."
-    },
-    "age": 5,
-    "year": 1969,
-    "addedAt": "2026-12-13"
-  },
-  {
-    "id": "ninigra-si-aligru-capitolul-2",
-    "title": "Ninigra și Aligru – Capitolul 2: Iarmarocul fatal",
-    "author": "Nina Cassian",
-    "origin": "romanian",
-    "genre": "basm",
-    "themes": [
-      "animale",
-      "prietenie",
-      "curaj",
-      "aventura"
-    ],
-    "characters": [
-      "Ninigra",
-      "Aligru"
-    ],
-    "summary": {
-      "ro": "Ninigra și Aligru ajung într-un iarmaroc zgomotos plin de tarabe și minunății, unde fetița tigru dispare pe neașteptate din fața prietenului ei.",
-      "en": "Ninigra and Aligru wander through a bustling fair full of strange sights and stalls, where Ninigra suddenly vanishes from her friend’s sight."
-    },
-    "age": 6,
-    "year": 1969,
-    "addedAt": "2026-12-13"
-  },
-  {
-    "id": "ninigra-si-aligru-capitolul-3",
-    "title": "Ninigra și Aligru – Capitolul 3: În ghearele disperării",
-    "author": "Nina Cassian",
-    "origin": "romanian",
-    "genre": "basm",
-    "themes": [
-      "animale",
-      "prietenie",
-      "curaj",
-      "aventura"
-    ],
-    "characters": [
-      "Ninigra",
-      "Aligru"
-    ],
-    "summary": {
-      "ro": "Răpită și închisă într-o cușcă de maimuțe gălăgioase, Ninigra își plânge dorul de libertate, în timp ce Aligru o caută neîncetat în noapte.",
-      "en": "Captured and locked in a cage guarded by noisy monkeys, Ninigra yearns for freedom while Aligru searches tirelessly through the night."
-    },
-    "age": 5,
-    "year": 1969,
-    "addedAt": "2026-12-13"
-  },
-  {
-    "id": "ninigra-si-aligru-capitolul-4",
-    "title": "Ninigra și Aligru – Capitolul 4: Mlaștina și urmările ei",
-    "author": "Nina Cassian",
-    "origin": "romanian",
-    "genre": "basm",
-    "themes": [
-      "animale",
-      "prietenie",
-      "curaj",
-      "aventura"
-    ],
-    "characters": [
-      "Ninigra",
-      "Aligru"
-    ],
-    "summary": {
-      "ro": "În căutarea prietenei sale, Aligru se rătăcește printr-o mlaștină înșelătoare și dă peste o făptură ciudată care îi cere un târg neașteptat ca să-l lase să treacă.",
-      "en": "Searching for Ninigra, Aligru strays into a treacherous swamp and encounters a strange creature that demands an odd bargain to let him pass."
-    },
-    "age": 7,
-    "year": 1969,
-    "addedAt": "2026-12-13"
-  },
-  {
-    "id": "ninigra-si-aligru-capitolul-5",
-    "title": "Ninigra și Aligru – Capitolul 5: Culoarea salvatoare",
-    "author": "Nina Cassian",
-    "origin": "romanian",
-    "genre": "basm",
-    "themes": [
-      "animale",
-      "prietenie",
-      "curaj",
-      "aventura"
-    ],
-    "characters": [
-      "Ninigra",
-      "Aligru"
-    ],
-    "summary": {
-      "ro": "Un papagal isteț o ajută pe Ninigra să scape din colivie vopsindu-i blana în verde, ca să se poată ascunde nevăzută prin frunzișul junglei.",
-      "en": "A clever parrot helps Ninigra escape her cage by painting her fur green so she can slip unseen through the jungle foliage."
-    },
-    "age": 5,
-    "year": 1969,
-    "addedAt": "2026-12-13"
-  },
-  {
-    "id": "ninigra-si-aligru-capitolul-6",
-    "title": "Ninigra și Aligru – Capitolul 6: Curajul atitudinii",
-    "author": "Nina Cassian",
-    "origin": "romanian",
-    "genre": "basm",
-    "themes": [
-      "animale",
-      "prietenie",
-      "curaj",
-      "aventura"
-    ],
-    "characters": [
-      "Ninigra",
-      "Aligru"
-    ],
-    "summary": {
-      "ro": "Încolțit de amenințările unei fiare fudule, Aligru își adună tot curajul și înțelege că hotărârea și istețimea pot birui forța brută.",
-      "en": "Cornered by a boastful beast’s threats, Aligru musters his courage and discovers that calm resolve can overcome brute strength."
-    },
-    "age": 7,
-    "year": 1969,
-    "addedAt": "2026-12-13"
-  },
-  {
-    "id": "ninigra-si-aligru-capitolul-7",
-    "title": "Ninigra și Aligru – Capitolul 7: Capcana",
-    "author": "Nina Cassian",
-    "origin": "romanian",
-    "genre": "basm",
-    "themes": [
-      "animale",
-      "prietenie",
-      "curaj",
-      "aventura"
-    ],
-    "characters": [
-      "Ninigra",
-      "Aligru"
-    ],
-    "summary": {
-      "ro": "Ninigra cade într-o capcană și se trezește față în față cu un schimb plin de replici istețe și jocuri de cuvinte care îi pun mintea la încercare.",
-      "en": "Ninigra steps into a snare and must rely on quick wit and playful wordplay to navigate an unexpected encounter."
-    },
-    "age": 6,
-    "year": 1969,
-    "addedAt": "2026-12-13"
-  },
-  {
-    "id": "ninigra-si-aligru-capitolul-8",
-    "title": "Ninigra și Aligru – Capitolul 8: Peștera vrăjită",
-    "author": "Nina Cassian",
-    "origin": "romanian",
-    "genre": "basm",
-    "themes": [
-      "animale",
-      "prietenie",
-      "curaj",
-      "aventura"
-    ],
-    "characters": [
-      "Ninigra",
-      "Aligru"
-    ],
-    "summary": {
-      "ro": "Aligru străbate o peșteră plină de ecouri, năluciri și arătări vrăjite, hotărât să treacă de toate iluziile pentru a o regăsi pe Ninigra.",
-      "en": "Aligru ventures through an enchanted cave of echoes and strange visions, determined to overcome every illusion to reach Ninigra."
-    },
-    "age": 7,
-    "year": 1969,
-    "addedAt": "2026-12-13"
-  },
-  {
-    "id": "ninigra-si-aligru-capitolul-9",
-    "title": "Ninigra și Aligru – Capitolul 9: Prizoniegra",
-    "author": "Nina Cassian",
-    "origin": "romanian",
-    "genre": "basm",
-    "themes": [
-      "animale",
-      "prietenie",
-      "curaj",
-      "aventura"
-    ],
-    "characters": [
-      "Ninigra",
-      "Aligru"
-    ],
-    "summary": {
-      "ro": "Capturată din nou, Ninigra trebuie să îndure lecțiile severe de purtare și vorbire ale stăpânilor ei înainte de a fi dusă la târg.",
-      "en": "Taken captive once more, Ninigra endures strict lessons in manners and speech before being put on display at a market."
-    },
-    "age": 6,
-    "year": 1969,
-    "addedAt": "2026-12-13"
-  },
-  {
-    "id": "ninigra-si-aligru-capitolul-10",
-    "title": "Ninigra și Aligru – Capitolul 10: Cele patru litere",
-    "author": "Nina Cassian",
-    "origin": "romanian",
-    "genre": "basm",
-    "themes": [
-      "animale",
-      "prietenie",
-      "curaj",
-      "aventura"
-    ],
-    "characters": [
-      "Ninigra",
-      "Aligru"
-    ],
-    "summary": {
-      "ro": "Aligru pornește pe urmele unor indicii magice alcătuite din litere care îl apropie tot mai mult de locul unde este ascunsă Ninigra.",
-      "en": "Aligru follows a trail of magical letter clues across new realms, drawing closer to the place where Ninigra is held."
-    },
-    "age": 6,
-    "year": 1969,
-    "addedAt": "2026-12-13"
-  },
-  {
-    "id": "ninigra-si-aligru-capitolul-11",
-    "title": "Ninigra și Aligru – Capitolul 11: Lunga regăsire și Epilog",
-    "author": "Nina Cassian",
-    "origin": "romanian",
-    "genre": "basm",
-    "themes": [
-      "animale",
-      "prietenie",
-      "curaj",
-      "aventura"
-    ],
-    "characters": [
-      "Ninigra",
-      "Aligru"
-    ],
-    "summary": {
-      "ro": "După atâtea încercări, Ninigra și Aligru se regăsesc cu bucurie și pornesc împreună spre o viață liniștită, încheind călătoria lor plină de peripeții.",
-      "en": "After many trials apart, Ninigra and Aligru finally reunite and look ahead to a peaceful life together in the epilogue."
-    },
-    "age": 6,
-    "year": 1969,
-    "addedAt": "2026-12-13"
-  },
-  {
     "id": "cocosul-lui-pettson",
     "title": "Cocoșul lui Pettson",
     "author": "Sven Nordqvist",
@@ -84538,121 +82849,6 @@
     },
     "age": 4,
     "year": 1992,
-    "addedAt": "2026-12-13"
-  },
-  {
-    "id": "pruncul-nazdravan-partea-1",
-    "title": "Pruncul năzdrăvan – partea 1",
-    "author": "Vladimir Colin",
-    "origin": "romanian",
-    "genre": "basm",
-    "themes": [
-      "dreptate",
-      "curaj",
-      "magie",
-      "istetime"
-    ],
-    "characters": [
-      "Pruncul năzdrăvan"
-    ],
-    "summary": {
-      "ro": "Un băiețel neobișnuit de ager, Pruncul năzdrăvan, pornește la drum dintr-un sat asuprit de uruitoare și de boieri lacomi, folosind istețimea ca să îi apere pe cei slabi.",
-      "en": "An unusually clever child sets out from a village oppressed by greedy lords and mythical creatures, using his wit to stand up for ordinary folk."
-    },
-    "age": 7,
-    "year": 1958,
-    "addedAt": "2026-12-13"
-  },
-  {
-    "id": "pruncul-nazdravan-partea-2",
-    "title": "Pruncul năzdrăvan – partea 2",
-    "author": "Vladimir Colin",
-    "origin": "romanian",
-    "genre": "basm",
-    "themes": [
-      "dreptate",
-      "curaj",
-      "magie",
-      "istetime"
-    ],
-    "characters": [
-      "Pruncul năzdrăvan"
-    ],
-    "summary": {
-      "ro": "Pruncul năzdrăvan își duce isprăvile la capăt, păcălindu-i pe judecătorii și jandarmii nedrepți cu un cocon fermecat până când pacea și dreptatea se întorc printre oameni.",
-      "en": "The wondrous child outsmarts unjust judges and gendarmes with the help of a charmed cocoon until peace and fairness return to the village."
-    },
-    "age": 7,
-    "year": 1958,
-    "addedAt": "2026-12-13"
-  },
-  {
-    "id": "mustatile-fara-pereche-partea-1",
-    "title": "Mustățile fără pereche – partea 1",
-    "author": "Vladimir Colin",
-    "origin": "romanian",
-    "genre": "basm",
-    "themes": [
-      "umor",
-      "aventura",
-      "curaj",
-      "eroi"
-    ],
-    "characters": [
-      "Ghinărarul"
-    ],
-    "summary": {
-      "ro": "Un ostaș sărac se pomenește cu niște mustăți uriașe care îi schimbă viața peste noapte și îl poartă până la curtea regelui, unde toată lumea privește uimită.",
-      "en": "A humble soldier sprouts a pair of enormous mustaches that change his fortune overnight and lead him all the way to the king’s court."
-    },
-    "age": 10,
-    "year": 1958,
-    "addedAt": "2026-12-13"
-  },
-  {
-    "id": "mustatile-fara-pereche-partea-2",
-    "title": "Mustățile fără pereche – partea 2",
-    "author": "Vladimir Colin",
-    "origin": "romanian",
-    "genre": "basm",
-    "themes": [
-      "umor",
-      "aventura",
-      "curaj",
-      "eroi"
-    ],
-    "characters": [
-      "Ghinărarul"
-    ],
-    "summary": {
-      "ro": "Devenit Ghinărar, eroul ajunge din greșeală în palatul unui împărat vecin, înfruntă oștile pornite împotriva lui și câștigă prețuirea suveranului.",
-      "en": "Now known as the General, the hero stumbles into a neighboring emperor’s palace, faces the royal guard, and earns the ruler’s respect."
-    },
-    "age": 7,
-    "year": 1958,
-    "addedAt": "2026-12-13"
-  },
-  {
-    "id": "mustatile-fara-pereche-partea-3",
-    "title": "Mustățile fără pereche – partea 3",
-    "author": "Vladimir Colin",
-    "origin": "romanian",
-    "genre": "basm",
-    "themes": [
-      "umor",
-      "aventura",
-      "curaj",
-      "eroi"
-    ],
-    "characters": [
-      "Ghinărarul"
-    ],
-    "summary": {
-      "ro": "Vestea mustăților năzdrăvane face înconjurul lumii după ce îl scot din primejdie pe Ghinărar, însă o întâmplare caraghioasă la masă le pune capăt isprăvilor.",
-      "en": "Fame of the giant mustaches spreads far and wide after they save the General from peril, until a comical mishap under a banquet table brings their feats to an end."
-    },
-    "age": 7,
-    "year": 1958,
     "addedAt": "2026-12-13"
   },
   {
@@ -87853,5 +86049,224 @@
       "en": "A mysterious peddler brings enchanted candies that transform whoever tastes them in hilarious ways. Once the sweets fall into the hands of both children and grown-ups, the whole town is swept into magical comedy."
     },
     "addedAt": "2026-12-13"
+  },
+  {
+    "id": "winnie-ursuletul",
+    "title": "Winnie Ursulețul",
+    "author": "A. A. Milne",
+    "year": 1926,
+    "genre": "roman",
+    "origin": "british",
+    "themes": [
+      "animale",
+      "prietenie",
+      "umor",
+      "padure",
+      "iarna",
+      "cadouri",
+      "pozne",
+      "aventura",
+      "calatorie",
+      "curaj",
+      "natura",
+      "bucurie"
+    ],
+    "characters": [
+      "Winnie Ursulețul",
+      "Christopher Robin",
+      "Iepurilă",
+      "Purceluș",
+      "Ior",
+      "Bufnița",
+      "Kanga",
+      "Micul Roo"
+    ],
+    "summary": {
+      "ro": "În Pădurea de o Sută de Acri, ursulețul de pluș Winnie trece prin tot felul de pățanii alături de prietenii săi Purceluș, Ior, Iepurilă, Bufnița, Kanga, micul Roo și Christopher Robin: caută miere în copac, urmărește urme prin zăpadă, pleacă în expediție și serbează împreună cu toată ceata.",
+      "en": "In the Hundred Acre Wood, teddy bear Winnie-the-Pooh shares gentle adventures with Piglet, Eeyore, Rabbit, Owl, Kanga, Roo and Christopher Robin: hunting for honey, tracking footprints in the snow, going on an expedition and celebrating together."
+    },
+    "addedAt": "2026-12-13"
+  },
+  {
+    "id": "aventurile-lui-tom-sawyer",
+    "title": "Aventurile lui Tom Sawyer",
+    "author": "Mark Twain",
+    "year": 1876,
+    "genre": "roman",
+    "origin": "american",
+    "themes": [
+      "aventura",
+      "copilarie",
+      "prietenie",
+      "umor",
+      "pirati",
+      "curaj"
+    ],
+    "characters": [
+      "Tom Sawyer",
+      "Huckleberry Finn",
+      "Mătușa Polly",
+      "Becky Thatcher",
+      "Joe Harper",
+      "Injun Joe"
+    ],
+    "summary": {
+      "ro": "Pe malul fluviului Mississippi, năzdrăvanul Tom Sawyer și prietenul său Huckleberry Finn își petrec copilăria între șotii la școală, o fugă ca pirați pe insula Jackson, o noapte tulburătoare în cimitir și căutarea comorii lui Injun Joe prin peștera McDougal.",
+      "en": "Along the Mississippi River, mischievous Tom Sawyer and his friend Huckleberry Finn live through schoolboy pranks, running off to play pirates on Jackson Island, a fateful midnight in the graveyard and hunting Injun Joe’s hidden treasure in McDougal’s Cave."
+    }
+  },
+  {
+    "id": "pruncul-nazdravan",
+    "title": "Pruncul năzdrăvan",
+    "author": "Vladimir Colin",
+    "year": 1958,
+    "genre": "basm",
+    "origin": "romanian",
+    "themes": [
+      "dreptate",
+      "curaj",
+      "magie",
+      "istetime"
+    ],
+    "characters": [
+      "Pruncul năzdrăvan"
+    ],
+    "summary": {
+      "ro": "Un băiețel neobișnuit de ager, Pruncul năzdrăvan, pornește la drum dintr-un sat asuprit de boieri lacomi și îi păcălește pe judecătorii și jandarmii nedrepți cu istețime și cu un cocon fermecat, până când dreptatea se întoarce printre oameni.",
+      "en": "An unusually quick-witted child sets out from a village oppressed by greedy boyars and outsmarts unjust judges and gendarmes using clever tricks and a magic cocoon until fairness returns to the villagers."
+    }
+  },
+  {
+    "id": "mustatile-fara-pereche",
+    "title": "Mustățile fără pereche",
+    "author": "Vladimir Colin",
+    "year": 1958,
+    "genre": "basm",
+    "origin": "romanian",
+    "themes": [
+      "umor",
+      "aventura",
+      "curaj",
+      "eroi"
+    ],
+    "characters": [
+      "Ghinărarul"
+    ],
+    "summary": {
+      "ro": "Un ostaș sărac se pomenește peste noapte cu niște mustăți uriașe care îl duc până la curtea împărătească. Ajuns Ghinărar, înfruntă oști întregi și primejdii cu ajutorul mustăților năzdrăvane, până când o pățanie caraghioasă la masă le pune capăt isprăvilor.",
+      "en": "A poor soldier wakes up with enormous magical moustaches that carry him all the way to the imperial court. Made a general, he faces whole armies thanks to his wondrous moustaches, until a comical mishap at the dinner table brings their adventures to an end."
+    }
+  },
+  {
+    "id": "tulnicele-iancului",
+    "title": "Tulnicele Iancului",
+    "author": "Dominic Stanca",
+    "year": 1983,
+    "genre": "legenda",
+    "origin": "romanian",
+    "themes": [
+      "istorie",
+      "eroi",
+      "curaj",
+      "libertate"
+    ],
+    "characters": [
+      "Avram Iancu",
+      "Onisie",
+      "Mărian din Coșaga"
+    ],
+    "summary": {
+      "ro": "În Munții Apuseni ai anului 1848, sunetul tulnicelor adună moții în jurul tribunului Avram Iancu. De la pildele bătrânului Onisie și planurile lui Mărian din Coșaga până la veghile din Rovina și popasurile în casele țăranilor, moții își apără împreună munții și libertatea.",
+      "en": "In the Apuseni Mountains of 1848, the call of the alpine horns gathers the Moți villagers around Avram Iancu. From elder Onisie’s parables and the watchtower at Rovina to quiet respites among mountain families, the people stand together to defend their valleys and freedom."
+    }
+  },
+  {
+    "id": "calatoria-lui-vlad-in-celalalt-taram",
+    "title": "Călătoria lui Vlad în celălalt tărâm",
+    "author": "Sînziana Popescu",
+    "year": 2005,
+    "genre": "roman",
+    "origin": "romanian",
+    "themes": [
+      "aventura",
+      "calatorie",
+      "magie",
+      "mitologie",
+      "empatie",
+      "zmei",
+      "curaj",
+      "istetime"
+    ],
+    "characters": [
+      "Vlad Ionescu",
+      "Andilandi",
+      "Mărunțica",
+      "Calul Năzdrăvan",
+      "Iona",
+      "Blajinul Ion",
+      "Ursitoarele",
+      "Sfânta Duminică",
+      "Ruja",
+      "Craiul Aram",
+      "Zmeoaica Zbârcia",
+      "Uriașa Lucia",
+      "Sânziana",
+      "Solomonarul Mar"
+    ],
+    "summary": {
+      "ro": "Sceptic față de poveștile din satul bunicii despre iele și strigoi, Vlad Ionescu ajunge pe Celălalt Tărâm după întâlnirea cu strigoiul Iona. Alături de zâna Mărunțica și Calul Năzdrăvan, trebuie să ocrotească pasărea măiastră Andilandi, străbătând lumea Blajinilor, împărăția zmeilor și regatul căpcânilor.",
+      "en": "Skeptical of village tales about fairies and spirits, Vlad Ionescu is swept into the Otherworld after meeting Iona. Joined by the tiny fairy Mărunțica and a talking enchanted horse, he protects the magical bird Andilandi across the lands of the Blajini, dragons and ogres."
+    },
+    "addedAt": "2026-11-22"
+  },
+  {
+    "id": "andilandi",
+    "title": "Andilandi",
+    "author": "Sînziana Popescu",
+    "year": 2009,
+    "genre": "roman",
+    "origin": "romanian",
+    "themes": [
+      "frati",
+      "calatorie",
+      "magie",
+      "padure",
+      "mitologie",
+      "aventura",
+      "curaj",
+      "cooperare",
+      "prietenie",
+      "mister",
+      "zmei"
+    ],
+    "characters": [
+      "Andrei",
+      "Lucia",
+      "Andilandi",
+      "Mărunțica",
+      "Calul Năzdrăvan",
+      "Vlad Ionescu",
+      "Iana",
+      "Smara",
+      "Rusalca Ruxanda",
+      "Piticul Barbă-Roșie",
+      "Balaurul Venin",
+      "Solomonarul Mar",
+      "Piticul Barbă-Albastră",
+      "Balaurul Văpaie",
+      "Statu-Palmă-Barbă-Cot",
+      "Zâna Păsărilor",
+      "Căpcânul Boc",
+      "Iona",
+      "Craiul Aram",
+      "Ruja",
+      "Blajina Maria",
+      "Crăiasa Albinelor"
+    ],
+    "summary": {
+      "ro": "După întoarcerea lui Vlad, gemenii Andrei și Lucia pășesc pe Celălalt Tărâm alături de Mărunțica și Calul Năzdrăvan pentru a salva pasărea măiastră Andilandi. Drumul îi poartă prin Pădurea Fiarelor, munții piticilor, ținutul uriașilor și regatul căpcânilor și al zmeilor, până la izbândă.",
+      "en": "Following Vlad’s return, twins Andrei and Lucia cross into the Otherworld with Mărunțica and the enchanted horse to rescue the magical bird Andilandi, journeying through the Beast Forest, dwarf mountains, giant valleys, ogre kitchens and the land of dragons."
+    },
+    "addedAt": "2026-11-22"
   }
 ]

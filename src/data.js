@@ -20,6 +20,13 @@ export const allStories = catalog.stories;
 export const allVersions = catalog.versions;
 export const REPO = 'https://github.com/liviux/povesteca';
 
+export const partsOf = (v) => (v?.parts?.length ? v.parts : v ? [{ title: null, duration: v.duration, start: v.start, end: v.end, links: v.links || [] }] : []);
+export const linksOf = (v, partIdx = 0) => {
+  const parts = partsOf(v);
+  return parts[Math.max(0, Math.min(partIdx, parts.length - 1))]?.links || [];
+};
+export const hasParts = (v) => Boolean(v?.parts?.length > 1);
+
 // Mood filters run before rendering, so keep missing values list-shaped too.
 for (const v of allVersions) v.moods ??= [];
 
@@ -157,7 +164,7 @@ export function portrait(url, size = 160) {
 function sourceCover(v) {
   if (!v || v.cover === false) return null;
   if (typeof v.cover === 'string') return v.cover;
-  for (const l of v.links || []) {
+  for (const l of linksOf(v, 0)) {
     if (l.type === 'archive') return `https://archive.org/services/img/${l.id}`;
     if (l.type === 'youtube') return `https://i.ytimg.com/vi/${l.id}/mqdefault.jpg`;
   }
@@ -221,7 +228,7 @@ export function bestVersion(storyId, ratings = {}, all = false) {
   const vs = (all ? allVersionsByStory : versionsByStory).get(storyId) || [];
   return [...vs].sort(byRecommended(ratings))[0];
 }
-const linkRank = (v) => ({ audio: 0, youtube: 1, archive: 2 }[v.links[0].type] ?? 3);
+const linkRank = (v) => ({ audio: 0, youtube: 1, archive: 2 }[linksOf(v, 0)[0]?.type] ?? 3);
 export const byRecommended = (ratings) => (a, b) =>
   ((ratings[b.id]?.[1] || 0) >= 3 ? score(ratings[b.id]) : 0) - ((ratings[a.id]?.[1] || 0) >= 3 ? score(ratings[a.id]) : 0) ||
   (b.quality || 0) - (a.quality || 0) ||
@@ -263,7 +270,7 @@ function* indexer() {
       fields: [
         [10, words([s.title, ...(s.altTitles || []), v.title].join(' ')).map(id)],
         [6, words([...authorsOf(s), ...(s.characters || []), ...(peopleByVersion.get(v.id) || [])].join(' ')).map(id)],
-        [4, words([sourceById.get(v.sourceId)?.name, col?.title, col?.code, s.year, v.year, label('origin', s.origin, 'ro'), label('origin', s.origin, 'en')].join(' ')).map(id)],
+        [4, words([sourceById.get(v.sourceId)?.name, col?.title, col?.code, s.year, v.year, label('origin', s.origin, 'ro'), label('origin', s.origin, 'en'), ...(v.parts || []).map((p) => p.title)].join(' ')).map(id)],
         [2, [...cached(s.id, () => [s.summary?.ro, s.summary?.en].join(' ')), ...(s.themes || []).flatMap((t) => en('themes', t)), ...(v.moods || []).flatMap((m) => en('moods', m)),
           ...en('kind', v.kind), ...en('voices', v.voices), ...en('sfx', v.sfx), ...en('music', v.music), ...en('genre', s.genre)]],
       ],

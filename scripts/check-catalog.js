@@ -66,6 +66,35 @@ for (const s of stories) {
 
 const LINK_RANK = { audio: 0, youtube: 1, archive: 2, link: 3 };
 const linkOwner = new Map();
+function validateLinks(at, links, defaultStart, defaultEnd, versionId) {
+  let prevRank = -1;
+  let orderWarned = false;
+  for (const l of links || []) {
+    const r = LINK_RANK[l.type];
+    if (r != null) {
+      if (r < prevRank && !orderWarned) {
+        warn(`${at}: links should be ordered audio -> youtube -> archive -> link`);
+        orderWarned = true;
+      }
+      prevRank = Math.max(prevRank, r);
+    }
+    const s = l.start ?? defaultStart, e = l.end ?? defaultEnd;
+    if (s != null && e != null && e <= s) err(`${at}: end before start`);
+    const span = s != null || e != null ? `#${s || 0}-${e || ''}` : '';
+    const baseKey = l.type === 'archive' ? `archive:${l.id}/${l.file}` : l.type === 'youtube' ? `youtube:${l.id}` : l.type === 'audio' ? `audio:${l.url}` : `url:${l.url}`;
+    const key = baseKey + span;
+    if (l.type === 'archive' && (!l.id || !l.file)) err(`${at}: archive link needs id and file`);
+    if (l.type === 'audio' && (!l.url || !/^https?:\/\//.test(l.url))) err(`${at}: audio link needs url`);
+    if (l.type === 'link' && !/^https?:\/\/.+/.test(l.url || '')) err(`${at}: external link needs an HTTP(S) URL`);
+    if (l.type === 'youtube' && !/^[\w-]{11}$/.test(l.id || '')) err(`${at}: bad YouTube id "${l.id}"`);
+    if (!['archive', 'audio', 'youtube', 'link'].includes(l.type)) err(`${at}: link type "${l.type}"`);
+    // the same file or video in two versions means one production was entered twice
+    if (linkOwner.has(key) && linkOwner.get(key) !== versionId) err(`${at}: ${key} is already used by ${linkOwner.get(key)} (merge them as one recording with several links)`);
+    linkOwner.set(key, versionId);
+    if (rejectedLinks.has(baseKey) || rejectedLinks.has(key)) err(`${at}: link ${key} is in catalog/rejected.json`);
+  }
+}
+
 for (const v of versions) {
   const at = `version ${v.id}`;
   if (!S.has(v.storyId)) err(`${at}: unknown storyId "${v.storyId}"`);
@@ -87,32 +116,27 @@ for (const v of versions) {
   if (v.quality != null && !(Number.isInteger(v.quality) && v.quality >= 1 && v.quality <= 5)) err(`${at}: quality must be 1-5`);
   if (v.start != null && v.end != null && v.end <= v.start) err(`${at}: end before start`);
   if ('cover' in v && v.cover !== false && (typeof v.cover !== 'string' || !/^https?:\/\//.test(v.cover))) err(`${at}: cover can only be false or an image URL`);
-  if (!v.links?.length) err(`${at}: needs at least one link`);
-  let prevRank = -1;
-  let orderWarned = false;
-  for (const l of v.links || []) {
-    const r = LINK_RANK[l.type];
-    if (r != null) {
-      if (r < prevRank && !orderWarned) {
-        warn(`${at}: links should be ordered audio -> youtube -> archive -> link`);
-        orderWarned = true;
+  if (v.parts != null) {
+    if (!Array.isArray(v.parts) || v.parts.length < 2) err(`${at}: parts must have at least 2 entries`);
+    if (v.links?.length) err(`${at}: use either links or parts, not both`);
+    if (Array.isArray(v.parts)) {
+      let total = 0;
+      v.parts.forEach((p, i) => {
+        const pat = `${at} part ${i + 1}`;
+        if (typeof p.title !== 'string' || !p.title.trim()) err(`${pat}: title is required`);
+        if (!Number.isInteger(p.duration) || p.duration < 30) err(`${pat}: duration must be at least 30 seconds`);
+        else total += p.duration;
+        if (p.start != null && p.end != null && p.end <= p.start) err(`${pat}: end before start`);
+        if (!p.links?.length) err(`${pat}: needs at least one link`);
+        validateLinks(pat, p.links, p.start ?? v.start, p.end ?? v.end, v.id);
+      });
+      if (v.parts.every((p) => Number.isInteger(p.duration) && p.duration >= 30) && total !== v.duration) {
+        err(`${at}: duration (${v.duration}) must equal sum of parts (${total})`);
       }
-      prevRank = Math.max(prevRank, r);
     }
-    const s = l.start ?? v.start, e = l.end ?? v.end;
-    if (s != null && e != null && e <= s) err(`${at}: end before start`);
-    const span = s != null || e != null ? `#${s || 0}-${e || ''}` : '';
-    const baseKey = l.type === 'archive' ? `archive:${l.id}/${l.file}` : l.type === 'youtube' ? `youtube:${l.id}` : l.type === 'audio' ? `audio:${l.url}` : `url:${l.url}`;
-    const key = baseKey + span;
-    if (l.type === 'archive' && (!l.id || !l.file)) err(`${at}: archive link needs id and file`);
-    if (l.type === 'audio' && (!l.url || !/^https?:\/\//.test(l.url))) err(`${at}: audio link needs url`);
-    if (l.type === 'link' && !/^https?:\/\/.+/.test(l.url || '')) err(`${at}: external link needs an HTTP(S) URL`);
-    if (l.type === 'youtube' && !/^[\w-]{11}$/.test(l.id || '')) err(`${at}: bad YouTube id "${l.id}"`);
-    if (!['archive', 'audio', 'youtube', 'link'].includes(l.type)) err(`${at}: link type "${l.type}"`);
-    // the same file or video in two versions means one production was entered twice
-    if (linkOwner.has(key) && linkOwner.get(key) !== v.id) err(`${at}: ${key} is already used by ${linkOwner.get(key)} (merge them as one recording with several links)`);
-    linkOwner.set(key, v.id);
-    if (rejectedLinks.has(baseKey) || rejectedLinks.has(key)) err(`${at}: link ${key} is in catalog/rejected.json`);
+  } else {
+    if (!v.links?.length) err(`${at}: needs at least one link`);
+    validateLinks(at, v.links, v.start, v.end, v.id);
   }
 }
 

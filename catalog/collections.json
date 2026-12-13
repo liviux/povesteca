@@ -1050,43 +1050,12 @@
     "sourceId": "eteatru",
     "url": "https://eteatru.ro/spectacole/andilandi-calatoria-gemenilor-dincolo-de-poiana-vie-id349.html",
     "items": [
-      "andilandi-episodul-1-2021",
-      "andilandi-episodul-2-2021",
-      "andilandi-episodul-3-2021",
-      "andilandi-episodul-4-2021",
-      "andilandi-episodul-5-2021",
-      "andilandi-episodul-6-2021",
-      "calatoria-lui-vlad-in-celalalt-taram-episodul-1-2018",
-      "calatoria-lui-vlad-in-celalalt-taram-episodul-2-2018",
-      "calatoria-lui-vlad-in-celalalt-taram-episodul-3-2018",
-      "calatoria-lui-vlad-in-celalalt-taram-episodul-4-2018"
+      "andilandi-2021",
+      "calatoria-lui-vlad-in-celalalt-taram-2018"
     ],
     "description": {
       "ro": "Ciclul radiofonic modern după Sînziana Popescu inspirat de basmele și ființele mitologiei românești.",
       "en": "Modern multi-episode radio drama series by Sînziana Popescu inspired by Romanian folklore and mythology."
-    }
-  },
-  {
-    "id": "seria-cartea-cu-jucarii-1967",
-    "title": "Cartea cu jucării (1967)",
-    "type": "series",
-    "sourceId": "radio-arhive",
-    "url": "https://radio-arhive.ro/articol/teatrul-naional-radiofonic-pentru-copii-tudor-arghezi-cartea-cu-jucarii-1967/2908161/5171/2",
-    "items": [
-      "cartea-cu-jucarii-partea-2-radio-1967",
-      "cartea-cu-jucarii-partea-3-radio-1967",
-      "cartea-cu-jucarii-partea-4-radio-1967",
-      "cartea-cu-jucarii-partea-5-radio-1967",
-      "cartea-cu-jucarii-partea-9-radio-1967",
-      "cartea-cu-jucarii-partea-10-radio-1967",
-      "cartea-cu-jucarii-partea-12-radio-1967",
-      "cartea-cu-jucarii-partea-13-radio-1967",
-      "cartea-cu-jucarii-partea-14-radio-1967",
-      "cartea-cu-jucarii-partea-15-radio-1967"
-    ],
-    "description": {
-      "ro": "Înregistrarea istorică din 6 decembrie 1967 din Fonoteca de Aur Radio România, cu Mitzura Arghezi și Ludovic Antal (10 episoade de cel puțin 3 minute).",
-      "en": "The 1967 Radio România Golden Archive broadcast of Tudor Arghezi’s stories, keeping the 10 episodes of at least 3 minutes."
     }
   },
   {
@@ -1207,8 +1176,7 @@
       "zoo-top-un-spectacol-formidabil-culturalia-2003",
       "spargatorul-de-nuci-cavalerul-jucariilor-culturalia-2003",
       "spargatorul-de-nuci-culturalia-2003",
-      "croitorasul-cel-viteaz-culturalia-2003-partea-1",
-      "croitorasul-cel-viteaz-culturalia-2003-partea-2",
+      "croitorasul-cel-viteaz-culturalia-2003",
       "vrajitorul-apelor-culturalia-2003",
       "mielul-cu-flori-de-aur-arhiva",
       "intamplare-cu-o-veverita-culturalia-2004",
@@ -1252,9 +1220,7 @@
       "floarea-albastra-culturalia-2003",
       "vrajitoarea-si-printul-fermecat-culturalia-2003",
       "neghinita-culturalia-2003",
-      "neghinita-culturalia-2003-2",
       "o-nunta-ca-n-povesti-culturalia-2003",
-      "o-nunta-ca-n-povesti-culturalia-2003-2",
       "lupul-si-purcelusul-culturalia-2003",
       "fata-marii-culturalia-2003",
       "toboganul-fricos-culturalia-2003",
@@ -1338,7 +1304,6 @@
       "povestea-unei-povesti-2-culturalia-2000",
       "cearta-surorilor-culturalia-2000",
       "floarea-vie-culturalia-2000",
-      "floarea-vie-culturalia-2000-2",
       "bradutul-imbufnat-culturalia-1999",
       "povestea-unui-fulgulet-razlet-culturalia-1999",
       "don-barzoi-toaca-sonor-culturalia-1999",
@@ -1539,9 +1504,6 @@
       "ursul-vulpea-si-omul-cel-sarac-culturalia-2003",
       "hainele-imparatului-culturalia-2003",
       "povestea-porcului-culturalia-2003",
-      "povestea-porcului-culturalia-2003-2",
-      "povestea-porcului-culturalia-2003-3",
-      "povestea-porcului-culturalia-2003-4",
       "aventura-culturalia-1981",
       "strugurii-ursului-culturalia-1981",
       "baiatul-raul-si-soarele-culturalia-1981",
@@ -3219,46 +3181,6 @@
     }
   },
   {
-    "id": "seria-harap-alb-puck",
-    "title": "Povestea lui Harap-Alb (Teatrul „Puck”, 8 părți)",
-    "type": "series",
-    "sourceId": "teatrul-puck",
-    "url": "https://teatrulpuck.ro/audiopuck-2/",
-    "items": [
-      "harap-alb-partea-1-puck",
-      "harap-alb-partea-2-puck",
-      "harap-alb-partea-3-puck",
-      "harap-alb-partea-4-puck",
-      "harap-alb-partea-5-puck",
-      "harap-alb-partea-6-puck",
-      "harap-alb-partea-7-puck",
-      "harap-alb-partea-8-puck"
-    ],
-    "description": {
-      "ro": "Basmul integral al lui Ion Creangă în 8 părți, în lectura actriței Adina Ungur și cu ilustrația muzicală a lui Attila Nagy (AudioPuck, 2020).",
-      "en": "Ion Creangă’s complete fairy tale in 8 parts, read by actress Adina Ungur with musical accompaniment by Attila Nagy (AudioPuck, 2020)."
-    }
-  },
-  {
-    "id": "seria-un-colind-de-craciun-puck",
-    "title": "Un colind de Crăciun (Teatrul „Puck”, 6 părți)",
-    "type": "series",
-    "sourceId": "teatrul-puck",
-    "url": "https://teatrulpuck.ro/audiopuck-2/",
-    "items": [
-      "un-colind-de-craciun-partea-1-puck",
-      "un-colind-de-craciun-partea-2-puck",
-      "un-colind-de-craciun-partea-3-puck",
-      "un-colind-de-craciun-partea-4-puck",
-      "un-colind-de-craciun-partea-5-puck",
-      "un-colind-de-craciun-partea-6-puck"
-    ],
-    "description": {
-      "ro": "Romanul lui Charles Dickens în 6 părți, în lectura actriței Dana Bonțidean și cu ilustrația muzicală a lui Attila Nagy (AudioPuck, 2020).",
-      "en": "Charles Dickens’s Christmas classic in 6 parts, read by actress Dana Bonțidean with musical accompaniment by Attila Nagy (AudioPuck, 2020)."
-    }
-  },
-  {
     "id": "seria-trilogia-creanga-gong",
     "title": "Trilogia Creangă – Teatrul „Gong” Sibiu",
     "type": "series",
@@ -3379,7 +3301,6 @@
     "items": [
       "poveste-bubu-la-mare-opera-comica",
       "poveste-bubu-la-zoo-opera-comica",
-      "poveste-bubu-la-zoo-partea-2-opera-comica",
       "poveste-bubu-si-fulgii-de-nea-opera-comica",
       "poveste-bubu-si-anotimpurile-opera-comica",
       "poveste-bubu-simfonie-in-farfurie-opera-comica"
@@ -3463,8 +3384,7 @@
     "sourceId": "yt-teatrul-ion-creanga",
     "url": "https://www.youtube.com/playlist?list=PLJbeIW93zIFIhAb0OcmW7Fs-c8aQhwqh5",
     "items": [
-      "secretul-micilor-gradinari-partea-1-tic",
-      "secretul-micilor-gradinari-partea-2-tic",
+      "secretul-micilor-gradinari-tic",
       "barnabe-vindeca-planeta-tic",
       "planeta-e-casa-noastra-ema-si-eric-recicleaza-tic",
       "ema-si-eric-au-grija-de-natura-tic"
@@ -3700,8 +3620,7 @@
       "aleodor-imparat-oancea",
       "punguta-cu-doi-bani-oancea",
       "ursul-pacalit-de-vulpe-oancea",
-      "amintiri-din-copilarie-1-oancea",
-      "amintiri-din-copilarie-2-oancea"
+      "amintiri-din-copilarie-oancea"
     ],
     "description": {
       "ro": "Povești și basme de Ion Creangă și Petre Ispirescu din seria „Povești ascultătoare” (2022), citite de Damian Victor Oancea. Sunt în ordinea în care au apărut.",
@@ -3759,9 +3678,7 @@
       "puiul-de-pom-rm",
       "alice-in-tara-minunilor-rm",
       "cenusar-voinicul-rm",
-      "tom-sawyer-1-rm",
-      "tom-sawyer-2-rm",
-      "tom-sawyer-3-rm",
+      "tom-sawyer-rm",
       "craiasa-zapezii-rm",
       "peppi-ciorap-lung-rm",
       "amintiri-din-copilarie-rm",
@@ -4076,76 +3993,6 @@
     }
   },
   {
-    "id": "seria-tulnicele-iancului",
-    "title": "Tulnicele Iancului (1983, 6 episoade)",
-    "type": "series",
-    "sourceId": "yt-teatru-radiofonic",
-    "url": "https://www.youtube.com/@teatruradiofonic6362",
-    "items": [
-      "tulnicele-iancului-ep-1-1983",
-      "tulnicele-iancului-ep-2-1983",
-      "tulnicele-iancului-ep-3-1983",
-      "tulnicele-iancului-ep-4-1983",
-      "tulnicele-iancului-ep-5-1983",
-      "tulnicele-iancului-ep-6-1983"
-    ],
-    "description": {
-      "ro": "Seria istorică în 6 episoade de Dominic Stanca, în regia Soranei Coroamă-Stanca, cu Radu Beligan în rolul tribunului Avram Iancu (Teatrul Național Radiofonic, 1983).",
-      "en": "Dominic Stanca’s six-episode historical radio series directed by Sorana Coroamă-Stanca, starring Radu Beligan as Avram Iancu (Romanian National Radio Theatre, 1983)."
-    }
-  },
-  {
-    "id": "seria-zana-zorilor-povesti-alese",
-    "title": "Zâna Zorilor (Povești alese, 6 părți)",
-    "type": "series",
-    "sourceId": "povesti-alese",
-    "url": "https://www.youtube.com/@mihaiamarie7370",
-    "items": [
-      "zana-zorilor-partea-1-povesti-alese",
-      "zana-zorilor-partea-2-povesti-alese",
-      "zana-zorilor-partea-3-povesti-alese",
-      "zana-zorilor-partea-4-povesti-alese",
-      "zana-zorilor-partea-5-povesti-alese",
-      "zana-zorilor-partea-6-povesti-alese"
-    ],
-    "description": {
-      "ro": "Basmul integral „Zâna Zorilor” de Ioan Slavici în 6 părți, în lectura actorului Mihai Amarie.",
-      "en": "Ioan Slavici’s complete fairy tale “Zâna Zorilor” in 6 parts, narrated by actor Mihai Amarie."
-    }
-  },
-  {
-    "id": "seria-neghinita-povesti-alese",
-    "title": "Neghiniță (Povești alese, 3 părți)",
-    "type": "series",
-    "sourceId": "povesti-alese",
-    "url": "https://www.youtube.com/@mihaiamarie7370",
-    "items": [
-      "neghinita-partea-1-povesti-alese",
-      "neghinita-partea-2-povesti-alese",
-      "neghinita-partea-3-povesti-alese"
-    ],
-    "description": {
-      "ro": "Povestea „Neghiniță” de Barbu Ștefănescu Delavrancea în 3 părți, în lectura actorului Mihai Amarie.",
-      "en": "Barbu Ștefănescu Delavrancea’s “Neghiniță” in 3 parts, narrated by actor Mihai Amarie."
-    }
-  },
-  {
-    "id": "seria-amintiri-din-copilarie-povesti-alese",
-    "title": "Amintiri din copilărie (Povești alese, 3 părți)",
-    "type": "series",
-    "sourceId": "povesti-alese",
-    "url": "https://www.youtube.com/@mihaiamarie7370",
-    "items": [
-      "amintiri-din-copilarie-partea-1-povesti-alese",
-      "amintiri-din-copilarie-partea-2-povesti-alese",
-      "amintiri-din-copilarie-partea-3-4-povesti-alese"
-    ],
-    "description": {
-      "ro": "Lectura integrală a „Amintirilor din copilărie” de Ion Creangă în 3 părți, realizată de Mihai Amarie.",
-      "en": "Mihai Amarie’s complete 3-part reading of Ion Creangă’s “Childhood Memories”."
-    }
-  },
-  {
     "id": "seria-stop-arsuri-oameni-mici",
     "title": "Campania STOP ARSURI (Oameni mici și mari)",
     "type": "series",
@@ -4159,53 +4006,6 @@
     "description": {
       "ro": "Trei povești despre prevenirea arsurilor și siguranța celor mici acasă, scrise de Adriana Ștefan și spuse de actori ai seriei „Oameni mici și mari” (2024).",
       "en": "Three children’s stories about preventing burns and staying safe at home, written by Adriana Ștefan and performed by actors of “Oameni mici și mari” (2024)."
-    }
-  },
-  {
-    "id": "seria-winnie-ursuletul-oancea",
-    "title": "Winnie Ursulețul (Damian Victor Oancea, 10 capitole)",
-    "type": "series",
-    "sourceId": "cutiuta-cu-povesti",
-    "url": "https://www.youtube.com/@povestiascultatoare5048",
-    "items": [
-      "winnie-ursuletul-cap-1-oancea",
-      "winnie-ursuletul-cap-2-oancea",
-      "winnie-ursuletul-cap-3-oancea",
-      "winnie-ursuletul-cap-4-oancea",
-      "winnie-ursuletul-cap-5-oancea",
-      "winnie-ursuletul-cap-6-oancea",
-      "winnie-ursuletul-cap-7-oancea",
-      "winnie-ursuletul-cap-8-oancea",
-      "winnie-ursuletul-cap-9-oancea",
-      "winnie-ursuletul-cap-10-oancea"
-    ],
-    "description": {
-      "ro": "Romanul clasic al lui A. A. Milne în traducerea Zoei Dumitrescu-Bușulenga, citit integral în 10 capitole de Damian Victor Oancea (2024).",
-      "en": "A. A. Milne’s classic Winnie-the-Pooh read in Romanian in 10 chapters by Damian Victor Oancea (2024)."
-    }
-  },
-  {
-    "id": "seria-ninigra-si-aligru-oancea",
-    "title": "Ninigra și Aligru (Damian Victor Oancea, 11 capitole)",
-    "type": "series",
-    "sourceId": "cutiuta-cu-povesti",
-    "url": "https://www.youtube.com/@povestiascultatoare5048",
-    "items": [
-      "ninigra-si-aligru-cap-1-oancea",
-      "ninigra-si-aligru-cap-2-oancea",
-      "ninigra-si-aligru-cap-3-oancea",
-      "ninigra-si-aligru-cap-4-oancea",
-      "ninigra-si-aligru-cap-5-oancea",
-      "ninigra-si-aligru-cap-6-oancea",
-      "ninigra-si-aligru-cap-7-oancea",
-      "ninigra-si-aligru-cap-8-oancea",
-      "ninigra-si-aligru-cap-9-oancea",
-      "ninigra-si-aligru-cap-10-oancea",
-      "ninigra-si-aligru-cap-11-oancea"
-    ],
-    "description": {
-      "ro": "Povestea în versuri a Ninei Cassian despre cei doi pui de tigru, citită integral în 11 capitole de Damian Victor Oancea (2020).",
-      "en": "Nina Cassian’s rhyming tale of two tiger cubs read in 11 chapters by Damian Victor Oancea (2020)."
     }
   },
   {
@@ -4224,37 +4024,6 @@
     "description": {
       "ro": "Cinci povești cu moș Pettson și motanul Findus de Sven Nordqvist, citite de Damian Victor Oancea (2021).",
       "en": "Five stories from Sven Nordqvist’s Pettson and Findus series read in Romanian by Damian Victor Oancea (2021)."
-    }
-  },
-  {
-    "id": "seria-pruncul-nazdravan-oancea",
-    "title": "Pruncul năzdrăvan (Vladimir Colin, 2 părți)",
-    "type": "series",
-    "sourceId": "cutiuta-cu-povesti",
-    "url": "https://www.youtube.com/@povestiascultatoare5048",
-    "items": [
-      "pruncul-nazdravan-partea-1-oancea",
-      "pruncul-nazdravan-partea-2-oancea"
-    ],
-    "description": {
-      "ro": "Basmul „Pruncul năzdrăvan” din volumul „Basmele Omului” de Vladimir Colin, în două părți citite de Damian Victor Oancea (2020).",
-      "en": "Vladimir Colin’s fairy tale “The Wondrous Child” read in two parts by Damian Victor Oancea (2020)."
-    }
-  },
-  {
-    "id": "seria-mustatile-fara-pereche-oancea",
-    "title": "Mustățile fără pereche (Vladimir Colin, 3 părți)",
-    "type": "series",
-    "sourceId": "cutiuta-cu-povesti",
-    "url": "https://www.youtube.com/@povestiascultatoare5048",
-    "items": [
-      "mustatile-fara-pereche-partea-1-oancea",
-      "mustatile-fara-pereche-partea-2-oancea",
-      "mustatile-fara-pereche-partea-3-oancea"
-    ],
-    "description": {
-      "ro": "Basmul „Mustățile fără pereche” din „Basmele Omului” de Vladimir Colin, în trei părți citite de Damian Victor Oancea (2020).",
-      "en": "Vladimir Colin’s fairy tale “The Matchless Mustaches” read in three parts by Damian Victor Oancea (2020)."
     }
   },
   {

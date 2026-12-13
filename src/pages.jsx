@@ -2,11 +2,11 @@ import { useMemo, useState, useEffect, useRef } from 'preact/hooks';
 import {
   stories, versions, sources, collections, storyById, versionById, sourceById, collectionById, versionsByStory, versionsBySource,
   allStories, allVersions, allVersionsByStory, allVersionsBySource, fits, storyFits, hiddenCount, limited,
-  storiesByAuthor, authorsOf, collectionOf, peopleByVersion, catalogFilters, loadBrowse, norm, compareRo, cover, storyCover, portrait, linkUrl, linkLabel, duplicateMap, search, applyFilters, sortVersions, shuffle, randomStoryRank, bestVersion, FILTER_KEYS, DURATIONS, splitNames, REPO, personInfo, storyLinks, personUrl, rolesIn,
+  storiesByAuthor, authorsOf, collectionOf, peopleByVersion, catalogFilters, loadBrowse, norm, compareRo, cover, storyCover, portrait, linkUrl, linkLabel, linksOf, hasParts, duplicateMap, search, applyFilters, sortVersions, shuffle, randomStoryRank, bestVersion, FILTER_KEYS, DURATIONS, splitNames, REPO, personInfo, storyLinks, personUrl, rolesIn,
 } from './data.js';
 import { label, ENUMS, fmtDur, fmtTime } from './i18n.js';
 import { useStore, useT, set, state, navigate, toggleIn, voteBlock, vote } from './store.js';
-import { play, toggle, savedOffset, surprise } from './player.jsx';
+import { play, toggle, switchLink, closePlayer, savedOffset, savedPartPos, surprise } from './player.jsx';
 import { Icon, Cover, PlayButton, FavButton, Rating, Traits, VersionCard, StoryCard, Pick } from './ui.jsx';
 
 const title = (txt) => { document.title = txt ? `${txt} · Povesteca` : 'Povesteca · povești audio pentru copii'; };
@@ -538,6 +538,7 @@ function VersionRow({ v, best, dupOf }) {
   const who = names(v, t);
   const p = s.player;
   const src = sourceById.get(v.sourceId);
+  const firstLinks = linksOf(v, 0);
   return (
     <article class={'vrow' + (best ? ' best' : '')}>
       <Cover src={cover(v, 96)} title={storyById.get(v.storyId).title} seed={v.id} size={96} />
@@ -549,20 +550,20 @@ function VersionRow({ v, best, dupOf }) {
           </div>
         )}
         <h3><a href={`/inregistrare/${v.id}`}>{v.title}</a></h3>
-        <p class="card-sub">{label('kind', v.kind, lang)} · {fmtDur(v.duration)}{v.year ? ` · ${v.year}` : ''} · {src.name}</p>
+        <p class="card-sub">{label('kind', v.kind, lang)} · {fmtDur(v.duration)}{hasParts(v) ? ` · ${t.nParts(v.parts.length)}` : ''}{v.year ? ` · ${v.year}` : ''} · {src.name}</p>
         {who && <p class="who"><Icon n={v.voices === 'narator' ? 'mic' : 'cast'} size={16} />{who}</p>}
         <div class="card-foot"><Traits v={v} /><Rating id={v.id} compact /></div>
-        {v.links.length > 1 && (
+        {!hasParts(v) && firstLinks.length > 1 && (
           <div class="vrow-mirrors">
             <span class="muted">{t.otherMirrors}:</span>
-            {v.links.map((l, i) => {
+            {firstLinks.map((l, i) => {
               const active = p.id === v.id && p.link === i && p.status !== 'ended';
               const playing = active && ['playing', 'loading'].includes(p.status);
               return (
                 <button type="button" class="mirror-btn" aria-pressed={active}
                   onClick={() => (playing ? toggle() : play(v.id, undefined, i))}>
                   <Icon n={playing ? 'pause' : 'play'} size={12} />
-                  <span>{linkLabel(l, src, v.links)}</span>
+                  <span>{linkLabel(l, src, firstLinks)}</span>
                 </button>
               );
             })}
@@ -596,10 +597,16 @@ export function VersionPage({ id }) {
   // the credits that go in the top box, in this order (the cast has its own list below it)
   const crew = ['director', 'adaptation', 'music', 'songs', 'soundDesign', 'narrator'].filter((k) => c[k]?.length);
   const est = (k) => v.estimated?.includes(k) && <abbr class="est" title={t.estimated}>≈</abbr>;
-  const pos = savedOffset(v, s.pos[v.id]);
+  const multi = hasParts(v);
+  const sp = savedPartPos(v, s.pos[v.id]);
+  const canResume = multi
+    ? (sp.part > 0 || sp.offset > 10) && sp.totalOffset < v.duration - 20
+    : sp.offset > 10 && sp.offset < v.duration - 20;
   const person = (n) => <PersonLink name={n} />;
   const others = (versionsByStory.get(story.id) || []).filter((x) => x.id !== v.id);
   const p = s.player;
+  const curPart = multi ? (p.id === v.id ? p.part : sp.part) : 0;
+  const curLinks = linksOf(v, curPart);
   const ready = s.details;
   return (
     <main id="main" tabindex="-1" class="wrap page">
@@ -608,10 +615,10 @@ export function VersionPage({ id }) {
         <div class="detail-text">
           <p class="eyebrow"><a href={`/poveste/${story.id}`}>{t.story}: {story.title}</a></p>
           <h1>{v.title}</h1>
-          <p class="byline"><Authors s={story} /> · {label('kind', v.kind, lang)} · {fmtDur(v.duration)}</p>
+          <p class="byline"><Authors s={story} /> · {label('kind', v.kind, lang)} · {fmtDur(v.duration)}{multi ? ` · ${t.nParts(v.parts.length)}` : ''}</p>
           <div class="actions">
-            {pos > 10 && pos < v.duration - 20
-              ? <><PlayButton v={v} cls="btn primary big" label={t.resume(fmtTime(pos))} /><PlayButton v={v} cls="btn ghost" label={t.fromStart} from="start" /></>
+            {canResume
+              ? <><PlayButton v={v} cls="btn primary big" label={multi ? t.resumePart(sp.part + 1, sp.offset >= 5 ? fmtTime(sp.offset) : null) : t.resume(fmtTime(sp.offset))} /><PlayButton v={v} cls="btn ghost" label={t.fromStart} from="start" /></>
               : <PlayButton v={v} cls="btn primary big" label={t.play} />}
             <FavButton list="favVersions" id={v.id} title={v.title} withText />
           </div>
@@ -619,11 +626,64 @@ export function VersionPage({ id }) {
         </div>
       </section>
 
+      {multi && (
+        <section class="parts-section" aria-labelledby="parts-h">
+          <h2 id="parts-h">{t.partsH} {cnt(v.parts.length)}</h2>
+          <ol class="parts-list">
+            {v.parts.map((pt, i) => {
+              const active = p.id === v.id && p.part === i && !['ended', 'error'].includes(p.status);
+              const playing = active && ['playing', 'loading'].includes(p.status);
+              const first = pt.links[0];
+              return (
+                <li key={i} class={active ? 'on' : null}>
+                  {first.type === 'link' ? (
+                    <a class="part-row" href={linkUrl(first)} target="_blank" rel="noopener" onClick={closePlayer}>
+                      <span class="part-num">{i + 1}</span>
+                      <span class="part-icon"><Icon n="ext" size={14} /></span>
+                      <span class="part-title">{pt.title}</span>
+                      <span class="part-dur">{fmtDur(pt.duration)}</span>
+                    </a>
+                  ) : (
+                    <button type="button" class="part-row" aria-pressed={active}
+                      onClick={() => (active ? toggle() : play(v.id, 'start', 0, i))}>
+                      <span class="part-num">{i + 1}</span>
+                      <span class="part-icon"><Icon n={playing ? 'pause' : 'play'} size={14} /></span>
+                      <span class="part-title">{pt.title}</span>
+                      <span class="part-dur">{fmtDur(pt.duration)}</span>
+                    </button>
+                  )}
+                  {pt.links.length > 1 && (
+                    <div class="part-mirrors">
+                      {pt.links.map((l, li) => {
+                        const mActive = active && p.link === li;
+                        const mPlaying = mActive && ['playing', 'loading'].includes(p.status);
+                        const lbl = linkLabel(l, src, pt.links);
+                        if (l.type === 'link') {
+                          return <a key={li} class="mirror-btn" href={linkUrl(l)} target="_blank" rel="noopener"><span>{lbl}</span><Icon n="ext" size={14} /></a>;
+                        }
+                        return (
+                          <button key={li} type="button" class="mirror-btn" aria-pressed={mActive}
+                            onClick={() => (mActive ? toggle() : play(v.id, 'start', li, i))}>
+                            <Icon n={mPlaying ? 'pause' : 'play'} size={12} />
+                            <span>{lbl}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
+                </li>
+              );
+            })}
+          </ol>
+        </section>
+      )}
+
       <div class="detail-cols">
         <section aria-labelledby="ab">
           <h2 id="ab">{t.about}</h2>
           <dl class="facts">
             <dt>{t.facts.duration}</dt><dd>{fmtDur(v.duration)}</dd>
+            {multi && <><dt>{t.facts.parts}</dt><dd>{t.nParts(v.parts.length)}</dd></>}
             {story.year && <><dt>{t.facts.storyYear}</dt><dd>{story.year}</dd></>}
             {v.year && <><dt>{t.facts.recYear}</dt><dd>{v.year}</dd></>}
             {story.origin && <><dt>{t.facts.origin}</dt><dd><a href={`/explorare?origin=${encodeURIComponent(story.origin)}`}>{label('origin', story.origin, lang)}</a></dd></>}
@@ -633,15 +693,15 @@ export function VersionPage({ id }) {
             <dt>{t.facts.source}</dt><dd><a href={`/sursa/${src.id}`}>{src.name}</a></dd>
             {col && <><dt>{t.facts.disc}</dt><dd>{col.c.code ? <><a href={`/colectie/${col.c.id}`}>{col.c.code}</a> · {col.c.title}</> : <a href={`/colectie/${col.c.id}`}>{col.c.title}</a>}</dd></>}
             <dt class="links-dt">{t.facts.links}</dt>
-            <dd class="links-dd"><ul class="links">{v.links.map((l, i) => {
-              const lbl = linkLabel(l, src, v.links);
+            <dd class="links-dd"><ul class="links">{curLinks.map((l, i) => {
+              const lbl = linkLabel(l, src, curLinks);
               if (l.type === 'link') return <li class="link-row"><a class="mirror-btn" href={linkUrl(l)} target="_blank" rel="noopener"><span>{lbl}</span><Icon n="ext" size={16} /></a></li>;
-              const active = p.id === v.id && p.link === i && p.status !== 'ended';
+              const active = p.id === v.id && p.part === curPart && p.link === i && !['ended', 'error'].includes(p.status);
               const playing = active && ['playing', 'loading'].includes(p.status);
               return (
                 <li class="link-row">
                   <button type="button" class="mirror-btn" aria-pressed={active}
-                    onClick={() => (playing ? toggle() : play(v.id, undefined, i))}>
+                    onClick={() => (active ? toggle() : p.id === v.id && p.part === curPart && !['ended', 'error'].includes(p.status) ? switchLink(i) : play(v.id, undefined, i))}>
                     <Icon n={playing ? 'pause' : 'play'} size={12} />
                     <span>{lbl}</span>
                   </button>

@@ -2,6 +2,15 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.52.0] - 2026-12-13
+
+### Added
+- Multi-part recording support: productions split across several files or videos now list every part on the recording page, play continuously from one part to the next, offer a part picker and prev/next controls in the player and Good night mode, and remember both the part and timestamp where you left off.
+- In Good night mode, “End of part” stops playback when the current part finishes and saves your spot at the start of the next part.
+
+### Changed
+- Consolidated 48 multi-part productions (including *Povestea lui Harap-Alb* by Teatrul „Puck”, *Un colind de Crăciun*, *Zâna Zorilor*, *Tulnicele Iancului*, *Aventurile lui Tom Sawyer*, *Winnie Ursulețul*, *Ninigra și Aligru*, *Andilandi*, and *Călătoria lui Vlad în celălalt tărâm*) into single unified recordings, while keeping standalone anthology episodes and sequels separate.
+
 ## [1.51.0] - 2026-12-13
 
 ### Added

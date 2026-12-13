@@ -275,8 +275,8 @@ img { display: block; max-width: 100%; }
 .pick-txt > :not(.on) { visibility: hidden; }
 .combo-list.pick-list { position: absolute; z-index: 30; top: calc(100% + 6px); left: 0; min-width: 100%; width: max-content; max-width: calc(100vw - 24px); max-height: min(340px, 60dvh); }
 /* in the player the list opens upwards, from the right edge */
-.dock .pick-list { top: auto; bottom: calc(100% + 6px); left: auto; right: 0; }
-.night .pick-list { left: 50%; translate: -50%; }
+.dock .pick-list { top: auto; bottom: calc(100% + 6px); left: auto; right: 0; max-width: min(320px, calc(100vw - 24px)); }
+.night .pick-list { left: 50%; translate: -50%; max-width: min(320px, calc(100vw - 24px)); }
 .combo-field { position: relative; display: block; }
 /* the open list floats over the page, so the scrolling filter panel neither clips it nor grows */
 .combo-field .combo-list { position: fixed; z-index: 30; }
@@ -335,8 +335,8 @@ img { display: block; max-width: 100%; }
 .mirror-btn > .icon:first-child { display: inline; vertical-align: -1px; margin-right: 5px; }
 .mirror-btn:hover { border-color: var(--ink); }
 /* 36px pills, 44px to a finger */
-.mirror-btn, .mirror-ext, .dock-switch { position: relative; }
-.mirror-btn::after, .mirror-ext::after, .dock-switch::after { content: ''; position: absolute; inset: -4px 0; }
+.mirror-btn, .mirror-ext, .dock-switch, .dock-part { position: relative; }
+.mirror-btn::after, .mirror-ext::after, .dock-switch::after, .dock-part::after { content: ''; position: absolute; inset: -4px 0; }
 .mirror-btn[aria-pressed='true'] { background: var(--primary); border-color: var(--primary); color: var(--primary-ink); }
 .vrow h3 a { text-decoration: none; }
 .vrow h3 a:hover { text-decoration: underline; }
@@ -347,6 +347,21 @@ img { display: block; max-width: 100%; }
   .vrow { grid-template-columns: 96px 1fr auto; align-items: center; }
   .vrow-actions { grid-column: auto; flex-direction: column; align-items: stretch; }
 }
+
+.parts-section { margin-bottom: 36px; }
+.parts-section h2 { margin-bottom: 12px; }
+.parts-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.parts-list li { background: var(--surface); border-radius: var(--radius-sm); box-shadow: var(--shadow); border: 2px solid transparent; transition: border-color .15s; min-width: 0; }
+.parts-list li.on { border-color: var(--primary); }
+.part-row { width: 100%; min-height: 48px; padding: 10px 14px; border: 0; background: none; color: var(--ink); display: flex; align-items: center; gap: 10px; text-align: left; text-decoration: none; font: inherit; cursor: pointer; border-radius: calc(var(--radius-sm) - 2px); }
+.part-row:hover { background: var(--surface-2); }
+.part-num { min-width: 24px; font-weight: 800; color: var(--muted); font-variant-numeric: tabular-nums; flex: none; }
+.part-icon { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--surface-2); color: var(--ink); display: grid; place-items: center; }
+.parts-list li.on .part-icon { background: var(--primary); color: var(--primary-ink); }
+.part-title { flex: 1; min-width: 0; font-weight: 700; overflow-wrap: anywhere; }
+.part-dur { flex: none; font-size: 13.5px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+.part-mirrors { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 14px 12px 48px; }
+@media (max-width: 480px) { .part-mirrors { padding-left: 14px; } }
 
 .detail-cols { display: grid; gap: 32px; }
 .detail-cols h2 { margin-bottom: 12px; }
@@ -537,8 +552,8 @@ body:has(.dock.has-video) { padding-bottom: calc(var(--dock-h) + 248px); }
 }
 .dock-bar > .btn { grid-area: main; justify-self: start; }
 .dock-side { grid-area: side; display: flex; align-items: center; gap: 4px; }
-.dock-switch { display: inline-flex; align-items: center; gap: 4px; min-height: 36px; padding: 4px 10px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface-2); color: var(--ink); font-size: 13px; font-weight: 800; white-space: nowrap; cursor: pointer; }
-.dock-switch:hover { border-color: var(--ink); }
+.dock-switch, .dock-part { display: inline-flex; align-items: center; gap: 4px; min-height: 36px; padding: 4px 10px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface-2); color: var(--ink); font-size: 13px; font-weight: 800; white-space: nowrap; cursor: pointer; }
+.dock-switch:hover, .dock-part:hover { border-color: var(--ink); }
 /* phones: the title needs the room; the other sources stay on the recording page and in Good night */
 @container (max-width: 480px) { .dock-switch { display: none; } }
 /* a narrower computer: "2/3" alone (the button's name and tooltip say "Schimbă sursa"), so the right side fits its share */
@@ -550,7 +565,9 @@ body:has(.dock.has-video) { padding-bottom: calc(var(--dock-h) + 248px); }
 .dock-rate.on { background: var(--surface-2); box-shadow: inset 0 0 0 1.5px var(--line); }
 .controls { display: flex; align-items: center; gap: 4px; }
 .controls-mid, .controls-end { display: inline-flex; align-items: center; gap: inherit; }
-.controls .skip { display: none; }
+.controls .skip, .controls .part-nav { display: none; }
+.controls .part-nav:disabled { opacity: .35; pointer-events: none; }
+@container (min-width: 720px) { .controls .part-nav { display: inline-grid; } }
 .controls .skip small { position: absolute; font-size: 9px; font-weight: 800; top: 50%; left: 50%; transform: translate(-50%, -38%); }
 .main-play { width: 48px; height: 48px; border-radius: 50%; border: 0; background: var(--primary); color: var(--primary-ink); display: grid; place-items: center; flex: none; transition: transform .15s; }
 .main-play:hover { transform: scale(1.05); }
@@ -621,6 +638,9 @@ input[type='range']::-moz-range-thumb { width: 16px; height: 16px; border-radius
   .night .dock-vol { display: none; }
 }
 @container (max-width: 599px) {
+  .dock-side { position: relative; }
+  .dock-side .pick:has(.dock-part) { position: static; }
+  .dock-side .pick:has(.dock-part) .pick-list { right: 0; max-width: calc(100vw - 24px); }
   .dock-main { flex-wrap: wrap; justify-content: center; row-gap: 0; }
   .dock-main .progress-row { order: -1; flex-basis: 100%; }
   .dock-m-only { display: inline-flex; align-items: center; }
@@ -668,6 +688,10 @@ body:has(.night) .dock-bar { display: none; }
 .night-now { display: grid; justify-items: center; text-align: center; gap: 10px; }
 .night-now > .cover { width: min(220px, 60vw); border-radius: 22px; margin-bottom: 8px; opacity: .92; }
 .night-now h3 { font-size: 26px; }
+.night-parts { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: center; max-width: 100%; }
+.night-parts .icon-btn:disabled { opacity: .35; pointer-events: none; }
+.night-parts .pick { min-width: 0; max-width: min(280px, calc(100vw - 132px)); }
+.night-parts .chip { max-width: 100%; padding-block: 6px; line-height: 1.25; white-space: normal; text-align: center; justify-content: center; }
 .night-source { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; color: var(--muted); }
 .controls.big { gap: 18px; margin-top: 8px; }
 .controls.big .skip { display: inline-grid; width: 56px; height: 56px; }
