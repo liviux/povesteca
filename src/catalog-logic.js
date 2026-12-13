@@ -30,6 +30,8 @@ export const rawLinksOf = (v, partIdx = 0) => {
 
 export const hasParts = (v) => Boolean(v?.parts?.length > 1);
 export const hasNonYoutubeLink = (links) => Boolean(links?.some((l) => l?.type && l.type !== 'youtube'));
+export const findActiveLinkIndex = (links, activeLink) => (activeLink ? (links || []).indexOf(activeLink) : -1);
+export const clampLinkIndex = (links, idx) => Math.max(0, Math.min(idx || 0, Math.max(0, (links?.length || 1) - 1)));
 
 export function filterLinksList(links, hideYoutube = false) {
   const raw = links || [];

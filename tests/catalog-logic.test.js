@@ -4,7 +4,7 @@ import {
   fitsAge, fitsYoutube, fitsRecording, filterLinks, partsOf,
   applyFilters, sortVersions, similarStories, duplicateMap, score,
   buildSearchStateSync, runSearch, spanOf, savedPartPos, savedOffset,
-  SHARD_COUNT, shardOf,
+  SHARD_COUNT, shardOf, findActiveLinkIndex, clampLinkIndex,
 } from '../src/catalog-logic.js';
 import { label, ENUMS } from '../src/i18n.js';
 
@@ -61,6 +61,29 @@ test('fitsAge, fitsYoutube, fitsRecording and filterLinks work accurately', () =
   assert.equal(partsOf(sampleVersions[5], true)[0].links.length, 1);
   assert.equal(partsOf(sampleVersions[5], true)[0].links[0].type, 'audio');
   assert.equal(partsOf(sampleVersions[5], true)[1].links[0].type, 'youtube');
+
+  // Reconcile active playing link index across hideYoutube toggles
+  const ytFirstVer = {
+    id: 'vy',
+    links: [{ type: 'youtube', id: 'yyyyyyyyyyy' }, { type: 'archive', id: 'discY', file: 'y.mp3' }],
+  };
+  const filteredHideOn = filterLinks(ytFirstVer, 0, true);
+  assert.equal(filteredHideOn.length, 1);
+  const playingArchive = filteredHideOn[0];
+  const linksAfterShowYt = filterLinks(ytFirstVer, 0, false);
+  assert.equal(findActiveLinkIndex(linksAfterShowYt, playingArchive), 1);
+  assert.equal(findActiveLinkIndex(filteredHideOn, linksAfterShowYt[0]), -1);
+  assert.equal(findActiveLinkIndex(linksAfterShowYt, null), -1);
+  assert.equal(clampLinkIndex(filteredHideOn, 5), 0);
+  assert.equal(clampLinkIndex(linksAfterShowYt, -2), 0);
+
+  // Audio -> YouTube -> Archive: hiding YouTube while playing Archive moves index from 2 to 1
+  const midYtVer = {
+    id: 'vm',
+    links: [{ type: 'audio', url: 'https://example.com/1.mp3' }, { type: 'youtube', id: 'zzzzzzzzzzz' }, { type: 'archive', id: 'discM', file: 'm.mp3' }],
+  };
+  const activeMidArchive = midYtVer.links[2];
+  assert.equal(findActiveLinkIndex(filterLinks(midYtVer, 0, true), activeMidArchive), 1);
 });
 
 test('applyFilters supports minAge, theme, and combined filters', () => {

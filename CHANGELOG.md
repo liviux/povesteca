@@ -2,6 +2,14 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.54.1] - 2026-12-13
+
+### Changed
+- Filtrul „Vârsta minimă” din Explorează a devenit „Interval de vârstă”: limita de sus vine din Setări, iar vârsta minimă și intervalul se evidențiază vizual.
+
+### Fixed
+- Dezactivarea opțiunii „Ascunde YouTube” în timp ce rulează o altă sursă audio nu mai deschide fereastra mică de YouTube.
+
 ## [1.54.0] - 2026-12-13
 
 ### Changed

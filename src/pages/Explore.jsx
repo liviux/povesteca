@@ -288,10 +288,14 @@ export function Explore({ query }) {
   };
   const combo = (k, items) => <Combo id={'f-' + k} legend={t.f[k]} value={f[k] || ''} items={items} onPick={(v) => update(k, v)} />;
   const activeLabel = (k, v) => k === 'show' ? (v === 'povesti' ? t.storiesH : t.recordings) : k === 'mood' ? v.split(',').map((m) => label('moods', m, lang)).join(', ')
-    : k === 'minAge' ? t.ageFrom(v) : k === 'age' ? t.ageOpt(v) : k === 'dur' ? t.durOpt[v] : k === 'theme' ? label('themes', v, lang)
+    : k === 'minAge' ? t.ageRange(v, maxAge) : k === 'age' ? t.ageOpt(v) : k === 'dur' ? t.durOpt[v] : k === 'theme' ? label('themes', v, lang)
     : k === 'source' ? sourceById.get(v)?.name : k === 'col' ? collectionById.get(v)?.title
     : ENUMS[k]?.[v] ? label(k, v, lang) : v;
   const minAges = [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14].filter((n) => n <= maxAge && L.available.minAge?.has(n));
+  const selMin = f.minAge ? +f.minAge : null;
+  useEffect(() => {
+    if (f.minAge && +f.minAge > maxAge) update('minAge', '');
+  }, [maxAge, f.minAge]);
 
   const originItems = useMemo(() => L.origins.map((o) => [o, label('origin', o, lang), L.storiesFrom.get(o)]).sort((a, b) => compareRo(a[1], b[1])), [L, lang]);
   const themeItems = useMemo(() => L.themes.map((th) => [th, label('themes', th, lang), L.storiesWithTheme.get(th)]).sort((a, b) => compareRo(a[1], b[1])), [L, lang]);
@@ -325,9 +329,19 @@ export function Explore({ query }) {
         <aside ref={filtersRef} class={'filters' + (open ? ' open' : '')} aria-label={t.filters}>
           <fieldset class="fgroup"><legend>{t.f.show}</legend><div class="chips">{opt('show', 'povesti', t.storiesH)}{opt('show', 'inregistrari', t.recordings)}</div></fieldset>
           {minAges.length > 1 && (
-            <fieldset class="fgroup">
-              <legend>{t.f.minAge}</legend>
-              <div class="chips min-age-chips">{minAges.map((n) => opt('minAge', String(n), `${n}+`, t.ageFrom(n)))}</div>
+            <fieldset class="fgroup age-range-group">
+              <legend>{t.f.minAge} <span class={'age-range-val' + (selMin != null ? ' active' : '')}>{t.ageRange(selMin ?? minAges[0], maxAge)}</span></legend>
+              <div class="chips min-age-chips">
+                {minAges.map((n) => {
+                  const on = f.minAge === String(n);
+                  const inRange = selMin != null && n > selMin && n <= maxAge;
+                  return (
+                    <button key={n} type="button" class={'chip' + (inRange ? ' in-range' : '')}
+                      aria-pressed={on} aria-label={t.ageRange(n, maxAge)}
+                      onClick={() => update('minAge', on ? '' : String(n))}>{n}</button>
+                  );
+                })}
+              </div>
             </fieldset>
           )}
           {chips('genre')}{chips('kind')}{chips('voices')}{chips('sfx')}{chips('music')}{chips('mood', 'moods')}

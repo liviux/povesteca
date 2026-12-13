@@ -50,6 +50,12 @@ test('DICT.ro and DICT.en share keys, invoke all dynamic formatters, and use com
     }
   }
 
+  // Ensure ageRange covers both a < b and a >= b in RO & EN
+  assert.equal(DICT.ro.ageRange(5, 10), '5–10 ani');
+  assert.equal(DICT.ro.ageRange(10, 10), '10 ani');
+  assert.equal(DICT.en.ageRange(5, 10), '5–10 years');
+  assert.equal(DICT.en.ageRange(10, 10), '10 years');
+
   // Ensure Romanian text uses comma-below ș/ț, never cedilla ş/ţ
   const roText = JSON.stringify(DICT.ro);
   assert.equal(/[şţŞŢ]/.test(roText), false, 'Found cedilla ş/ţ in DICT.ro');

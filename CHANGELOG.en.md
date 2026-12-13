@@ -2,6 +2,14 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.54.1] - 2026-12-13
+
+### Changed
+- Replaced Browse's “Minimum age” filter with an “Age range” filter that uses the upper limit from Settings and highlights the selected range.
+
+### Fixed
+- Turning off “Hide YouTube” while playing a non-YouTube audio source no longer opens the small YouTube video frame.
+
 ## [1.54.0] - 2026-12-13
 
 ### Changed

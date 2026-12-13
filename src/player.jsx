@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { versionById, storyById, sourceById, cover, audioUrl, linkUrl, linkLabel, versions, shuffle, partsOf, linksOf, hasParts, hasNonYoutubeLink } from './data.js';
-import { spanOf as rawSpanOf, spanEnd as rawSpanEnd, savedPartPos as rawSavedPartPos, savedOffset as rawSavedOffset } from './catalog-logic.js';
+import { spanOf as rawSpanOf, spanEnd as rawSpanEnd, savedPartPos as rawSavedPartPos, savedOffset as rawSavedOffset, findActiveLinkIndex, clampLinkIndex } from './catalog-logic.js';
 import { fmtDur, fmtTime } from './i18n.js';
 import { state, set, setPlayer, useStore, useT, addHistory, navigate } from './store.js';
 import { Icon, Cover, Pick } from './ui.jsx';
@@ -14,7 +14,7 @@ import { Icon, Cover, Pick } from './ui.jsx';
  * A recording with several links falls back to the next one if a link fails.
  */
 let audio, hls, yt, ytHost, ytApi, poll, sleepTimer, lastSave = 0;
-let audioActive = false, pendingSeek = null, loadSeq = 0;
+let audioActive = false, pendingSeek = null, loadSeq = 0, activeLink = null;
 let lastVol = state.volume > 0 ? state.volume : 100;
 let ytReady = false, prevYtMuted = null, prevYtVol = null, ytStart = 0, ytCheckedStart = true;
 
@@ -188,6 +188,7 @@ export function switchLink(idx) {
 function startLink(v, partIdx, i, at) {
   const l = linksOf(v, partIdx)[i];
   if (!isPlayable(l)) return setPlayer({ status: 'error' });
+  activeLink = l;
   setPlayer({ part: partIdx, link: i, status: 'loading' });
   (isAudio(l.type) ? startAudio : startYouTube)(v, l, at);
   mediaSession(v, partIdx);
@@ -432,6 +433,7 @@ function finish() {
         const lim = e0 || (s0 + (ps[nextPart]?.duration || v.duration));
         ytStart = s0;
         ytCheckedStart = !(s0 > 0);
+        activeLink = nextLinkObj;
         setPlayer({ status: 'loading', part: nextPart, link: 0, error: null });
         clock.duration = lim;
         tick(s0, lim);
@@ -451,6 +453,7 @@ function finish() {
 function stopEngines() {
   loadSeq++;
   audioActive = false;
+  activeLink = null;
   pendingSeek = null;
   ytReady = false;
   prevYtMuted = null;
@@ -687,18 +690,25 @@ export function Dock() {
   const curParts = partsOf(v);
   const curPart = curParts[p.part] || curParts[0];
   const curLinks = linksOf(v, p.part);
-  const link = curLinks[p.link] || curLinks[0];
-  const hasVideo = link?.type === 'youtube' && p.status !== 'error';
+  const activeIdx = findActiveLinkIndex(curLinks, activeLink);
+  const linkIdx = activeIdx >= 0 ? activeIdx : clampLinkIndex(curLinks, p.link);
+  const link = curLinks[linkIdx];
+  const hasVideo = Boolean(v && !audioActive && link?.type === 'youtube' && !['idle', 'ended', 'error'].includes(p.status));
   const mirrorName = link && curLinks.length > 1 ? linkLabel(link, sourceById.get(v.sourceId), curLinks) : null;
   const sub = p.status === 'loading' ? t.loading
     : multi ? `${curPart?.title} (${p.part + 1}/${curParts.length})${mirrorName ? ` · ${mirrorName}` : ''}`
     : mirrorName ? `${v.title} · ${mirrorName}` : v?.title;
   useEffect(() => {
-    if (!hideYoutube || !v || ['idle', 'ended', 'error'].includes(p.status)) return;
+    if (!v || ['idle', 'ended', 'error'].includes(p.status)) return;
     const filtered = linksOf(v, p.part);
-    if (!hasNonYoutubeLink(filtered)) return;
+    const syncedIdx = findActiveLinkIndex(filtered, activeLink);
+    if (syncedIdx >= 0) {
+      if (syncedIdx !== p.link) setPlayer({ link: syncedIdx });
+      return;
+    }
+    if (!hideYoutube || !hasNonYoutubeLink(filtered)) return;
     if (yt && filtered[0]?.type !== 'youtube') {
-      const rawStart = rawSpanOf(v, p.link, p.part, false).start;
+      const rawStart = activeLink?.start ?? partOf(v, p.part)?.start ?? v.start ?? 0;
       const { start: sNext, end: eNext } = spanOf(v, 0, p.part);
       const at = sNext + Math.max(0, clock.time - rawStart);
       stopEngines();
@@ -741,12 +751,12 @@ export function Dock() {
               <small>{sub}</small>
             </span>
           </a>
-          {p.status === 'error'
+            {p.status === 'error'
             ? (
               <div class="dock-err-actions">
                 <p class="dock-error" role="alert">{t[p.error] || t.playErr}</p>
                 <div class="dock-error-buttons">
-                  {curLinks.length > 1 && <button type="button" class="btn primary small" onClick={() => switchLink()}>{`${t.switchShort} (${((p.link + 1) % curLinks.length) + 1}/${curLinks.length})`}</button>}
+                  {curLinks.length > 1 && <button type="button" class="btn primary small" onClick={() => switchLink()}>{`${t.switchShort} (${((linkIdx + 1) % curLinks.length) + 1}/${curLinks.length})`}</button>}
                   <a class="btn ghost small dock-open-source" href={linkUrl(link || curLinks[0])} target="_blank" rel="noopener" aria-label={t.openAt} title={t.openAt}><span>{t.openAt}</span><Icon n="ext" size={16} /></a>
                 </div>
               </div>
@@ -757,7 +767,7 @@ export function Dock() {
               <PartPick v={v} p={p} cls="dock-part">{`${p.part + 1}/${curParts.length}`}</PartPick>
             )}
             {curLinks.length > 1 && p.status !== 'error' && (
-              <SourcePick v={v} p={p} links={curLinks} cls="dock-switch">{`${p.link + 1}/${curLinks.length}`}<span class="sw-txt">{` · ${t.switchShort}`}</span></SourcePick>
+              <SourcePick v={v} p={{ ...p, link: linkIdx }} links={curLinks} cls="dock-switch">{`${linkIdx + 1}/${curLinks.length}`}<span class="sw-txt">{` · ${t.switchShort}`}</span></SourcePick>
             )}
             <SleepChip multi={multi} />
             {p.status !== 'error' && <VolumeControl />}
@@ -772,13 +782,15 @@ export function Dock() {
 }
 
 export function Night() {
-  const [p, history, favVersions] = useStore((s) => [s.player, s.history, s.favVersions]);
+  const [p, history, favVersions] = useStore((s) => [s.player, s.history, s.favVersions, s.hideYoutube]);
   const [t] = useT();
   const v = versionById.get(p.id);
   const multi = hasParts(v);
   const curParts = partsOf(v);
   const curPart = curParts[p.part] || curParts[0];
   const curLinks = linksOf(v, p.part);
+  const activeIdx = findActiveLinkIndex(curLinks, activeLink);
+  const linkIdx = activeIdx >= 0 ? activeIdx : clampLinkIndex(curLinks, p.link);
   const ref = useRef();
   useEffect(() => {
     const onKey = (e) => e.key === 'Escape' && setPlayer({ night: false });
@@ -800,7 +812,7 @@ export function Night() {
     ...versions.filter((x) => x.moods.includes('somn')),
   ].filter((x, i, a) => x.id !== p.id && a.indexOf(x) === i);
   const [picks] = useState(() => shuffle(sleepy).slice(0, 4));
-  const controllable = isPlayable(curLinks[p.link]) && p.status !== 'error';
+  const controllable = isPlayable(curLinks[linkIdx]) && p.status !== 'error';
   const timers = [10, 20, 30];
   return (
     <div class="night" ref={ref} role="dialog" aria-modal="true" aria-label={t.nightH}>
@@ -823,8 +835,8 @@ export function Night() {
             )}
             {curLinks.length > 1 && (
               <p class="night-source">
-                <span>{linkLabel(curLinks[p.link], sourceById.get(v.sourceId), curLinks)}</span>
-                <SourcePick v={v} p={p} links={curLinks} cls="chip">{`${t.switchShort} (${p.link + 1}/${curLinks.length})`}</SourcePick>
+                <span>{linkLabel(curLinks[linkIdx], sourceById.get(v.sourceId), curLinks)}</span>
+                <SourcePick v={v} p={{ ...p, link: linkIdx }} links={curLinks} cls="chip">{`${t.switchShort} (${linkIdx + 1}/${curLinks.length})`}</SourcePick>
               </p>
             )}
             {p.status === 'error' ? <p role="alert">{t[p.error] || t.playErr}</p> : <><Controls big /><Progress big /><VolumeControl big /></>}
