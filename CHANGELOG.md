@@ -2,6 +2,11 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.53.1] - 2026-12-13
+
+### Fixed
+- Testele de voturi rulează acum izolat de variabilele de producție din mediul de build Vercel.
+
 ## [1.53.0] - 2026-12-13
 
 ### Added

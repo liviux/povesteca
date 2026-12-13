@@ -1,6 +1,5 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import ratingsHandler from '../api/ratings.js';
 import { renderPage } from '../api/page.js';
 
 function mockRes() {
@@ -14,43 +13,67 @@ function mockRes() {
 }
 
 test('api/ratings GET, POST, validation, and rate limits work in dev/memory mode', async () => {
-  // GET initially empty
-  let res = mockRes();
-  await ratingsHandler({ method: 'GET', headers: {} }, res);
-  assert.equal(res.statusCode, 200);
-  assert.deepEqual(JSON.parse(res.body), {});
+  const envKeys = ['KV_REST_API_URL', 'KV_REST_API_TOKEN', 'UPSTASH_REDIS_REST_URL', 'UPSTASH_REDIS_REST_TOKEN', 'VERCEL'];
+  const savedEnv = Object.fromEntries(envKeys.map((k) => [k, process.env[k]]));
+  const origFetch = globalThis.fetch;
 
-  // Method not allowed
-  res = mockRes();
-  await ratingsHandler({ method: 'DELETE', headers: {} }, res);
-  assert.equal(res.statusCode, 405);
+  for (const k of envKeys) delete process.env[k];
+  globalThis.fetch = () => { throw new Error('Unexpected network call in unit test'); };
 
-  // Bad payload
-  res = mockRes();
-  await ratingsHandler({ method: 'POST', body: { id: 'bad id!', stars: 5 }, headers: {} }, res);
-  assert.equal(res.statusCode, 400);
+  try {
+    const { default: ratingsHandler } = await import('../api/ratings.js');
 
-  res = mockRes();
-  await ratingsHandler({ method: 'POST', body: { id: 'capra-disc', stars: 6 }, headers: {} }, res);
-  assert.equal(res.statusCode, 400);
+    // GET initially empty
+    let res = mockRes();
+    await ratingsHandler({ method: 'GET', headers: {} }, res);
+    assert.equal(res.statusCode, 200);
+    assert.deepEqual(JSON.parse(res.body), {});
 
-  // Valid vote
-  res = mockRes();
-  await ratingsHandler({ method: 'POST', body: { id: 'capra-disc', stars: 5 }, headers: { 'x-forwarded-for': '1.2.3.4' } }, res);
-  assert.equal(res.statusCode, 200);
-  assert.deepEqual(JSON.parse(res.body), { rating: [5, 1] });
+    // Method not allowed
+    res = mockRes();
+    await ratingsHandler({ method: 'DELETE', headers: {} }, res);
+    assert.equal(res.statusCode, 405);
 
-  // Second vote from same IP within 20 min hits wait rate limit
-  res = mockRes();
-  await ratingsHandler({ method: 'POST', body: { id: 'alta-poveste', stars: 4 }, headers: { 'x-forwarded-for': '1.2.3.4' } }, res);
-  assert.equal(res.statusCode, 429);
-  assert.equal(JSON.parse(res.body).error, 'wait');
+    // Bad payload
+    res = mockRes();
+    await ratingsHandler({ method: 'POST', body: { id: 'bad id!', stars: 5 }, headers: {} }, res);
+    assert.equal(res.statusCode, 400);
 
-  // Vote from different IP on same story accumulates
-  res = mockRes();
-  await ratingsHandler({ method: 'POST', body: { id: 'capra-disc', stars: 3 }, headers: { 'x-forwarded-for': '5.6.7.8' } }, res);
-  assert.equal(res.statusCode, 200);
-  assert.deepEqual(JSON.parse(res.body), { rating: [8, 2] });
+    res = mockRes();
+    await ratingsHandler({ method: 'POST', body: { id: 'capra-disc', stars: 6 }, headers: {} }, res);
+    assert.equal(res.statusCode, 400);
+
+    // Valid vote
+    res = mockRes();
+    await ratingsHandler({ method: 'POST', body: { id: 'capra-disc', stars: 5 }, headers: { 'x-forwarded-for': '1.2.3.4' } }, res);
+    assert.equal(res.statusCode, 200);
+    assert.deepEqual(JSON.parse(res.body), { rating: [5, 1] });
+
+    // Second vote from same IP within 20 min hits wait rate limit
+    res = mockRes();
+    await ratingsHandler({ method: 'POST', body: { id: 'alta-poveste', stars: 4 }, headers: { 'x-forwarded-for': '1.2.3.4' } }, res);
+    assert.equal(res.statusCode, 429);
+    assert.equal(JSON.parse(res.body).error, 'wait');
+
+    // Vote from different IP on same story accumulates
+    res = mockRes();
+    await ratingsHandler({ method: 'POST', body: { id: 'capra-disc', stars: 3 }, headers: { 'x-forwarded-for': '5.6.7.8' } }, res);
+    assert.equal(res.statusCode, 200);
+    assert.deepEqual(JSON.parse(res.body), { rating: [8, 2] });
+
+    // On Vercel without Redis env vars, returns 503 off
+    process.env.VERCEL = '1';
+    res = mockRes();
+    await ratingsHandler({ method: 'GET', headers: {} }, res);
+    assert.equal(res.statusCode, 503);
+    assert.deepEqual(JSON.parse(res.body), { error: 'off' });
+  } finally {
+    globalThis.fetch = origFetch;
+    for (const k of envKeys) {
+      if (savedEnv[k] === undefined) delete process.env[k];
+      else process.env[k] = savedEnv[k];
+    }
+  }
 });
 
 const TEMPLATE = `<!doctype html><html lang="ro"><head>
