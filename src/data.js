@@ -1,5 +1,5 @@
 // the catalog without its long texts; see vite.config.js
-import urls from 'virtual:catalog-urls';
+const getUrls = () => globalThis.__CATALOG_URLS__ || {};
 import { label, ENUMS } from './i18n.js';
 import { set, state } from './store.js';
 import { unpackMain } from './catalog-codec.js';
@@ -116,7 +116,7 @@ export function hydrateMain(raw) {
 
 export function loadMain() {
   if (state.mainReady) return Promise.resolve();
-  return mainPromise ||= fetch(urls.main)
+  return mainPromise ||= fetch(getUrls().main)
     .then((r) => {
       if (!r.ok) throw new Error(`catalog ${r.status}`);
       return r.json();
@@ -154,7 +154,7 @@ const loadJson = (url) => fetch(url).then((r) => {
 
 let browsePromise;
 export function loadBrowse() {
-  return browsePromise ||= loadJson(urls.browse).then((d) => {
+  return browsePromise ||= loadJson(getUrls().browse).then((d) => {
     catalogFilters = d.filters || null;
     set({ filtersReady: true });
   }).catch((e) => {
@@ -193,9 +193,10 @@ function mergeLanguage(lang, d) {
 
 export function loadDetails(lang = 'ro') {
   const code = lang === 'en' ? 'en' : 'ro';
+  const u = getUrls();
   const p = Promise.all([
-    commonPromise ||= loadJson(urls.common).then(mergeCommon),
-    langPromises[code] ||= loadJson(urls[code]).then((d) => mergeLanguage(code, d)),
+    commonPromise ||= loadJson(u.common).then(mergeCommon),
+    langPromises[code] ||= loadJson(u[code]).then((d) => mergeLanguage(code, d)),
   ]).then(() => {
     if (detailsChanged) {
       detailsChanged = false;

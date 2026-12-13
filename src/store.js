@@ -38,7 +38,7 @@ function save() {
 }
 // writes are batched; a change made just before the tab closes or reloads is still saved.
 // Only a pending change: an idle tab must not overwrite what another tab saved meanwhile.
-addEventListener('pagehide', () => saveTimer && save());
+globalThis.addEventListener?.('pagehide', () => saveTimer && save());
 
 export function set(patch) {
   if (typeof patch === 'function') patch = patch(state);

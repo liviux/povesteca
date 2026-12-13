@@ -2,6 +2,14 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.53.2] - 2026-12-13
+
+### Changed
+- Automated tests now cover all logic, store, catalog, and API modules with an enforced 80% minimum threshold for lines, branches, and functions.
+
+### Fixed
+- Fully isolated API, data, and page handler tests from Vercel and production environment variables.
+
 ## [1.53.1] - 2026-12-13
 
 ### Fixed

@@ -5,13 +5,16 @@
 // Without Redis env vars: in-memory store locally, 503 on Vercel (the rest of the site keeps working).
 import { createHash } from 'node:crypto';
 
-const URL = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
-const TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
+const creds = () => ({
+  url: process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL,
+  token: process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN,
+});
 const mem = { rsum: {}, rcount: {}, keys: new Map() }; // dev only
 
 async function redis(cmds) {
-  if (!URL) return memRedis(cmds);
-  const r = await fetch(`${URL}/pipeline`, { method: 'POST', headers: { authorization: `Bearer ${TOKEN}`, 'content-type': 'application/json' }, body: JSON.stringify(cmds) });
+  const { url, token } = creds();
+  if (!url) return memRedis(cmds);
+  const r = await fetch(`${url}/pipeline`, { method: 'POST', headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' }, body: JSON.stringify(cmds) });
   if (!r.ok) throw new Error('redis ' + r.status);
   const rows = await r.json();
   if (!Array.isArray(rows) || rows.length !== cmds.length) throw new Error('redis bad response');
@@ -45,7 +48,7 @@ async function body(req) {
 const pairs = (flat) => { const o = {}; for (let i = 0; i < (flat || []).length; i += 2) o[flat[i]] = +flat[i + 1]; return o; };
 
 export default async function handler(req, res) {
-  if (!URL && process.env.VERCEL) return send(res, 503, { error: 'off' });
+  if (!creds().url && process.env.VERCEL) return send(res, 503, { error: 'off' });
   try {
     if (req.method === 'GET') {
       const [sum, count] = (await redis([['HGETALL', 'rsum'], ['HGETALL', 'rcount']])).map(pairs);

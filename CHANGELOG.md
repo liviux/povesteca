@@ -2,6 +2,14 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.53.2] - 2026-12-13
+
+### Changed
+- Testele automate acoperă acum toate modulele de logică, stare, catalog și API cu prag minim de 80% la linii, ramuri și funcții.
+
+### Fixed
+- Izolarea completă a testelor de API, catalog și pagini față de mediul Vercel și variabilele de producție.
+
 ## [1.53.1] - 2026-12-13
 
 ### Fixed

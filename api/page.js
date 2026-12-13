@@ -275,18 +275,22 @@ function loadAssets() {
   return { template: cachedTemplate, seo: cachedSeo };
 }
 
-export default function handler(req, res) {
-  const urlObj = new URL(req.url || '/', BASE);
-  const targetPath = (typeof req.query?.path === 'string' ? req.query.path : urlObj.searchParams.get('path')) || urlObj.pathname;
-  const { template, seo } = loadAssets();
-  const { status, html } = renderPage(targetPath, template, seo);
-  res.statusCode = status;
-  res.setHeader('content-type', 'text/html; charset=utf-8');
-  res.setHeader(
-    'cache-control',
-    status === 200
-      ? 'public, max-age=0, s-maxage=3600, stale-while-revalidate=86400'
-      : 'no-store',
-  );
-  res.end(html);
+export function createHandler(load = loadAssets) {
+  return function handler(req, res) {
+    const urlObj = new URL(req.url || '/', BASE);
+    const targetPath = (typeof req.query?.path === 'string' ? req.query.path : urlObj.searchParams.get('path')) || urlObj.pathname;
+    const { template, seo } = load();
+    const { status, html } = renderPage(targetPath, template, seo);
+    res.statusCode = status;
+    res.setHeader('content-type', 'text/html; charset=utf-8');
+    res.setHeader(
+      'cache-control',
+      status === 200
+        ? 'public, max-age=0, s-maxage=3600, stale-while-revalidate=86400'
+        : 'no-store',
+    );
+    res.end(html);
+  };
 }
+
+export default createHandler();

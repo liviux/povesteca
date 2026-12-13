@@ -1,4 +1,5 @@
 import { render } from 'preact';
+import urls from 'virtual:catalog-urls';
 import { inject } from '@vercel/analytics';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { useRoute, useStore, useT, set, setPlayer, loadRatings, state } from './store.js';
@@ -325,5 +326,6 @@ const details = () => loadDetails(state.lang).then(() => {
     set({ details: true });
   }
 }, () => {});
+globalThis.__CATALOG_URLS__ ||= urls;
 loadMain().catch(() => {});
 render(<App />, document.getElementById('app'));

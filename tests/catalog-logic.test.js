@@ -124,4 +124,52 @@ test('player spanOf, savedPartPos, savedOffset handle timestamped and multi-part
   // When hideYoutube=true, link 0 is audio (start 10)
   assert.deepEqual(spanOf(multiVer, 0, 0, true), { start: 10, end: 0 });
   assert.deepEqual(savedPartPos(multiVer, { p: 1, t: 250 }, true), { part: 1, offset: 250, totalOffset: 950 });
+  assert.deepEqual(savedPartPos(null, null), { part: 0, offset: 0, totalOffset: 0 });
+  assert.deepEqual(savedPartPos(discVer, { t: 120 }), { part: 0, offset: 60, totalOffset: 60 });
+});
+
+test('applyFilters, sortVersions, search cache, nearWord, and similarStories edge cases', () => {
+  const ctx = { storyById, collectionById, peopleByVersion };
+  // Exercise every filter branch
+  assert.equal(applyFilters(sampleVersions, { kind: 'dramatizare', voices: 'distributie', sfx: 'discrete', music: 'ambientala', mood: 'amuzanta', age: '5', genre: 'basm', origin: 'romanian', author: 'Ion Creangă', char: 'Vulpea', source: 'src1' }, ctx).length, 1);
+  assert.equal(applyFilters(sampleVersions, { person: 'Victor Rebengiuc' }, ctx).length, 1);
+  assert.equal(applyFilters([{ id: 'orphan', storyId: 'missing' }], {}, ctx).length, 0);
+
+  // All sort modes + fallback
+  const rel = new Map([['v2', 10], ['v1', 20]]);
+  const randomRank = new Map(sampleVersions.map((v, i) => [v.id, sampleVersions.length - i]));
+  const ratings = { v1: [15, 3], v2: [12, 3], v4: [5, 1] };
+  for (const mode of ['relevanta', 'aleator', 'recomandate', 'rating', 'scurte', 'lungi', 'titlu', 'recente', 'unknown-sort']) {
+    const res = sortVersions(sampleVersions, mode, ratings, rel, { storyById, randomRank });
+    assert.equal(res.length, sampleVersions.length);
+  }
+
+  // Search cache hit, cache eviction (>20 queries), empty/stopword queries, single-char & 2-typo long words
+  const sState = buildSearchStateSync(sampleVersions, { storyById, sourceById, collectionOf, peopleByVersion, label, ENUMS });
+  assert.equal(runSearch(sState, ''), null);
+  assert.equal(runSearch(sState, 'si cu de'), null);
+  assert.ok(runSearch(sState, 'u') instanceof Map);
+  // Cached hit + >20 unique searches to cover cache & seen eviction
+  for (let i = 0; i < 55; i++) runSearch(sState, `qword${i} razboiu${i % 2 ? 'x' : 'l'}`);
+  assert.ok(runSearch(sState, 'razboiul') instanceof Map);
+  assert.ok(runSearch(sState, 'razboiul') instanceof Map); // cache hit
+
+  // Similar stories: missing target, no themes/chars/non-generic author, character overlap, age >= 4 penalty
+  assert.deepEqual(similarStories('missing-id', { stories: sampleStories, storyById, bestVersion: () => null }), []);
+  const sMap = new Map(sampleStories.map((s) => [s.id, s]));
+  sMap.set('s-empty', { id: 's-empty', title: 'Goala', author: 'anonim' });
+  assert.deepEqual(similarStories('s-empty', { stories: sampleStories, storyById: sMap, bestVersion: () => null }), []);
+
+  const extraStories = [
+    ...sampleStories,
+    { id: 's7', title: 'Capra 2', author: 'Alt Autor', genre: 'basm', origin: 'romanian', themes: ['familie'], characters: ['Capra'] },
+  ];
+  const extMap = new Map(extraStories.map((s) => [s.id, s]));
+  const vByS = new Map(sampleVersions.map((v) => [v.storyId, v]));
+  vByS.set('s7', { id: 'v7', storyId: 's7', age: 4, quality: 5, moods: ['linistitoare'] });
+  const simCapra = similarStories('s1', { stories: extraStories, storyById: extMap, bestVersion: (id) => vByS.get(id), limit: 5 });
+  assert.ok(simCapra.some((s) => s.id === 's7'));
+
+  // duplicateMap with ORIGINAL_MODERN and same source skipped
+  assert.equal(duplicateMap([sampleVersions[0], sampleVersions[2]], peopleByVersion).size, 0);
 });
