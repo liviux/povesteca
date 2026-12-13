@@ -2,6 +2,11 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.52.1] - 2026-12-13
+
+### Changed
+- On phones, the maximum age buttons in Settings now appear in 2 rows of 6 instead of 3 rows.
+
 ## [1.52.0] - 2026-12-13
 
 ### Added

@@ -152,10 +152,9 @@ img { display: block; max-width: 100%; }
 .set-hint { margin: -4px 0 8px; font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .set-group .chips { gap: 4px; }
 .set-group .chip { min-width: 44px; justify-content: center; padding: 0 10px; }
-/* the ages 3 … 14 in two tidy rows of 6 (or three rows of 4 on narrow phones), all >= 44 px tall */
+/* the ages 3 … 14 in two tidy rows of 6 on every screen, all >= 44 px tall (slightly narrower on the smallest phones) */
 .age-chips { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
 .age-chips .chip { min-width: 0; padding: 0; }
-@media (max-width: 399px) { .age-chips { grid-template-columns: repeat(4, minmax(44px, 1fr)); } }
 .swatches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
 .swatch { display: flex; align-items: center; gap: 10px; min-height: 44px; min-width: 0; padding: 0 8px; border: 2px solid transparent; border-radius: 10px; background: none; font-weight: 800; text-align: left; }
 .swatch:hover { background: var(--surface-2); }

@@ -2,6 +2,11 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.52.1] - 2026-12-13
+
+### Changed
+- Pe telefon, butoanele pentru vârsta maximă din Setări apar acum pe 2 rânduri de câte 6, în loc de 3 rânduri.
+
 ## [1.52.0] - 2026-12-13
 
 ### Added
