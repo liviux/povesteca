@@ -31,13 +31,29 @@
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/icon-192.png" />
     <link rel="preconnect" href="https://wsrv.nl" />
+    <link rel="preconnect" href="https://i.ytimg.com" crossorigin />
     <script>
-      try { var p = JSON.parse(localStorage.getItem('povesteca:v1')) || {}; if (p.theme) document.documentElement.dataset.theme = p.theme; if (p.lang) document.documentElement.lang = p.lang; } catch (e) {}
-      // Dark mode: the device asks for it, or Dark Reader runs (it marks the page with <meta name="darkreader">).
-      // Then the page uses its own dark colours and adds <meta name="darkreader-lock">, Dark Reader's documented
-      // signal for a site with its own dark theme, so the extension stops recolouring it.
       (function () {
-        var root = document.documentElement, mq = matchMedia('(prefers-color-scheme: dark)'), reader = false;
+        var p = {};
+        try { p = JSON.parse(localStorage.getItem('povesteca:v1')) || {}; } catch (e) {}
+        window.__PREFS__ = p;
+        var root = document.documentElement;
+        if (p.theme) {
+          root.dataset.theme = p.theme;
+          var tUrl = window.__THEME_CSS__ && window.__THEME_CSS__[p.theme];
+          if (tUrl) {
+            var cssLink = document.createElement('link');
+            cssLink.rel = 'stylesheet';
+            cssLink.href = tUrl;
+            cssLink.dataset.themeCss = p.theme;
+            document.head.append(cssLink);
+          }
+        }
+        if (p.lang) root.lang = p.lang;
+        // Dark mode: the device asks for it, or Dark Reader runs (it marks the page with <meta name="darkreader">).
+        // Then the page uses its own dark colours and adds <meta name="darkreader-lock">, Dark Reader's documented
+        // signal for a site with its own dark theme, so the extension stops recolouring it.
+        var mq = matchMedia('(prefers-color-scheme: dark)'), reader = false;
         function apply() {
           reader = reader || !!document.querySelector('meta[name="darkreader"]');
           var dark = mq.matches || reader;
@@ -49,17 +65,34 @@
         apply();
         mq.addEventListener('change', apply);
         new MutationObserver(apply).observe(document.head, { childList: true });
-      })();
-      // Explore needs the credits and summaries for its filters and search as soon as it opens; the
-      // other pages start their details after the first render, so the text can appear sooner.
-      (function () {
+        // Preload latin + latin-ext base fonts in parallel
+        var f = window.__PRELOAD_FONTS__;
+        if (f) {
+          [f.nunito, f.nunitoExt, f.baloo, f.balooExt].forEach(function (href) {
+            if (href) document.head.append(Object.assign(document.createElement('link'), { rel: 'preload', as: 'font', type: 'font/woff2', crossorigin: '', href: href }));
+          });
+        }
+        // Start main catalog & ratings fetches immediately in parallel with JS download;
+        // Explore preloads common/browse/lang and direct Story pages preload their 32-way shard.
         var u = window.__CATALOG_URLS__;
-        if (!u || !/^\/explorare(\/|$)/.test(location.pathname)) return;
-        var lang = 'ro';
-        try { var saved = JSON.parse(localStorage.getItem('povesteca:v1')) || {}; if (saved.lang === 'en') lang = 'en'; } catch (e) {}
-        [u.common, u.browse, u[lang]].forEach(function (href) {
-          document.head.append(Object.assign(document.createElement('link'), { rel: 'preload', as: 'fetch', crossorigin: '', href: href }));
-        });
+        if (u && u.main) window.__MAIN_FETCH__ = fetch(u.main);
+        window.__RATINGS_FETCH__ = fetch('/api/ratings');
+        var lang = p.lang === 'en' ? 'en' : 'ro';
+        var path = location.pathname;
+        if (/^\/explorare(\/|$)/.test(path) && u) {
+          [u.common, u.browse, u[lang]].forEach(function (href) {
+            if (href) document.head.append(Object.assign(document.createElement('link'), { rel: 'preload', as: 'fetch', crossorigin: '', href: href }));
+          });
+        } else if (/^\/poveste\//.test(path) && u && u.shardBase) {
+          var sid = '';
+          try { sid = decodeURIComponent(path.slice(9).split('/')[0]); } catch (e) {}
+          if (sid) {
+            var h = 2166136261;
+            for (var i = 0; i < sid.length; i++) { h ^= sid.charCodeAt(i); h = Math.imul(h, 16777619); }
+            var shardHref = u.shardBase + lang + '-' + ((h >>> 0) % 32) + '.json';
+            document.head.append(Object.assign(document.createElement('link'), { rel: 'preload', as: 'fetch', crossorigin: '', href: shardHref }));
+          }
+        }
       })();
     </script>
   </head>

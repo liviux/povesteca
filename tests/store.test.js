@@ -99,8 +99,8 @@ test('store.js state mutations, toggleIn, addHistory, navigate, hooks, and ratin
     assert.equal(store.state.volume, 100);
     assert.equal(store.state.ageAsked, true);
 
-    // Mount a Preact component using useStore, useT, useRoute
-    let latest;
+    // Mount a Preact component using useStore (full and selector-based), useT, useRoute
+    let latest, selRenders = 0;
     function Probe() {
       const s = store.useStore();
       const [t, lang] = store.useT();
@@ -108,23 +108,36 @@ test('store.js state mutations, toggleIn, addHistory, navigate, hooks, and ratin
       latest = { lang, route, exploreLabel: t.explore, favCount: s.favStories.length };
       return h('div', null, route);
     }
+    function SelProbe() {
+      selRenders++;
+      const pair = store.useStore((x) => [x.maxAge, x.hideYoutube]);
+      return h('span', null, pair.join(':'));
+    }
     await act(() => {
-      render(h(Probe), root);
+      render(h('div', null, h(Probe), h(SelProbe)), root);
     });
     assert.equal(latest.lang, 'ro');
     assert.equal(latest.route, '/');
+    assert.equal(selRenders, 1);
 
-    // set(obj) and set(fn) + setPlayer (non-persisted doesn't schedule save)
+    // set(obj) and set(fn) + setPlayer (selector probe stays at 1 render for unrelated player/lang change)
     await act(() => {
       store.setPlayer({ status: 'playing' });
     });
     assert.equal(store.state.player.status, 'playing');
+    assert.equal(selRenders, 1);
 
     await act(() => {
       store.set((prev) => ({ lang: prev.lang === 'ro' ? 'en' : 'ro' }));
     });
     assert.equal(latest.lang, 'en');
     assert.equal(latest.exploreLabel, 'Browse');
+    assert.equal(selRenders, 1);
+
+    await act(() => {
+      store.set({ maxAge: 8 });
+    });
+    assert.equal(selRenders, 2);
 
     // toggleIn adds and removes
     store.toggleIn('favStories', 's1');
@@ -192,15 +205,23 @@ test('store.js state mutations, toggleIn, addHistory, navigate, hooks, and ratin
       render(null, root);
     });
 
-    // loadRatings: failure -> ratingsOk=false; success -> ratingsOk=true
+    // loadRatings: failure -> ratingsOk=false; success + sessionStorage + __RATINGS_FETCH__
+    const sess = new Map();
+    globalThis.sessionStorage = { getItem: (k) => (sess.has(k) ? sess.get(k) : null), setItem: (k, v) => sess.set(k, v) };
     globalThis.fetch = async () => ({ ok: false });
     await store.loadRatings();
     assert.equal(store.state.ratingsOk, false);
 
-    globalThis.fetch = async () => ({ ok: true, json: async () => ({ v1: [10, 2] }) });
+    globalThis.__RATINGS_FETCH__ = Promise.resolve({ ok: true, json: async () => ({ v1: [10, 2] }) });
     await store.loadRatings();
     assert.equal(store.state.ratingsOk, true);
     assert.deepEqual(store.state.ratings, { v1: [10, 2] });
+    assert.ok(sess.has('povesteca:ratings'));
+
+    // Cached sessionStorage ratings still work when subsequent background fetch fails
+    globalThis.fetch = async () => ({ ok: false });
+    await store.loadRatings();
+    assert.equal(store.state.ratingsOk, true);
 
     // vote & voteBlock
     assert.equal(store.voteBlock('v1'), null);

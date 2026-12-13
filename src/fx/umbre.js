@@ -10,7 +10,7 @@ import {
   MeshBasicMaterial, ShaderMaterial, WebGLRenderTarget, BufferGeometry, Float32BufferAttribute, DoubleSide,
   CustomBlending, AddEquation, ZeroFactor, OneFactor, OneMinusSrcColorFactor, LinearFilter, LinearMipmapLinearFilter,
 } from 'three';
-import { makeStage, calm } from './stage.js';
+import { makeStage, calm, coarse } from './stage.js';
 import { state } from '../store.js';
 
 const TAU = Math.PI * 2;
@@ -95,7 +95,9 @@ void main() {
   for (int i = 0; i < 12; i++) m += textureLod(uMask, vUv + P[i] * uR, uLod).rgb;
   gl_FragColor = vec4(m / 13.0 * uDark, 1.0);
 }`;
-const RES = 1.5; // mask pixels per puppet unit
+const isCoarse = coarse();
+const RES = isCoarse ? 1.0 : 1.35; // mask pixels per puppet unit
+const RT_SAMPLES = isCoarse ? 0 : 2;
 
 class Puppet {
   // bounds: [x0, y0, x1, y1] around the puppet's own origin (its feet, or its middle when it flies)
@@ -107,7 +109,7 @@ class Puppet {
     const [x0, y0, x1, y1] = (this.bounds = bounds);
     this.cam = new OrthographicCamera(x0, x1, y1, y0, -10, 10);
     this.rt = new WebGLRenderTarget(Math.min(1024, Math.ceil((x1 - x0) * RES)), Math.min(1024, Math.ceil((y1 - y0) * RES)), {
-      samples: 4, generateMipmaps: true, minFilter: LinearMipmapLinearFilter, magFilter: LinearFilter, depthBuffer: false,
+      samples: RT_SAMPLES, generateMipmaps: true, minFilter: LinearMipmapLinearFilter, magFilter: LinearFilter, depthBuffer: false,
     });
     this.mat = new ShaderMaterial({
       uniforms: { uMask: { value: this.rt.texture }, uR: { value: new Vector2() }, uLod: { value: 0 }, uDark: { value: 0.94 } },
@@ -410,7 +412,7 @@ export function start() {
 
   // the lamp: it follows the pointer, and drifts a little by itself when nobody moves it
   const lamp = new Vector2(), lampTo = new Vector2();
-  let flare = 0, last = 0, wind = 0, lastScroll = scrollY, dockCheck = 0, dockH = 0;
+  let flare = 0, last = 0, wind = 0, lastScroll = scrollY, dockH = 0;
   // a puppet d away from the screen casts a shadow (1 / (1 - z)) times bigger, pushed away from the lamp
   const Z = 0.45;
   const project = (p, x, y) => {
@@ -423,10 +425,7 @@ export function start() {
     last = t;
     const { w, h } = size;
     const playing = state.player?.status === 'playing';
-    if ((dockCheck -= dt) <= 0) {
-      dockCheck = 0.5;
-      dockH = document.querySelector('.dock.open .dock-bar')?.offsetHeight || 0;
-    }
+    dockH = document.body.classList.contains('dock-open') ? (parseFloat(document.body.style.getPropertyValue('--dock-h')) || 0) : 0;
     base += ((dockH ? dockH - 6 : 0) - base) * Math.min(1, dt * 4 || 1);
     scenery.position.y = base;
     wind = Math.min(0.12, wind * (1 - dt * 1.5) + Math.abs(scrollY - lastScroll) * 0.0015);
@@ -554,7 +553,10 @@ export function start() {
       }
     }
 
-    for (const p of all()) if (p.sx > -5000) p.draw(renderer);
+    for (const p of all()) {
+      const margin = p.size * 1.4;
+      if (p.sx + margin >= 0 && p.sx - margin <= w && p.sy + margin >= 0 && p.sy - margin <= h) p.draw(renderer);
+    }
     renderer.setRenderTarget(null);
     renderer.render(main, cam);
   }

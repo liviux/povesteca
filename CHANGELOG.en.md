@@ -2,6 +2,14 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.54.0] - 2026-12-13
+
+### Changed
+- Faster startup and page loads: each route now loads only its own code, fonts and the main catalogue start downloading in parallel with the app, and the saved theme is styled before first paint.
+- Opening a story, recording, or collection directly now fetches only a small matching shard (~28 KB) instead of the entire catalogue's full texts and credits.
+- Search indexing in Browse now runs in a background worker without blocking the screen, returns matches almost instantly, and filters long author, character, and topic lists faster.
+- Audio playback, page transitions, listener ratings, and the animated backdrop scenes (Ie, Shadow Theatre, Old Radio) use less CPU and battery on phones.
+
 ## [1.53.2] - 2026-12-13
 
 ### Changed

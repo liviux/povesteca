@@ -1,6 +1,17 @@
 // Pure catalog, search, filter, similarity and playback-position helpers.
 // Zero Vite/DOM/browser dependencies so both the app and Node tests run the exact same logic.
 
+export const SHARD_COUNT = 32;
+export function shardOf(id) {
+  let h = 2166136261;
+  const s = String(id || '');
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return (h >>> 0) % SHARD_COUNT;
+}
+
 export const authorsOf = (s) => [].concat(s?.author || []);
 export const splitNames = (x) => (x ? x.split(/; |, | si | și /) : []);
 
@@ -79,6 +90,11 @@ export const FILTER_KEYS = [
 ];
 
 export function applyFilters(list, f, { storyById, collectionById, peopleByVersion }) {
+  const moods = f.mood ? f.mood.split(',') : null;
+  const minAge = f.minAge ? +f.minAge : 0;
+  const maxAge = f.age ? +f.age : 0;
+  const durRange = f.dur ? DURATIONS[f.dur] || [0, 1e9] : null;
+  const colItems = f.col ? new Set(collectionById.get(f.col)?.items || []) : null;
   return list.filter((v) => {
     const s = storyById.get(v.storyId);
     if (!s) return false;
@@ -86,36 +102,48 @@ export function applyFilters(list, f, { storyById, collectionById, peopleByVersi
     if (f.voices && v.voices !== f.voices) return false;
     if (f.sfx && v.sfx !== f.sfx) return false;
     if (f.music && v.music !== f.music) return false;
-    if (f.mood && !f.mood.split(',').every((m) => (v.moods || []).includes(m))) return false;
-    if (f.minAge && (v.age || 0) < +f.minAge) return false;
-    if (f.age && (v.age || 0) > +f.age) return false;
-    if (f.dur) {
-      const [a, b] = DURATIONS[f.dur] || [0, 1e9];
-      if (v.duration < a || v.duration >= b) return false;
-    }
+    if (moods && !moods.every((m) => (v.moods || []).includes(m))) return false;
+    if (minAge && (v.age || 0) < minAge) return false;
+    if (maxAge && (v.age || 0) > maxAge) return false;
+    if (durRange && (v.duration < durRange[0] || v.duration >= durRange[1])) return false;
     if (f.genre && s.genre !== f.genre) return false;
     if (f.origin && s.origin !== f.origin) return false;
     if (f.theme && !s.themes?.includes(f.theme)) return false;
     if (f.author && !authorsOf(s).includes(f.author)) return false;
     if (f.char && !s.characters?.includes(f.char)) return false;
     if (f.source && v.sourceId !== f.source) return false;
-    if (f.col && !collectionById.get(f.col)?.items.includes(v.id)) return false;
+    if (colItems && !colItems.has(v.id)) return false;
     if (f.person && !(peopleByVersion.get(v.id) || []).includes(f.person)) return false;
     return true;
   });
 }
 
 export function sortVersions(list, sort, ratings = {}, rel, { storyById, randomRank, hideYoutube = false }) {
+  let cache = null;
+  if (!sort || sort === 'recomandate' || !['relevanta', 'aleator', 'rating', 'scurte', 'lungi', 'titlu', 'recente'].includes(sort)) {
+    cache = new Map(list.map((v) => [
+      v.id,
+      [(ratings[v.id]?.[1] || 0) >= 3 ? score(ratings[v.id]) : 0, v.quality || 0, linkRank(v, hideYoutube)],
+    ]));
+  } else if (sort === 'rating') {
+    cache = new Map(list.map((v) => [v.id, score(ratings[v.id])]));
+  }
   const by = {
     relevanta: (a, b) => (rel?.get(b.id) || 0) - (rel?.get(a.id) || 0),
     aleator: (a, b) => (randomRank?.get(a.id) ?? 0) - (randomRank?.get(b.id) ?? 0),
-    recomandate: byRecommended(ratings, hideYoutube),
-    rating: (a, b) => score(ratings[b.id]) - score(ratings[a.id]),
+    recomandate: (a, b) => {
+      const ra = cache.get(a.id), rb = cache.get(b.id);
+      return rb[0] - ra[0] || rb[1] - ra[1] || ra[2] - rb[2];
+    },
+    rating: (a, b) => cache.get(b.id) - cache.get(a.id),
     scurte: (a, b) => a.duration - b.duration,
     lungi: (a, b) => b.duration - a.duration,
     titlu: (a, b) => compareRo(storyById.get(a.storyId)?.title, storyById.get(b.storyId)?.title),
     recente: (a, b) => (b.addedAt || '').localeCompare(a.addedAt || ''),
-  }[sort] || byRecommended(ratings, hideYoutube);
+  }[sort] || ((a, b) => {
+    const ra = cache.get(a.id), rb = cache.get(b.id);
+    return rb[0] - ra[0] || rb[1] - ra[1] || ra[2] - rb[2];
+  });
   return [...list].sort((a, b) => by(a, b) || compareRo(storyById.get(a.storyId)?.title, storyById.get(b.storyId)?.title));
 }
 
@@ -249,47 +277,60 @@ export function nearWord(a, b, n = b.length) {
   return prev[n] <= max;
 }
 
+const WVAL = [2, 4, 6, 10];
+
 export function* searchIndexer(allVersions, { storyById, sourceById, collectionOf, peopleByVersion, label, ENUMS }) {
-  const ids = new Map(), voc = [], list = [];
-  const id = (x) => {
-    let i = ids.get(x);
-    if (i === undefined) {
-      ids.set(x, (i = voc.length));
-      voc.push(x);
+  const postingsMap = new Map();
+  const add = (w, vi, wBits) => {
+    let p = postingsMap.get(w);
+    if (!p) postingsMap.set(w, (p = []));
+    const entry = (vi << 2) | wBits;
+    const last = p.length - 1;
+    if (last >= 0 && (p[last] >>> 2) === vi) {
+      if (wBits > (p[last] & 3)) p[last] = entry;
+    } else {
+      p.push(entry);
     }
-    return i;
   };
   const once = new Map();
-  const cached = (key, text) => once.get(key) || once.set(key, searchWords(text()).map(id)).get(key);
+  const cached = (key, text) => once.get(key) || once.set(key, searchWords(text())).get(key);
   const en = (k, val) => (val == null ? [] : cached(k + ':' + val, () => [label(k, val, 'ro'), label(k, val, 'en'), ...(ENUMS[k]?.[val]?.kw || [])].join(' ')));
+  const versionIds = [];
   for (const v of allVersions) {
     const s = storyById.get(v.storyId);
     if (!s) continue;
+    const vi = versionIds.length;
+    versionIds.push(v.id);
     const col = collectionOf.get(v.id)?.c;
-    list.push({
-      v,
-      fields: [
-        [10, searchWords([s.title, ...(s.altTitles || []), v.title].join(' ')).map(id)],
-        [6, searchWords([...authorsOf(s), ...(s.characters || []), ...(peopleByVersion.get(v.id) || [])].join(' ')).map(id)],
-        [4, searchWords([sourceById.get(v.sourceId)?.name, col?.title, col?.code, s.year, v.year, label('origin', s.origin, 'ro'), label('origin', s.origin, 'en'), ...(v.parts || []).map((p) => p.title)].join(' ')).map(id)],
-        [2, [
-          ...cached(s.id, () => [s.summary?.ro, s.summary?.en].join(' ')),
-          ...(s.themes || []).flatMap((t) => en('themes', t)),
-          ...(v.moods || []).flatMap((m) => en('moods', m)),
-          ...en('kind', v.kind), ...en('voices', v.voices), ...en('sfx', v.sfx), ...en('music', v.music), ...en('genre', s.genre),
-        ]],
-      ],
-    });
+    for (const w of cached(s.id, () => [s.summary?.ro, s.summary?.en].join(' '))) add(w, vi, 0);
+    for (const t of s.themes || []) for (const w of en('themes', t)) add(w, vi, 0);
+    for (const m of v.moods || []) for (const w of en('moods', m)) add(w, vi, 0);
+    for (const w of en('kind', v.kind)) add(w, vi, 0);
+    for (const w of en('voices', v.voices)) add(w, vi, 0);
+    for (const w of en('sfx', v.sfx)) add(w, vi, 0);
+    for (const w of en('music', v.music)) add(w, vi, 0);
+    for (const w of en('genre', s.genre)) add(w, vi, 0);
+    for (const w of searchWords([sourceById.get(v.sourceId)?.name, col?.title, col?.code, s.year, v.year, label('origin', s.origin, 'ro'), label('origin', s.origin, 'en'), ...(v.parts || []).map((p) => p.title)].join(' '))) add(w, vi, 1);
+    for (const w of searchWords([...authorsOf(s), ...(s.characters || []), ...(peopleByVersion.get(v.id) || [])].join(' '))) add(w, vi, 2);
+    for (const w of searchWords([s.title, ...(s.altTitles || []), v.title].join(' '))) add(w, vi, 3);
     yield;
   }
-  const buckets = new Map();
-  voc.forEach((x, i) => {
-    for (const c of new Set([x[0], x[1]])) {
-      if (!c) continue;
-      (buckets.get(c) || buckets.set(c, []).get(c)).push(i);
+  const vocab = [...postingsMap.keys()].sort();
+  const postings = vocab.map((w) => Uint32Array.from(postingsMap.get(w)));
+  const byCharLen = new Map();
+  for (let i = 0; i < vocab.length; i++) {
+    const x = vocab[i];
+    const len = x.length;
+    const chars = x[1] && x[1] !== x[0] ? [x[0], x[1]] : [x[0]];
+    for (const c of chars) {
+      let lenMap = byCharLen.get(c);
+      if (!lenMap) byCharLen.set(c, (lenMap = new Map()));
+      let bucket = lenMap.get(len);
+      if (!bucket) lenMap.set(len, (bucket = []));
+      bucket.push(i);
     }
-  });
-  return { index: list, vocab: voc, buckets, seen: new Map(), cache: new Map() };
+  }
+  return { versionIds, vocab, postings, byCharLen, seen: new Map(), cache: new Map() };
 }
 
 export function buildSearchStateSync(allVersions, ctx) {
@@ -300,48 +341,100 @@ export function buildSearchStateSync(allVersions, ctx) {
   }
 }
 
+function prefixIds(vocab, w) {
+  let lo = 0, hi = vocab.length;
+  while (lo < hi) {
+    const mid = (lo + hi) >>> 1;
+    if (vocab[mid] < w) lo = mid + 1;
+    else hi = mid;
+  }
+  const res = [];
+  for (let i = lo; i < vocab.length && vocab[i].startsWith(w); i++) res.push(i);
+  return res;
+}
+
+function fuzzyIds(state, w, skip) {
+  const out = [];
+  const max = w.length >= 7 ? 2 : 1;
+  const minLen = w.length - max;
+  const seen = new Set(skip);
+  const chars = w.length > 1 && w[1] !== w[0] ? [w[0], w[1]] : [w[0]];
+  for (const c of chars) {
+    const lenMap = state.byCharLen.get(c);
+    if (!lenMap) continue;
+    for (const [len, bucket] of lenMap) {
+      if (len < minLen) continue;
+      for (const idx of bucket) {
+        if (seen.has(idx)) continue;
+        seen.add(idx);
+        const x = state.vocab[idx];
+        if (nearWord(w, x, w.length + 1) || nearWord(w, x)) out.push(idx);
+      }
+    }
+  }
+  return out;
+}
+
 export function runSearch(state, q) {
   const qs = searchWords(q).filter((w) => !STOP.has(w));
-  if (!qs.length || !state?.index) return null;
+  if (!qs.length || !state?.versionIds) return null;
   const key = qs.join(' ');
   const cached = state.cache.get(key);
   if (cached) return new Map(cached);
 
-  const matchWord = (w) => {
-    let hit = state.seen.get(w);
-    if (hit) return hit;
-    hit = new Uint8Array(state.vocab.length);
-    const cand = new Set();
-    for (const c of w.length > 1 ? [w[0], w[1]] : [w[0]]) {
-      const list = state.buckets?.get(c);
-      if (list) for (const i of list) cand.add(i);
-    }
-    for (const i of cand) {
-      const x = state.vocab[i];
-      if (x.startsWith(w)) hit[i] = 2;
-      else if (w.length >= 4 && (nearWord(w, x, w.length + 1) || nearWord(w, x))) hit[i] = 1;
-    }
+  const matchWord = (w, allowFuzzy) => {
+    const ck = `${allowFuzzy ? 'f' : 'e'}:${w}`;
+    let m = state.seen.get(ck);
+    if (m) return m;
+    const exact = prefixIds(state.vocab, w);
+    const fuzzy = allowFuzzy && w.length >= 4 ? fuzzyIds(state, w, exact) : [];
+    let est = 0;
+    for (const i of exact) est += state.postings[i].length;
+    for (const i of fuzzy) est += state.postings[i].length;
+    m = { exact, fuzzy, est };
     if (state.seen.size > 50) state.seen.clear();
-    state.seen.set(w, hit);
-    return hit;
+    state.seen.set(ck, m);
+    return m;
   };
 
-  const hits = qs.map(matchWord);
-  const out = new Map();
-  for (const { v, fields } of state.index) {
-    let total = 0;
-    for (const hit of hits) {
-      let best = 0;
-      for (const [weight, ws] of fields) {
-        if (weight <= best) continue;
-        let m = 0;
-        for (const i of ws) if (hit[i] > m && (m = hit[i]) === 2) break;
-        if (m) best = m === 2 ? weight : weight * 0.6;
+  const evaluate = (terms) => {
+    const ordered = [...terms].sort((a, b) => a.est - b.est);
+    let scores = null;
+    for (const term of ordered) {
+      const cur = new Map();
+      const apply = (ids, mult) => {
+        for (const tid of ids) {
+          const post = state.postings[tid];
+          for (let k = 0; k < post.length; k++) {
+            const entry = post[k];
+            const vi = entry >>> 2;
+            if (scores && !scores.has(vi)) continue;
+            const wt = WVAL[entry & 3] * mult;
+            if (wt > (cur.get(vi) || 0)) cur.set(vi, wt);
+          }
+        }
+      };
+      apply(term.exact, 1);
+      apply(term.fuzzy, 0.6);
+      if (!cur.size) return new Map();
+      if (!scores) scores = cur;
+      else {
+        const next = new Map();
+        for (const [vi, wt] of cur) next.set(vi, scores.get(vi) + wt);
+        scores = next;
       }
-      if (!best) { total = 0; break; }
-      total += best;
     }
-    if (total) out.set(v.id, total);
+    const out = new Map();
+    for (const [vi, total] of scores) out.set(state.versionIds[vi], total);
+    return out;
+  };
+
+  let out = evaluate(qs.map((w) => {
+    const m = matchWord(w, false);
+    return !m.exact.length && w.length >= 4 ? matchWord(w, true) : m;
+  }));
+  if (!out.size && qs.some((w) => w.length >= 4)) {
+    out = evaluate(qs.map((w) => matchWord(w, true)));
   }
   if (out.size) {
     state.cache.set(key, out);

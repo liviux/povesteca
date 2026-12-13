@@ -153,21 +153,37 @@ test('api/ratings Redis REST pipeline mode handles success and upstream errors s
     assert.equal(res.statusCode, 200);
     assert.deepEqual(JSON.parse(res.body), { v1: [9, 2], 'v-only-count': [0, 1] });
 
-    // POST via Redis pipeline
+    // POST via single atomic Redis EVAL pipeline
     const seenCmds = [];
+    let luaResult = ['ok', 14, 3];
     mockFetch = async (_, opts) => {
       const cmds = JSON.parse(opts.body);
       seenCmds.push(cmds);
-      if (cmds[0][0] === 'SET' && cmds[0][1].startsWith('rl:gap:')) return { ok: true, json: async () => [{ result: 'OK' }] };
-      if (cmds[0][0] === 'SET' && cmds[0][1].startsWith('rl:v:')) return { ok: true, json: async () => [{ result: 'OK' }] };
-      if (cmds[0][0] === 'HINCRBY') return { ok: true, json: async () => [{ result: 14 }, { result: 3 }] };
-      return { ok: true, json: async () => [] };
+      return { ok: true, json: async () => [{ result: luaResult }] };
     };
     res = mockRes();
     await redisHandler({ method: 'POST', body: { id: 'v1', stars: 5 }, headers: { 'x-forwarded-for': '9.8.7.6' } }, res);
     assert.equal(res.statusCode, 200);
     assert.deepEqual(JSON.parse(res.body), { rating: [14, 3] });
-    assert.equal(seenCmds.length, 3);
+    assert.equal(seenCmds.length, 1);
+    assert.equal(seenCmds[0][0][0], 'EVAL');
+
+    luaResult = ['wait'];
+    res = mockRes();
+    await redisHandler({ method: 'POST', body: { id: 'v1', stars: 5 }, headers: { 'x-forwarded-for': '9.8.7.6' } }, res);
+    assert.equal(res.statusCode, 429);
+    assert.equal(JSON.parse(res.body).error, 'wait');
+
+    luaResult = ['today'];
+    res = mockRes();
+    await redisHandler({ method: 'POST', body: { id: 'v1', stars: 5 }, headers: { 'x-forwarded-for': '9.8.7.6' } }, res);
+    assert.equal(res.statusCode, 429);
+    assert.equal(JSON.parse(res.body).error, 'today');
+
+    luaResult = null;
+    res = mockRes();
+    await redisHandler({ method: 'POST', body: { id: 'v1', stars: 5 }, headers: { 'x-forwarded-for': '9.8.7.6' } }, res);
+    assert.equal(res.statusCode, 503);
 
     // Non-200 HTTP from Redis -> 503
     mockFetch = async () => ({ ok: false, status: 500 });

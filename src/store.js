@@ -1,11 +1,12 @@
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import { DICT } from './i18n.js';
 
 // --- tiny global store: everything personal lives in localStorage, nothing leaves the browser
 const KEY = 'povesteca:v1';
+const RKEY = 'povesteca:ratings';
 const DEFAULTS = { lang: 'ro', theme: 'clasic', favStories: [], favVersions: [], favPeople: [], favSources: [], favCols: [], history: [], pos: {}, votes: {}, lastVoteAt: 0, rate: 1, volume: 100, muted: false, maxAge: 14, ageAsked: false, hideYoutube: false };
 let saved = {};
-try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch {}
+try { saved = globalThis.__PREFS__ || JSON.parse(localStorage.getItem(KEY)) || {}; } catch {}
 
 export const state = {
   ...DEFAULTS, ...saved,
@@ -15,6 +16,7 @@ export const state = {
   mainError: false, // catalog-main failed to fetch
   news: false, // the "What's new" dialog is open, from the footer or the About page
   details: false, // the catalog's long texts have arrived (loadDetails in data.js)
+  shardRev: 0, // incremented when a 32-way detail shard arrives
   searchReady: false, // the search index is built (prepareSearch in data.js)
   filtersReady: false, // the sorted filter lists have arrived (loadBrowse in data.js)
   player: { id: null, status: 'idle', time: 0, duration: 0, sleepAt: 0, sleepEnd: false, night: false, part: 0, link: 0 },
@@ -50,19 +52,39 @@ export function set(patch) {
 }
 export const setPlayer = (patch) => set({ player: { ...state.player, ...patch } });
 
-export function useStore() {
+function same(a, b) {
+  if (Object.is(a, b)) return true;
+  if (Array.isArray(a) && Array.isArray(b)) {
+    return a.length === b.length && a.every((v, i) => Object.is(v, b[i]));
+  }
+  return false;
+}
+
+export function useStore(sel) {
   const [, force] = useState(0);
+  const val = sel ? sel(state) : state;
+  const ref = useRef({ sel, val });
+  ref.current.sel = sel;
+  ref.current.val = val;
   useEffect(() => {
-    const f = () => force((n) => n + 1);
+    const f = () => {
+      const s = ref.current.sel;
+      if (!s) return force((n) => n + 1);
+      const next = s(state);
+      if (!same(ref.current.val, next)) {
+        ref.current.val = next;
+        force((n) => n + 1);
+      }
+    };
     subs.add(f);
     return () => subs.delete(f);
   }, []);
-  return state;
+  return val;
 }
 
 export function useT() {
-  const s = useStore();
-  return [DICT[s.lang] || DICT.ro, s.lang];
+  const lang = useStore((s) => s.lang);
+  return [DICT[lang] || DICT.ro, lang];
 }
 
 export const toggleIn = (key, id) =>
@@ -101,10 +123,18 @@ export function useRoute() {
 // --- shared ratings (see api/ratings.js). The rest of the app works without them.
 export async function loadRatings() {
   try {
-    const r = await fetch('/api/ratings');
+    const cached = JSON.parse(globalThis.sessionStorage?.getItem(RKEY) || 'null');
+    if (cached && Date.now() - cached.t < 60e3 && cached.d) set({ ratings: cached.d, ratingsOk: true });
+  } catch {}
+  try {
+    const pre = globalThis.__RATINGS_FETCH__;
+    globalThis.__RATINGS_FETCH__ = null;
+    const r = await (pre || fetch('/api/ratings'));
     if (!r.ok) throw 0;
-    set({ ratings: await r.json(), ratingsOk: true });
-  } catch { set({ ratingsOk: false }); }
+    const d = await r.json();
+    try { globalThis.sessionStorage?.setItem(RKEY, JSON.stringify({ t: Date.now(), d })); } catch {}
+    set({ ratings: d, ratingsOk: true });
+  } catch { if (!state.ratingsOk) set({ ratingsOk: false }); }
 }
 
 const DAY = 864e5, GAP = 20 * 60e3;

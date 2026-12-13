@@ -3,13 +3,50 @@ import urls from 'virtual:catalog-urls';
 import { inject } from '@vercel/analytics';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { useRoute, useStore, useT, set, setPlayer, loadRatings, state } from './store.js';
-import { Home, Explore, StoryPage, VersionPage, PersonPage, SourcesPage, SourcePage, CollectionPage, Mine, AboutPage, NotFound } from './pages.jsx';
+import { Home } from './pages/Home.jsx';
 import { Dock, Night, surprise } from './player.jsx';
 import { Icon } from './ui.jsx';
-import { Changelog } from './changelog.jsx';
-import { REPO, loadMain, loadDetails, setMaxAge, setHideYoutube, fitsYoutube, stories, versions, allStories, allVersions, allVersionsByStory } from './data.js';
+import { REPO, loadMain, loadDetails, setMaxAge, setHideYoutube, fitsYoutube, allStories, allVersions, allVersionsByStory } from './data.js';
 import { version } from '../package.json';
 import './styles.css';
+import plastilinaCss from './themes/plastilina.css?url';
+import caietCss from './themes/caiet.css?url';
+import galerieCss from './themes/galerie.css?url';
+import afisCss from './themes/afis.css?url';
+import hartaCss from './themes/harta.css?url';
+import cosmosCss from './themes/cosmos.css?url';
+import jeleuCss from './themes/jeleu.css?url';
+import vinilCss from './themes/vinil.css?url';
+import hartieCss from './themes/hartie.css?url';
+import abtibildCss from './themes/abtibild.css?url';
+import ieCss from './themes/ie.css?url';
+import umbreCss from './themes/umbre.css?url';
+import radioCss from './themes/radio.css?url';
+
+function lazy(loader) {
+  let Comp = null;
+  let promise = null;
+  return function LazyRoute(props) {
+    const [, bump] = useState(0);
+    if (!Comp) {
+      promise ||= loader().then((c) => { Comp = c; }, (e) => { promise = null; console.warn('chunk:', e); });
+      promise.then(() => bump((n) => n + 1));
+      return <MainSkeleton />;
+    }
+    return <Comp {...props} />;
+  };
+}
+const Explore = lazy(() => import('./pages/Explore.jsx').then((m) => m.Explore));
+const StoryPage = lazy(() => import('./pages/Detail.jsx').then((m) => m.StoryPage));
+const VersionPage = lazy(() => import('./pages/Detail.jsx').then((m) => m.VersionPage));
+const PersonPage = lazy(() => import('./pages/Detail.jsx').then((m) => m.PersonPage));
+const SourcesPage = lazy(() => import('./pages/Detail.jsx').then((m) => m.SourcesPage));
+const SourcePage = lazy(() => import('./pages/Detail.jsx').then((m) => m.SourcePage));
+const CollectionPage = lazy(() => import('./pages/Detail.jsx').then((m) => m.CollectionPage));
+const Mine = lazy(() => import('./pages/Detail.jsx').then((m) => m.Mine));
+const NotFound = lazy(() => import('./pages/Detail.jsx').then((m) => m.NotFound));
+const AboutPage = lazy(() => import('./pages/AboutPage.jsx').then((m) => m.AboutPage));
+const Changelog = lazy(() => import('./changelog.jsx').then((m) => m.Changelog));
 
 // Anonymous, cookieless traffic counts; Vercel's script also counts in-app page changes.
 inject();
@@ -19,24 +56,24 @@ const THEMES = ['clasic', 'plastilina', 'caiet', 'galerie', 'afis', 'harta', 'co
 // a theme saved before it was retired (Băieți, Fete) falls back to the classic one
 if (!THEMES.includes(state.theme)) state.theme = 'clasic';
 const THEME_CSS = {
-  plastilina: () => import('./themes/plastilina.css'),
-  caiet: () => import('./themes/caiet.css'),
-  galerie: () => import('./themes/galerie.css'),
-  afis: () => import('./themes/afis.css'),
-  harta: () => import('./themes/harta.css'),
-  cosmos: () => import('./themes/cosmos.css'),
-  jeleu: () => import('./themes/jeleu.css'),
-  vinil: () => import('./themes/vinil.css'),
-  hartie: () => import('./themes/hartie.css'),
-  abtibild: () => import('./themes/abtibild.css'),
-  ie: () => import('./themes/ie.css'),
-  umbre: () => import('./themes/umbre.css'),
-  radio: () => import('./themes/radio.css'),
+  plastilina: plastilinaCss, caiet: caietCss, galerie: galerieCss, afis: afisCss,
+  harta: hartaCss, cosmos: cosmosCss, jeleu: jeleuCss, vinil: vinilCss,
+  hartie: hartieCss, abtibild: abtibildCss, ie: ieCss, umbre: umbreCss, radio: radioCss,
 };
 const loadedThemes = new Set(['clasic']);
 function loadThemeCss(theme) {
-  if (loadedThemes.has(theme) || !THEME_CSS[theme]) return Promise.resolve();
-  return THEME_CSS[theme]().then(() => { loadedThemes.add(theme); }, (e) => console.warn('theme css:', e));
+  const url = THEME_CSS[theme];
+  if (loadedThemes.has(theme) || !url) return Promise.resolve();
+  if (document.querySelector(`link[data-theme-css="${theme}"]`)) { loadedThemes.add(theme); return Promise.resolve(); }
+  return new Promise((resolve) => {
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = url;
+    link.dataset.themeCss = theme;
+    link.onload = () => { loadedThemes.add(theme); resolve(); };
+    link.onerror = () => resolve();
+    document.head.append(link);
+  });
 }
 loadThemeCss(state.theme);
 
@@ -50,17 +87,16 @@ function runFx(theme) {
   FX[theme]?.().then((m) => { if (fxTheme === theme) fxStop = m.start(); }, (e) => console.warn('fx:', e));
 }
 
-// pages with credits, photos, summaries or the search index; the rest render from the main catalog alone
+// pages needing the full catalog details & search index; Story/Version/Collection load their own 32-way shard
 const needsDetails = (path, query) =>
-  /^\/(poveste|inregistrare|persoana|autor|ale-mele|colectie)(\/|$)/.test(path) ||
-  /^\/explorare(\/|$)/.test(path) || /[?&]q=./.test(query);
+  /^\/(persoana|autor|ale-mele|explorare)(\/|$)/.test(path) || /[?&]q=./.test(query);
 
 const MAX_AGE = 14;
 const AGES = [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14];
 
 // Settings: language, the oldest age to show, theme. Kept in the browser like the rest.
 function Settings() {
-  const s = useStore();
+  const [lang, maxAge, hideYoutube, theme, mainReady] = useStore((s) => [s.lang, s.maxAge, s.hideYoutube, s.theme, s.mainReady]);
   const [t] = useT();
   const [open, setOpen] = useState(false);
   useEffect(() => {
@@ -71,22 +107,22 @@ function Settings() {
     return () => { document.removeEventListener('click', close); removeEventListener('keydown', esc); };
   }, [open]);
   const activeNotes = [
-    s.maxAge < MAX_AGE && t.maxAgeOn(s.maxAge),
-    s.hideYoutube && t.hideYoutubeOn,
+    maxAge < MAX_AGE && t.maxAgeOn(maxAge),
+    hideYoutube && t.hideYoutubeOn,
   ].filter(Boolean);
   const label = activeNotes.length ? `${t.settings} · ${activeNotes.join(' · ')}` : t.settings;
-  const ageHidV = s.mainReady ? allVersions.filter((v) => v.age > s.maxAge).length : 0;
-  const ageHidS = s.mainReady ? allStories.filter((st) => !(allVersionsByStory.get(st.id) || []).some((v) => (v.age || 0) <= s.maxAge)).length : 0;
-  const ytHidV = s.mainReady ? allVersions.filter((v) => !fitsYoutube(v)).length : 0;
-  const ytHidS = s.mainReady ? allStories.filter((st) => !(allVersionsByStory.get(st.id) || []).some(fitsYoutube)).length : 0;
+  const ageHidV = mainReady ? allVersions.filter((v) => v.age > maxAge).length : 0;
+  const ageHidS = mainReady ? allStories.filter((st) => !(allVersionsByStory.get(st.id) || []).some((v) => (v.age || 0) <= maxAge)).length : 0;
+  const ytHidV = mainReady ? allVersions.filter((v) => !fitsYoutube(v)).length : 0;
+  const ytHidS = mainReady ? allStories.filter((st) => !(allVersionsByStory.get(st.id) || []).some(fitsYoutube)).length : 0;
   return (
     <div class="theme-menu">
       <button type="button" class="icon-btn" aria-expanded={open} aria-haspopup="true" aria-label={label} title={label} onClick={() => setOpen(!open)}>
         <span class="gear">
           <Icon n="gear" />
-          {(s.maxAge < MAX_AGE || s.hideYoutube) && (
-            <b class={'age-badge' + (s.maxAge === MAX_AGE ? ' yt-dot' : s.hideYoutube ? ' yt-on' : '')} aria-hidden="true">
-              {s.maxAge < MAX_AGE ? s.maxAge : ''}
+          {(maxAge < MAX_AGE || hideYoutube) && (
+            <b class={'age-badge' + (maxAge === MAX_AGE ? ' yt-dot' : hideYoutube ? ' yt-on' : '')} aria-hidden="true">
+              {maxAge < MAX_AGE ? maxAge : ''}
             </b>
           )}
         </span>
@@ -97,7 +133,7 @@ function Settings() {
           <div class="set-group set-row" role="group" aria-labelledby="set-lang"><p class="set-label" id="set-lang">{t.language}</p>
             <div class="chips">
               {[['ro', 'Română'], ['en', 'English']].map(([k, txt]) => (
-                <button type="button" class="chip" lang={k} aria-pressed={s.lang === k} onClick={() => set({ lang: k })}>{txt}</button>
+                <button key={k} type="button" class="chip" lang={k} aria-pressed={lang === k} onClick={() => set({ lang: k })}>{txt}</button>
               ))}
             </div>
           </div>
@@ -105,7 +141,7 @@ function Settings() {
             <p class="set-hint" id="age-hint" aria-live="polite">{ageHidV > 0 ? t.maxAgeHides(t.nStories(ageHidS), t.nRec(ageHidV)) : t.maxAgeHint}</p>
             <div class="chips age-chips" aria-describedby="age-hint">
               {AGES.map((n) => (
-                <button type="button" class="chip" aria-pressed={s.maxAge === n} aria-label={t.ageOpt(n)} onClick={() => setMaxAge(n)}>{n}</button>
+                <button key={n} type="button" class="chip" aria-pressed={maxAge === n} aria-label={t.ageOpt(n)} onClick={() => setMaxAge(n)}>{n}</button>
               ))}
             </div>
           </div>
@@ -114,17 +150,17 @@ function Settings() {
               <div class="set-row-text">
                 <p class="set-label" id="set-yt">{t.hideYoutube}</p>
                 <p class="set-hint" id="yt-hint" aria-live="polite">
-                  {s.hideYoutube && ytHidV > 0 ? t.hideYoutubeHides(t.nStories(ytHidS), t.nRec(ytHidV)) : t.hideYoutubeHint}
+                  {hideYoutube && ytHidV > 0 ? t.hideYoutubeHides(t.nStories(ytHidS), t.nRec(ytHidV)) : t.hideYoutubeHint}
                 </p>
               </div>
               <button
                 type="button"
                 role="switch"
                 class="set-switch"
-                aria-checked={s.hideYoutube}
+                aria-checked={hideYoutube}
                 aria-labelledby="set-yt"
                 aria-describedby="yt-hint"
-                onClick={() => setHideYoutube(!s.hideYoutube)}
+                onClick={() => setHideYoutube(!hideYoutube)}
               >
                 <span class="switch-track"><span class="switch-thumb" /></span>
               </button>
@@ -133,7 +169,7 @@ function Settings() {
           <div class="set-group" role="group" aria-labelledby="set-theme"><p class="set-label" id="set-theme">{t.theme}</p>
             <div class="swatches">
               {THEMES.map((x) => (
-                <button type="button" class={'swatch sw-' + x} aria-pressed={s.theme === x} onClick={() => set({ theme: x })}>
+                <button key={x} type="button" class={'swatch sw-' + x} aria-pressed={theme === x} onClick={() => set({ theme: x })}>
                   <i /><span>{t.themes[x]}</span>
                 </button>
               ))}
@@ -152,7 +188,9 @@ function AgeGate() {
   const done = useRef(false);
   const [picked, setPicked] = useState(null);
   useEffect(() => {
+    document.body.classList.add('modal-open');
     if (ref.current && !ref.current.open) ref.current.showModal();
+    return () => document.body.classList.remove('modal-open');
   }, []);
   const fitsPick = (v) => (v.age || 0) <= picked;
   const hidV = picked == null ? 0 : allVersions.filter((v) => !fitsPick(v)).length;
@@ -244,28 +282,25 @@ function Footer({ path }) {
 
 function App() {
   const url = useRoute();
-  const s = useStore();
+  const [theme, lang, mainReady, mainError, news, night, ageAsked] = useStore((s) => [s.theme, s.lang, s.mainReady, s.mainError, s.news, s.player.night, s.ageAsked]);
   const [t] = useT();
   useEffect(() => { loadRatings(); }, []);
   useEffect(() => {
-    document.documentElement.dataset.theme = s.theme;
-    document.documentElement.lang = s.lang;
-    loadThemeCss(s.theme);
-    runFx(s.theme);
-  }, [s.theme, s.lang]);
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.lang = lang;
+    loadThemeCss(theme);
+    runFx(theme);
+  }, [theme, lang]);
   const [path, query = ''] = url.split('?');
-  // the summaries, photos and "≈" marks right after the first page; tried again on the next page if they failed.
-  // Only pages that show them ask for them; the others don't pay for the download or the search index.
-  useEffect(() => { if (s.mainReady && needsDetails(path, query)) details(); }, [path, query, s.lang, s.mainReady]);
-  // after moving to another page, put keyboard and screen reader focus at its start
+  useEffect(() => { if (mainReady && needsDetails(path, query)) details(); }, [path, query, lang, mainReady]);
   const first = useRef(true);
   useEffect(() => {
     if (first.current) { first.current = false; return; }
     document.getElementById('main')?.focus({ preventScroll: true });
   }, [path]);
   const seg = path.split('/').filter(Boolean).map(decodeURIComponent);
-  const page = !s.mainReady
-    ? (s.mainError ? <LoadError /> : <MainSkeleton />)
+  const page = !mainReady
+    ? (mainError ? <LoadError /> : <MainSkeleton />)
     : !seg.length ? <Home />
     : seg[0] === 'explorare' ? <Explore query={query} />
     : seg[0] === 'poveste' && seg[1] ? <StoryPage id={seg[1]} />
@@ -284,9 +319,9 @@ function App() {
       {page}
       <Footer path={path} />
       <Dock />
-      {s.news && <Changelog onClose={() => set({ news: false })} />}
-      {s.player.night && <Night />}
-      {s.mainReady && !s.ageAsked && <AgeGate />}
+      {news && <Changelog onClose={() => set({ news: false })} />}
+      {night && <Night />}
+      {mainReady && !ageAsked && <AgeGate />}
     </>
   );
 }

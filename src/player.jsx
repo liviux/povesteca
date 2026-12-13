@@ -547,15 +547,14 @@ function mediaSession(v, partIdx = state.player.part) {
 // "Desktop site" on a phone, or a page zoomed in with two fingers: the browser keeps fixed bars at the bottom of
 // the zoomed-out page, often off screen. Then the player goes to the bottom of what is on screen, at its phone size.
 const vv = window.visualViewport;
+let dockEl = null;
 function pinDock() {
-  const el = document.querySelector('.dock');
+  const el = dockEl;
   if (!el || !vv) return;
   const z = Math.abs(vv.scale - 1) > 0.01 || Math.abs(vv.width - document.documentElement.clientWidth) > 1;
   Object.assign(el.style, z
     ? { top: `${vv.offsetTop + vv.height}px`, bottom: 'auto', left: `${vv.offsetLeft}px`, width: `${vv.width * vv.scale}px`, transform: `scale(${1 / vv.scale}) translateY(-100%)` }
     : { top: '', bottom: '', left: '', width: '', transform: '' });
-  // room at the end of the page, so the player doesn't cover it: its real height, which changes with the
-  // theme and the width (one row or two); the CSS values only count until the player has been measured
   document.body.style.setProperty('--dock-h', el.offsetHeight ? `${el.offsetHeight / (z ? vv.scale : 1)}px` : '');
 }
 vv?.addEventListener('resize', pinDock);
@@ -565,12 +564,11 @@ vv?.addEventListener('scroll', pinDock);
 // ---------- UI ----------
 function Progress({ big }) {
   const c = useClock();
+  const [id, link, part] = useStore((s) => [s.player.id, s.player.link, s.player.part]);
   const [t] = useT();
-  // seconds under the finger or mouse while the bar is held: the whole bar responds, not only the handle
-  // (iOS Safari ignores taps on the track), and the seek happens on release so playback doesn't pull the handle back
   const [drag, setDrag] = useState(null);
-  const v = versionById.get(state.player.id), { start } = spanOf(v);
-  const max = Math.max(1, Math.floor(spanEnd(v, state.player.link, c.duration) - start));
+  const v = versionById.get(id), { start } = spanOf(v, link, part);
+  const max = Math.max(1, Math.floor(spanEnd(v, link, c.duration, part) - start));
   const at = (e) => { const r = e.currentTarget.getBoundingClientRect(); return Math.round(max * Math.min(1, Math.max(0, (e.clientX - r.left) / r.width))); };
   const shown = drag ?? Math.max(0, Math.min(max, c.time - start));
   return (
@@ -589,19 +587,19 @@ function Progress({ big }) {
 }
 
 function RatePick() {
-  const s = useStore();
-  const [t] = useT();
+  const rate = useStore((s) => s.rate);
+  const [t, lang] = useT();
   return (
-    <Pick label={t.speed} cls={'dock-rate' + (s.rate !== 1 ? ' on' : '')} value={s.rate} items={RATES.map((r) => [r, r.toLocaleString(s.lang) + '×'])} onPick={setRate}>
-      {s.rate.toLocaleString(s.lang) + '×'}
+    <Pick label={t.speed} cls={'dock-rate' + (rate !== 1 ? ' on' : '')} value={rate} items={RATES.map((r) => [r, r.toLocaleString(lang) + '×'])} onPick={setRate}>
+      {rate.toLocaleString(lang) + '×'}
     </Pick>
   );
 }
 
 function VolumeControl({ big }) {
-  const s = useStore();
+  const [volume, muted] = useStore((s) => [s.volume, s.muted]);
   const [t] = useT();
-  const vol = s.muted ? 0 : s.volume;
+  const vol = muted ? 0 : volume;
   const icon = vol === 0 ? 'vol0' : vol <= 50 ? 'vol1' : 'vol2';
   return (
     <div class={'dock-vol' + (big ? ' big' : '') + (vol === 0 ? ' muted' : '')}>
@@ -618,24 +616,24 @@ function VolumeControl({ big }) {
 }
 
 function Controls({ big }) {
-  const s = useStore();
+  const [id, status, part, hideYoutube] = useStore((s) => [s.player.id, s.player.status, s.player.part, s.hideYoutube]);
   const [t] = useT();
-  const p = s.player;
-  const v = versionById.get(p.id);
+  const v = versionById.get(id);
   const multi = hasParts(v);
   const ps = partsOf(v);
-  const busy = p.status === 'playing' || p.status === 'loading';
+  const busy = status === 'playing' || status === 'loading';
+  void hideYoutube;
   return (
     <div class={'controls' + (big ? ' big' : '')}>
       {!big && <span class="dock-m-only controls-start"><RatePick /></span>}
       <span class="controls-mid">
-        {multi && !big && <button type="button" class="icon-btn part-nav" aria-label={t.prevPart} title={t.prevPart} disabled={p.part <= 0} onClick={() => switchPart(p.part - 1)}><Icon n="prevTrack" size={18} /></button>}
+        {multi && !big && <button type="button" class="icon-btn part-nav" aria-label={t.prevPart} title={t.prevPart} disabled={part <= 0} onClick={() => switchPart(part - 1)}><Icon n="prevTrack" size={18} /></button>}
         <button type="button" class="icon-btn skip" aria-label={t.back15} onClick={() => seekBy(-15)}><Icon n="back" /><small>15</small></button>
-        <button type="button" class={'main-play' + (p.status === 'loading' ? ' loading' : '')} aria-label={busy ? t.pause : t.play} onClick={toggle}>
+        <button type="button" class={'main-play' + (status === 'loading' ? ' loading' : '')} aria-label={busy ? t.pause : t.play} onClick={toggle}>
           <Icon n={busy ? 'pause' : 'play'} size={big ? 34 : 26} />
         </button>
         <button type="button" class="icon-btn skip" aria-label={t.fwd30} onClick={() => seekBy(30)}><Icon n="fwd" /><small>30</small></button>
-        {multi && !big && <button type="button" class="icon-btn part-nav" aria-label={t.nextPart} title={t.nextPart} disabled={p.part >= ps.length - 1} onClick={() => switchPart(p.part + 1)}><Icon n="nextTrack" size={18} /></button>}
+        {multi && !big && <button type="button" class="icon-btn part-nav" aria-label={t.nextPart} title={t.nextPart} disabled={part >= ps.length - 1} onClick={() => switchPart(part + 1)}><Icon n="nextTrack" size={18} /></button>}
       </span>
       {!big && (
         <span class="controls-end">
@@ -669,21 +667,21 @@ function SourcePick({ v, p, links, cls, children }) {
 }
 
 function SleepChip({ multi }) {
-  const s = useStore();
+  const [sleepAt, sleepEnd] = useStore((s) => [s.player.sleepAt, s.player.sleepEnd]);
   useClock(); // re-render each second for the countdown
   const [t] = useT();
-  if (!s.player.sleepAt && !s.player.sleepEnd) return null;
+  if (!sleepAt && !sleepEnd) return null;
   return (
     <span class="sleep-chip"><Icon n="moon" size={14} />
-      {s.player.sleepEnd ? (multi ? t.atPartEnd : t.atEnd) : fmtTime((s.player.sleepAt - Date.now()) / 1000)}
+      {sleepEnd ? (multi ? t.atPartEnd : t.atEnd) : fmtTime((sleepAt - Date.now()) / 1000)}
     </span>
   );
 }
 
 export function Dock() {
-  const s = useStore();
+  const [p, hideYoutube] = useStore((s) => [s.player, s.hideYoutube, s.mainReady]);
   const [t] = useT();
-  const p = s.player;
+  const dockRef = useRef();
   const v = versionById.get(p.id);
   const multi = hasParts(v);
   const curParts = partsOf(v);
@@ -696,7 +694,7 @@ export function Dock() {
     : multi ? `${curPart?.title} (${p.part + 1}/${curParts.length})${mirrorName ? ` · ${mirrorName}` : ''}`
     : mirrorName ? `${v.title} · ${mirrorName}` : v?.title;
   useEffect(() => {
-    if (!s.hideYoutube || !v || ['idle', 'ended', 'error'].includes(p.status)) return;
+    if (!hideYoutube || !v || ['idle', 'ended', 'error'].includes(p.status)) return;
     const filtered = linksOf(v, p.part);
     if (!hasNonYoutubeLink(filtered)) return;
     if (yt && filtered[0]?.type !== 'youtube') {
@@ -712,10 +710,26 @@ export function Dock() {
     } else if (p.link >= filtered.length || filtered[p.link]?.type === 'youtube') {
       setPlayer({ link: 0 });
     }
-  }, [s.hideYoutube]);
-  useEffect(pinDock); // its height changes when it opens, closes or shows a video
+  }, [hideYoutube]);
+  useEffect(() => {
+    const el = dockRef.current;
+    dockEl = el;
+    if (!el || typeof ResizeObserver === 'undefined') return pinDock;
+    const ro = new ResizeObserver(pinDock);
+    ro.observe(el);
+    pinDock();
+    return () => { ro.disconnect(); dockEl = null; };
+  }, []);
+  const open = Boolean(v);
+  const playing = p.status === 'playing';
+  useEffect(() => {
+    document.body.classList.toggle('dock-open', open);
+    document.body.classList.toggle('dock-video', hasVideo);
+    document.body.classList.toggle('dock-playing', playing);
+    pinDock();
+  }, [open, hasVideo, playing]);
   return (
-    <div class={'dock' + (v ? ' open' : '') + (hasVideo ? ' has-video' : '') + (p.status === 'playing' ? ' playing' : '')} aria-hidden={!v}>
+    <div ref={dockRef} class={'dock' + (v ? ' open' : '') + (hasVideo ? ' has-video' : '') + (playing ? ' playing' : '')} aria-hidden={!v}>
       <div class="yt-frame" ref={(el) => { ytHost = el; }} />
       {hasVideo && <p class="yt-note">{t.ytNote}</p>}
       {v && (
@@ -758,9 +772,8 @@ export function Dock() {
 }
 
 export function Night() {
-  const s = useStore();
+  const [p, history, favVersions] = useStore((s) => [s.player, s.history, s.favVersions]);
   const [t] = useT();
-  const p = s.player;
   const v = versionById.get(p.id);
   const multi = hasParts(v);
   const curParts = partsOf(v);
@@ -770,22 +783,20 @@ export function Night() {
   useEffect(() => {
     const onKey = (e) => e.key === 'Escape' && setPlayer({ night: false });
     addEventListener('keydown', onKey);
-    document.body.classList.add('no-scroll');
-    // modal: the page behind can't be tabbed into; the dock stays live because a YouTube video
-    // has to remain visible (it shows above this screen, see .night in the CSS)
+    document.body.classList.add('no-scroll', 'night-open');
     const behind = [...ref.current.parentNode.children].filter((el) => !el.matches('.night, .dock'));
     behind.forEach((el) => { el.inert = true; });
     const back = document.activeElement;
     ref.current.querySelector('button')?.focus();
     return () => {
-      removeEventListener('keydown', onKey); document.body.classList.remove('no-scroll');
+      removeEventListener('keydown', onKey); document.body.classList.remove('no-scroll', 'night-open');
       behind.forEach((el) => { el.inert = false; });
       back?.focus?.();
     };
   }, []);
-  const last = s.history.find((h) => versionById.has(h.id) && h.id !== p.id);
+  const last = history.find((h) => versionById.has(h.id) && h.id !== p.id);
   const sleepy = [
-    ...s.favVersions.map((id) => versionById.get(id)).filter((x) => x && (x.moods.includes('somn') || x.moods.includes('linistitoare'))),
+    ...favVersions.map((id) => versionById.get(id)).filter((x) => x && (x.moods.includes('somn') || x.moods.includes('linistitoare'))),
     ...versions.filter((x) => x.moods.includes('somn')),
   ].filter((x, i, a) => x.id !== p.id && a.indexOf(x) === i);
   const [picks] = useState(() => shuffle(sleepy).slice(0, 4));
@@ -821,7 +832,7 @@ export function Night() {
               <p class="label">{t.stopAfter}</p>
               {controllable ? (
                 <div class="chips" role="group" aria-label={t.stopAfter}>
-                  {timers.map((m) => <button type="button" class="chip" aria-pressed={!!p.sleepAt && p.sleepMin === m} onClick={() => setSleep(m)}>{m} min</button>)}
+                  {timers.map((m) => <button key={m} type="button" class="chip" aria-pressed={!!p.sleepAt && p.sleepMin === m} onClick={() => setSleep(m)}>{m} min</button>)}
                   <button type="button" class="chip" aria-pressed={p.sleepEnd} onClick={() => setSleep('end')}>{multi ? t.atPartEnd : t.atEnd}</button>
                   <button type="button" class="chip" aria-pressed={!p.sleepAt && !p.sleepEnd} onClick={() => setSleep(0)}>{t.noTimer}</button>
                 </div>
@@ -840,7 +851,7 @@ export function Night() {
             <h3>{v ? t.forSleep : t.pickCalm}</h3>
             <ul>
               {picks.map((x) => (
-                <li><button type="button" onClick={() => play(x.id)}>
+                <li key={x.id}><button type="button" onClick={() => play(x.id)}>
                   <Cover src={cover(x, 56)} title={storyById.get(x.storyId).title} seed={x.id} size={56} />
                   <span>{storyById.get(x.storyId).title}<small>{Math.round(x.duration / 60)} min</small></span>
                 </button></li>
@@ -853,7 +864,8 @@ export function Night() {
   );
 }
 function SleepLine() {
-  const s = useStore(); useClock();
+  const sleepAt = useStore((s) => s.player.sleepAt);
+  useClock();
   const [t] = useT();
-  return t.stopsIn(fmtTime((s.player.sleepAt - Date.now()) / 1000));
+  return t.stopsIn(fmtTime((sleepAt - Date.now()) / 1000));
 }

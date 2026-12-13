@@ -2,6 +2,14 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.54.0] - 2026-12-13
+
+### Changed
+- Paginile se încarcă și răspund mai repede: fiecare pagină descarcă acum doar codul de care are nevoie, fonturile și catalogul pornesc în paralel cu aplicația, iar tema aleasă se aplică înainte de prima afișare.
+- Deschiderea directă a unei povești, înregistrări sau colecții nu mai descarcă detaliile întregului catalog, ci doar un pachet mic aferent ei (~28 KB).
+- Căutarea din Explorează indexează în fundal (fără să sacadeze ecranul), răspunde aproape instantaneu și filtrează mai repede listele lungi de autori, personaje și teme.
+- Redarea audio, schimbarea paginilor, voturile ascultătorilor și scenele animate de fundal (Ie, Teatru de umbre, Radio vechi) folosesc mai puțin procesor și baterie pe telefon.
+
 ## [1.53.2] - 2026-12-13
 
 ### Changed

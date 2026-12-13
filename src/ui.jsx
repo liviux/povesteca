@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'preact/hooks';
-import { storyById, authorsOf, cover, storyCover, bestVersion, versionsByStory, linkUrl, linksOf, hasParts } from './data.js';
+import { storyById, authorsOf, cover, bestVersion, versionsByStory, linkUrl, linksOf, hasParts, loadStoryShard } from './data.js';
 import { label, fmtDur } from './i18n.js';
-import { useStore, useT, toggleIn } from './store.js';
+import { state, useStore, useT, toggleIn } from './store.js';
 import { play, toggle, closePlayer } from './player.jsx';
 import { art } from './art.js';
 
@@ -85,26 +85,36 @@ export function Pick({ label, value, items, onPick, cls = 'pick-btn', children }
   );
 }
 
-export function Cover({ src, title, seed, size = 180 }) {
-  // remember which src failed, so the same Cover showing a new picture tries again
+const ioCallbacks = new WeakMap();
+let sharedIo = null;
+function getIo() {
+  if (!sharedIo && typeof IntersectionObserver !== 'undefined') {
+    sharedIo = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        const cb = ioCallbacks.get(e.target);
+        if (cb) { ioCallbacks.delete(e.target); sharedIo.unobserve(e.target); cb(); }
+      }
+    }, { rootMargin: '900px' });
+  }
+  return sharedIo;
+}
+
+export function Cover({ src, title, seed, size = 180, eager = false }) {
   const [failed, setFailed] = useState(null);
-  // load a cover when it comes near the screen: close enough to be ready before it is read,
-  // far enough that the browser's own ~1250 px margin doesn't fetch a whole shelf at once
-  const [seen, setSeen] = useState(false);
+  const [seen, setSeen] = useState(eager);
   const box = useRef();
   useEffect(() => {
-    setSeen(false);
-    if (!src) return;
+    setSeen(eager);
+    if (!src || eager) return;
     const el = box.current;
-    if (!el || typeof IntersectionObserver === 'undefined') { setSeen(true); return; }
-    const io = new IntersectionObserver((entries) => {
-      if (entries.some((e) => e.isIntersecting)) { setSeen(true); io.disconnect(); }
-    }, { rootMargin: '900px' });
+    const io = el && getIo();
+    if (!io) { setSeen(true); return; }
+    ioCallbacks.set(el, () => setSeen(true));
     io.observe(el);
-    return () => io.disconnect();
-  }, [src]);
+    return () => { ioCallbacks.delete(el); io.unobserve(el); };
+  }, [src, eager]);
   if (!src || failed === src) {
-    // no picture: a cover drawn in code, with the story's title on it (the card already names it for screen readers)
     const a = art(title || '', seed || title || '');
     return (
       <div class="cover art" style={a.style}>
@@ -114,13 +124,29 @@ export function Cover({ src, title, seed, size = 180 }) {
   }
   return (
     <div ref={box} class="cover" data-initial={title?.[0]}>
-      {src && seen && <img src={src} alt="" width={size} height={size} loading="lazy" decoding="async" onError={() => setFailed(src)} />}
+      {src && seen && <img src={src} alt="" width={size} height={size} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async" onError={() => setFailed(src)} />}
     </div>
   );
 }
 
+const warmedOrigins = new Set();
+function warmAudio(v) {
+  loadStoryShard(v.storyId, state.lang).catch(() => {});
+  const l = linksOf(v, 0)[0];
+  const u = l?.type === 'youtube' ? 'https://www.youtube.com' : l?.url;
+  if (!u || typeof document === 'undefined') return;
+  try {
+    const o = new URL(u).origin;
+    if (warmedOrigins.has(o)) return;
+    warmedOrigins.add(o);
+    const el = document.createElement('link');
+    el.rel = 'preconnect'; el.href = o; el.crossOrigin = 'anonymous';
+    document.head.append(el);
+  } catch {}
+}
+
 export function PlayButton({ v, cls = 'play-btn', label: text, from }) {
-  const s = useStore();
+  const [pid, pstatus] = useStore((s) => [s.player.id, s.player.status]);
   const [t] = useT();
   const story = storyById.get(v.storyId);
   const firstLink = linksOf(v, 0)[0];
@@ -133,12 +159,11 @@ export function PlayButton({ v, cls = 'play-btn', label: text, from }) {
       </a>
     );
   }
-  // a "from the start" button always restarts; only the main button turns into Pause
-  const active = from == null && s.player.id === v.id && ['playing', 'loading'].includes(s.player.status);
-  const own = s.player.id === v.id && !['ended', 'error'].includes(s.player.status);
+  const active = from == null && pid === v.id && ['playing', 'loading'].includes(pstatus);
+  const own = pid === v.id && !['ended', 'error'].includes(pstatus);
   return (
-    // a button with visible text is named by that text; an icon-only one gets the story title
     <button type="button" class={cls} aria-label={text ? null : active ? t.pause : t.listen(story.title)}
+      onPointerEnter={() => warmAudio(v)} onFocus={() => warmAudio(v)}
       onClick={() => (own && from == null ? toggle() : play(v.id, from))}>
       <Icon n={active ? 'pause' : 'play'} />
       {text && <span>{active ? t.pause : text}</span>}
@@ -147,9 +172,8 @@ export function PlayButton({ v, cls = 'play-btn', label: text, from }) {
 }
 
 export function FavButton({ list, id, title, withText, onText }) {
-  const s = useStore();
+  const on = useStore((s) => s[list].includes(id));
   const [t] = useT();
-  const on = s[list].includes(id);
   return (
     <button type="button" class={'fav-btn' + (on ? ' on' : '')} aria-pressed={on} aria-label={withText ? null : t.saveA(title)} onClick={() => toggleIn(list, id)}>
       <Icon n="heart" />{withText && <span>{on ? onText || t.saved : t.save}</span>}
@@ -158,9 +182,8 @@ export function FavButton({ list, id, title, withText, onText }) {
 }
 
 export function Rating({ id, compact }) {
-  const s = useStore();
+  const r = useStore((s) => s.ratings[id]);
   const [t, lang] = useT();
-  const r = s.ratings[id];
   if (!r?.[1]) return compact ? null : <span class="rating muted">{t.noVotes}</span>;
   const avg = (r[0] / r[1]).toLocaleString(lang, { maximumFractionDigits: 1 });
   return compact
@@ -178,19 +201,19 @@ export function Traits({ v }) {
   ].filter(Boolean);
   return (
     <ul class="traits">
-      {items.map(([n, txt]) => <li title={txt}><Icon n={n} size={16} /><span class="sr-only">{txt}</span></li>)}
+      {items.map(([n, txt]) => <li key={n} title={txt}><Icon n={n} size={16} /><span class="sr-only">{txt}</span></li>)}
       <li class="age" title={t.ageFrom(v.age)}>{v.age}+</li>
     </ul>
   );
 }
 
-export function VersionCard({ v, progress, badge }) {
+export function VersionCard({ v, progress, badge, eager }) {
   const [t, lang] = useT();
   const s = storyById.get(v.storyId);
   return (
     <article class="card">
       <a class="card-link" href={`/inregistrare/${v.id}`}>
-        <Cover src={cover(v, 180)} title={s.title} seed={v.id} />
+        <Cover src={cover(v, 180)} title={s.title} seed={v.id} eager={eager} />
         <div class="card-body">
           {badge && <span class="badge">{badge}</span>}
           <p class="card-kind">{label('kind', v.kind, lang)}</p>
@@ -205,15 +228,16 @@ export function VersionCard({ v, progress, badge }) {
   );
 }
 
-export function StoryCard({ s: story }) {
+export function StoryCard({ s: story, eager }) {
   const [t, lang] = useT();
-  const st = useStore();
-  const best = bestVersion(story.id, st.ratings);
+  const [ratings, hideYoutube] = useStore((s) => [s.ratings, s.hideYoutube]);
+  const best = bestVersion(story.id, ratings);
   const recs = versionsByStory.get(story.id)?.length || 0;
+  void hideYoutube;
   return (
     <article class="card">
       <a class="card-link" href={`/poveste/${story.id}`}>
-        <Cover src={storyCover(story, 180)} title={story.title} seed={best?.id} />
+        <Cover src={cover(best, 180)} title={story.title} seed={best?.id} eager={eager} />
         <div class="card-body">
           <p class="card-kind">{label('genre', story.genre, lang)}</p>
           <h3 class="card-title">{story.title}</h3>

@@ -47,8 +47,8 @@ body {
 /* the logo is drawn in dark navy: in dark mode the moon-and-book mark gets a light tile and the wordmark turns light */
 [data-dark] .brand img:first-child { background: #fef5ea; border-radius: 14px; padding: 4px; }
 [data-dark] .wordmark { filter: brightness(0) invert(.92); }
-body:has(.dock.open) { --dock-h: 132px; padding-bottom: var(--dock-h); }
-body:has(dialog[open]) { overflow: hidden; }
+body.dock-open { --dock-h: 132px; padding-bottom: var(--dock-h); }
+body.modal-open { overflow: hidden; }
 body.no-scroll { overflow: hidden; }
 h1, h2, h3 { font-family: var(--font-head); font-weight: 700; line-height: 1.15; margin: 0; letter-spacing: -0.01em; }
 h1, h2 { text-wrap: balance; }
@@ -219,6 +219,7 @@ img { display: block; max-width: 100%; }
 .shelves { padding-block: 12px 48px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 36px; }
 .shelf-section { margin-top: 28px; }
 .shelves .shelf-section { margin-top: 0; }
+.shelves .shelf-section:nth-child(n + 3) { content-visibility: auto; contain-intrinsic-size: auto 340px; }
 .shelf-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
 .shelf-head h2 { margin-right: auto; }
 .more { display: inline-flex; align-items: center; gap: 4px; font-weight: 800; min-height: 44px; text-decoration: none; }
@@ -343,6 +344,7 @@ img { display: block; max-width: 100%; }
 @media (min-width: 760px) { .detail-hero { grid-template-columns: 260px 1fr; gap: 36px; align-items: start; } .detail-hero > .cover { width: 100%; } }
 
 .compare { display: grid; gap: 14px; padding: 0; margin: 0; list-style: none; }
+.compare > .vrow, .compare > li { content-visibility: auto; contain-intrinsic-size: auto 104px; }
 .vrow { position: relative; display: grid; grid-template-columns: 72px 1fr; gap: 14px; padding: 14px; background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); border: 2px solid transparent; }
 .vrow.best { border-color: var(--accent); }
 .vrow .cover { border-radius: var(--radius-sm); }
@@ -554,10 +556,10 @@ dialog.age-gate::backdrop {
 /* YouTube's smallest allowed player (200×200), floating above the bar: it has to stay on screen, with nothing on top */
 .dock.has-video .yt-frame { display: block; position: absolute; right: 16px; bottom: calc(100% + 12px); width: 200px; height: 200px; border-radius: 14px; overflow: hidden; background: #000; box-shadow: var(--shadow-hover); }
 .yt-note { position: absolute; right: 16px; bottom: calc(100% + 216px); width: 200px; margin: 0; padding: 2px 6px; border-radius: 8px; background: var(--surface); color: var(--muted); font-size: 9.5px; font-weight: 700; line-height: 1.25; text-align: center; text-wrap: balance; box-shadow: var(--shadow-hover); }
-body:has(.night) .yt-note { display: none; }
+body.night-open .yt-note { display: none; }
 @media (hover: hover) and (pointer: fine) { .yt-note { display: none; } } /* desktop keeps playing when minimised */
 .yt-frame iframe { width: 100%; height: 100%; display: block; border: 0; }
-body:has(.dock.has-video) { padding-bottom: calc(var(--dock-h) + 248px); }
+body.dock-video { padding-bottom: calc(var(--dock-h) + 248px); }
 .dock-bar {
   background: var(--surface); box-shadow: 0 -6px 24px rgb(0 0 0 / 10%); border-top: 2px solid var(--line);
   padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); display: grid; gap: 4px 12px;
@@ -661,7 +663,7 @@ input[type='range']::-moz-range-thumb { width: 16px; height: 16px; border-radius
 @media (min-width: 360px) { .controls .skip { display: inline-grid; } }
 /* phones: the seek bar gets its own row, edge to edge, with the buttons centred under it */
 @media (max-width: 599px) {
-  body:has(.dock.open) { --dock-h: 180px; }
+  body.dock-open { --dock-h: 180px; }
   .night .dock-vol { display: none; }
 }
 @container (max-width: 599px) {
@@ -688,7 +690,7 @@ input[type='range']::-moz-range-thumb { width: 16px; height: 16px; border-radius
 }
 @container (max-width: 390px) { .controls-mid, .controls-end { gap: 2px; } }
 /* one row from 1100 px: below that the bar would be too short, so the controls keep a row of their own */
-@media (min-width: 1100px) { body:has(.dock.open) { --dock-h: 96px; } }
+@media (min-width: 1100px) { body.dock-open { --dock-h: 96px; } }
 @container (min-width: 1100px) {
   /* the two sides share the room equally whatever is in them, so play, pause and the bar never move
      when a recording has other sources or the sleep timer runs */
@@ -707,8 +709,8 @@ input[type='range']::-moz-range-thumb { width: 16px; height: 16px; border-radius
 }
 .night-inner { max-width: 560px; margin-inline: auto; padding: 16px 16px 48px; display: grid; gap: 28px; }
 /* YouTube's terms: its video must stay visible, so in Good night mode it sits above the dark screen */
-body:has(.night) .dock { z-index: 41; }
-body:has(.night) .dock-bar { display: none; }
+body.night-open .dock { z-index: 41; }
+body.night-open .dock-bar { display: none; }
 .dock.has-video ~ .night .night-inner { padding-bottom: 232px; }
 .night-head { display: flex; align-items: center; justify-content: space-between; }
 .night-head h2 { display: flex; gap: 10px; align-items: center; color: var(--primary); }

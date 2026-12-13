@@ -7,7 +7,7 @@
 import {
   Scene, PerspectiveCamera, PlaneGeometry, ShaderMaterial, Mesh, DataTexture, RGBAFormat, UnsignedByteType, NearestFilter,
   Color, Vector2, Vector3, Vector4, Group, CylinderGeometry, ConeGeometry, TorusGeometry, MeshPhongMaterial,
-  DirectionalLight, AmbientLight, TubeGeometry, CatmullRomCurve3, MeshBasicMaterial, CanvasTexture, Quaternion,
+  DirectionalLight, AmbientLight, BufferGeometry, BufferAttribute, DynamicDrawUsage, CatmullRomCurve3, MeshBasicMaterial, CanvasTexture, Quaternion,
 } from 'three';
 import { makeStage, calm, dark } from './stage.js';
 
@@ -238,9 +238,46 @@ export function start() {
   sun.position.set(-3, 4, 6);
   scene.add(sun);
 
+  const SEG = 28;
+  const RAD = 5;
+  const ringVerts = RAD + 1;
+  const threadPos = new Float32Array((SEG + 1) * ringVerts * 3);
+  const threadIdx = [];
+  for (let i = 0; i < SEG; i++) {
+    for (let j = 0; j < RAD; j++) {
+      const a = i * ringVerts + j, b = (i + 1) * ringVerts + j, c = (i + 1) * ringVerts + j + 1, d = i * ringVerts + j + 1;
+      threadIdx.push(a, b, d, b, c, d);
+    }
+  }
+  const threadGeo = new BufferGeometry();
+  const threadPosAttr = new BufferAttribute(threadPos, 3).setUsage(DynamicDrawUsage);
+  threadGeo.setAttribute('position', threadPosAttr);
+  threadGeo.setIndex(threadIdx);
   const threadMat = new MeshBasicMaterial({ color: 0xb3121d });
-  let thread = new Mesh(undefined, threadMat);
+  const thread = new Mesh(threadGeo, threadMat);
   scene.add(thread);
+  const pFrom = new Vector3(), pMid = new Vector3(), pEye = new Vector3(), pTail = new Vector3();
+  const curve = new CatmullRomCurve3([pFrom, pMid, pEye, pTail]);
+  const cPt = new Vector3(), cTan = new Vector3(), cNrm = new Vector3(), cBin = new Vector3(), cRef = new Vector3();
+  const updateThread = () => {
+    const r = R * 0.55;
+    for (let i = 0; i <= SEG; i++) {
+      const u = i / SEG;
+      curve.getPoint(u, cPt);
+      curve.getTangent(u, cTan);
+      cRef.set(Math.abs(cTan.z) < 0.9 ? 0 : 1, 0, Math.abs(cTan.z) < 0.9 ? 1 : 0);
+      cNrm.crossVectors(cTan, cRef).normalize();
+      cBin.crossVectors(cTan, cNrm).normalize();
+      for (let j = 0; j <= RAD; j++) {
+        const a = (j / RAD) * Math.PI * 2, ca = Math.cos(a) * r, sa = Math.sin(a) * r;
+        const off = (i * ringVerts + j) * 3;
+        threadPos[off] = cPt.x + cNrm.x * ca + cBin.x * sa;
+        threadPos[off + 1] = cPt.y + cNrm.y * ca + cBin.y * sa;
+        threadPos[off + 2] = cPt.z + cNrm.z * ca + cBin.z * sa;
+      }
+    }
+    threadPosAttr.needsUpdate = true;
+  };
 
   const blob = document.createElement('canvas');
   blob.width = blob.height = 64;
@@ -263,7 +300,7 @@ export function start() {
   darkWatch.observe(document.documentElement, { attributes: true, attributeFilter: ['data-dark'] });
 
   // ---- screen <-> world ----
-  const toWorld = (x, y, z = 0) => new Vector3((x / size.w - 0.5) * world.x, (0.5 - y / size.h) * world.y, z);
+  const toWorld = (x, y, z = 0, out = new Vector3()) => out.set((x / size.w - 0.5) * world.x, (0.5 - y / size.h) * world.y, z);
 
   // ---- the grid of stitches ----
   // per cell: colour (0 none, 1 red, 2 black), progress 0..1, pop 0..1
@@ -366,20 +403,21 @@ export function start() {
   }
 
   let rip = 0;
-  function ripple(x, y, strength) {
-    const w = toWorld(x, y);
-    uniforms.uRip.value[rip++ % RIPPLES].set(w.x, w.y, clock(), strength);
-  }
 
   const t0 = performance.now();
   const clock = () => (performance.now() - t0) / 1000;
 
   // ---- the needle's place: on a stitch, at the end of the leg being sewn ----
   const tipNow = new Vector3(), tipGoal = new Vector3(), lean = new Vector3(0.28, 0.45, 0.85).normalize();
-  const up = new Vector3(0, 1, 0), q = new Quaternion();
-  let anchor = null; // where the thread comes out of the cloth
+  const up = new Vector3(0, 1, 0), q = new Quaternion(), tiltVec = new Vector3(), anchorVec = new Vector3(), pwVec = new Vector3(), ripVec = new Vector3();
+  let hasAnchor = false;
   let lastRip = 0, lastX = 0, lastY = 0;
   let parked = true;
+
+  function ripple(x, y, strength) {
+    toWorld(x, y, 0, ripVec);
+    uniforms.uRip.value[rip++ % RIPPLES].set(ripVec.x, ripVec.y, clock(), strength);
+  }
 
   st.onResize(() => {
     camera.aspect = size.w / size.h;
@@ -388,10 +426,10 @@ export function start() {
     view.set(size.w, size.h);
     cloth.geometry.dispose();
     // a little larger than the screen, so the edges never show when it waves
-    cloth.geometry = new PlaneGeometry(world.x * 1.08, world.y * 1.08, Math.min(220, Math.round(size.w / 7)), Math.min(160, Math.round(size.h / 7)));
+    cloth.geometry = new PlaneGeometry(world.x * 1.08, world.y * 1.08, Math.min(110, Math.round(size.w / 14)), Math.min(80, Math.round(size.h / 14)));
     const first = !cols;
     layout(first && !calm());
-    tipNow.copy(toWorld(size.w * 0.86, size.h * 0.78, 0.4));
+    toWorld(size.w * 0.86, size.h * 0.78, 0.4, tipNow);
     shadow.scale.setScalar(world.y * 0.05);
     if (calm()) frame(clock());
   });
@@ -424,7 +462,7 @@ export function start() {
       }
       if (job.k >= job.cells.length) {
         ripple(job.cx * cell, job.cy * cell, 0.07);
-        job = null; anchor = null;
+        job = null; hasAnchor = false;
       } else {
         const s = job.cells[job.k];
         const u = pos - k;
@@ -436,33 +474,37 @@ export function start() {
         const a = first ? [0.13, 0.87] : [0.13, 0.13], b = first ? [0.87, 0.13] : [0.87, 0.87];
         const ax = (s.x + a[0]) * cell, ay = (s.y + a[1]) * cell, bx2 = (s.x + b[0]) * cell, by = (s.y + b[1]) * cell;
         const lift = Math.sin(Math.PI * legT);
-        tipGoal.copy(toWorld(ax + (bx2 - ax) * legT, ay + (by - ay) * legT, 0.16 * lift - 0.035 * (1 - lift)));
-        anchor = toWorld(ax, ay, 0);
+        toWorld(ax + (bx2 - ax) * legT, ay + (by - ay) * legT, 0.16 * lift - 0.035 * (1 - lift), tipGoal);
+        toWorld(ax, ay, 0, anchorVec);
+        hasAnchor = true;
       }
     } else if (pointer.seen && !parked && !calm()) {
       // resting: it follows the pointer a little above the cloth, like held in a hand
-      tipGoal.copy(toWorld(pointer.x + 26, pointer.y + 30, 0.35 + 0.04 * Math.sin(t * 2.2)));
+      toWorld(pointer.x + 26, pointer.y + 30, 0.35 + 0.04 * Math.sin(t * 2.2), tipGoal);
     } else {
-      tipGoal.copy(toWorld(size.w * 0.86, size.h * 0.78, 0.4 + 0.04 * Math.sin(t * 1.7)));
+      toWorld(size.w * 0.86, size.h * 0.78, 0.4 + 0.04 * Math.sin(t * 1.7), tipGoal);
     }
     tipNow.lerp(tipGoal, job ? 0.55 : 0.08);
     if (calm()) tipNow.copy(tipGoal);
     needle.position.copy(tipNow);
-    const tilt = new Vector3(lean.x + Math.sin(t * 0.7) * 0.06, lean.y, lean.z).normalize();
-    q.setFromUnitVectors(up, tilt);
+    tiltVec.set(lean.x + Math.sin(t * 0.7) * 0.06, lean.y, lean.z).normalize();
+    q.setFromUnitVectors(up, tiltVec);
     needle.quaternion.copy(q);
+    needle.updateMatrixWorld();
     const h = Math.max(0, tipNow.z);
-    shadow.position.set(tipNow.x + h * 0.5 + tilt.x * 0.2, tipNow.y - h * 0.6 + tilt.y * 0.2, 0.06);
+    shadow.position.set(tipNow.x + h * 0.5 + tiltVec.x * 0.2, tipNow.y - h * 0.6 + tiltVec.y * 0.2, 0.06);
     shadow.material.opacity = Math.max(0.15, 1 - h * 1.6);
 
     // the thread: from the hole in the cloth, sagging, through the eye, and a short tail after it
-    const eyePos = needle.localToWorld(new Vector3(0, TIP + L + R * 1.2, 0));
-    const from = anchor || eyePos.clone().add(new Vector3(0.02, -0.35, -0.1));
-    const mid = from.clone().lerp(eyePos, 0.5).add(new Vector3(0, -0.08, 0.06));
-    const tail = eyePos.clone().add(new Vector3(0.1 + Math.sin(t * 1.3) * 0.03, -0.28, 0.05));
-    thread.geometry.dispose?.();
-    thread.geometry = new TubeGeometry(new CatmullRomCurve3([from, mid, eyePos, tail]), 28, R * 0.55, 5, false);
-    if (!job && !anchor) threadMat.color.copy(uniforms.uRed.value);
+    pEye.set(0, TIP + L + R * 1.2, 0);
+    needle.localToWorld(pEye);
+    if (hasAnchor) pFrom.copy(anchorVec);
+    else pFrom.copy(pEye).add(pMid.set(0.02, -0.35, -0.1));
+    pMid.copy(pFrom).lerp(pEye, 0.5);
+    pMid.y -= 0.08; pMid.z += 0.06;
+    pTail.copy(pEye).add(pwVec.set(0.1 + Math.sin(t * 1.3) * 0.03, -0.28, 0.05));
+    updateThread();
+    if (!job && !hasAnchor) threadMat.color.copy(uniforms.uRed.value);
 
     // a stitch just done swells and settles
     for (const i of popping) {
@@ -475,8 +517,8 @@ export function start() {
     // the pointer presses the cloth; moving it leaves ripples
     const press = uniforms.uPress.value;
     const active = pointer.seen && performance.now() - pointer.at < 1500 && !calm();
-    const pw = toWorld(pointer.x, pointer.y);
-    press.x += (pw.x - press.x) * 0.25; press.y += (pw.y - press.y) * 0.25;
+    toWorld(pointer.x, pointer.y, 0, pwVec);
+    press.x += (pwVec.x - press.x) * 0.25; press.y += (pwVec.y - press.y) * 0.25;
     press.z += ((active ? 1 : 0) - press.z) * 0.06;
     if (active && t - lastRip > 0.16 && Math.hypot(pointer.x - lastX, pointer.y - lastY) > 40) {
       ripple(pointer.x, pointer.y, 0.022);

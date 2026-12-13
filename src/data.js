@@ -9,7 +9,7 @@ import {
   fitsRecording, score, byRecommended as byRec, norm, compareRo,
   DURATIONS, FILTER_KEYS, applyFilters, sortVersions as sortVer,
   similarStories as findSimilar, duplicateMap as findDuplicates,
-  searchIndexer, runSearch,
+  searchIndexer, runSearch, shardOf,
 } from './catalog-logic.js';
 
 export {
@@ -116,7 +116,10 @@ export function hydrateMain(raw) {
 
 export function loadMain() {
   if (state.mainReady) return Promise.resolve();
-  return mainPromise ||= fetch(getUrls().main)
+  if (mainPromise) return mainPromise;
+  const pre = globalThis.__MAIN_FETCH__;
+  globalThis.__MAIN_FETCH__ = null;
+  return (mainPromise = (pre || fetch(getUrls().main))
     .then((r) => {
       if (!r.ok) throw new Error(`catalog ${r.status}`);
       return r.json();
@@ -132,7 +135,7 @@ export function loadMain() {
       console.error('catalog:', e);
       set({ mainError: true });
       throw e;
-    });
+    }));
 }
 
 // The long texts (summaries in the current language, credits, characters, themes, the "≈" marks,
@@ -208,6 +211,54 @@ export function loadDetails(lang = 'ro') {
     if (!loadedLangs.has(code)) langPromises[code] = null;
     throw e;
   });
+}
+
+const shardPromises = new Map();
+const loadedShards = new Set();
+
+function mergeShard(d) {
+  for (const [id, x] of Object.entries(d.stories || {})) {
+    const s = storyById.get(id);
+    if (!s) continue;
+    if (x.characters) s.characters = x.characters;
+    if (x.themes) s.themes = x.themes;
+    if (x.summary) s.summary = { ...(s.summary || {}), ...x.summary };
+  }
+  for (const [id, x] of Object.entries(d.versions || {})) Object.assign(versionById.get(id) || {}, x);
+  if (d.wiki) {
+    Object.assign(wiki.stories, d.wiki.stories);
+    Object.assign(wiki.people, d.wiki.people);
+  }
+  refreshPeople();
+}
+
+export function loadStoryShard(storyId, lang = state.lang) {
+  const code = lang === 'en' ? 'en' : 'ro';
+  if (commonLoaded && loadedLangs.has(code)) return Promise.resolve();
+  const u = getUrls();
+  if (!u.shardBase) return loadDetails(code);
+  const key = `${code}-${shardOf(storyId)}`;
+  if (loadedShards.has(key)) return Promise.resolve();
+  if (shardPromises.has(key)) return shardPromises.get(key);
+  const p = loadJson(`${u.shardBase}${key}.json`)
+    .then((d) => {
+      mergeShard(d);
+      loadedShards.add(key);
+      set({ shardRev: state.shardRev + 1 });
+    })
+    .catch((e) => {
+      shardPromises.delete(key);
+      throw e;
+    });
+  shardPromises.set(key, p);
+  return p;
+}
+
+export function loadCollectionShards(collectionId, lang = state.lang) {
+  const col = collectionById.get(collectionId);
+  if (!col) return Promise.resolve();
+  const storyIds = [...new Set(col.items.map((vid) => versionById.get(vid)?.storyId).filter(Boolean))];
+  return Promise.all(storyIds.map((sid) => loadStoryShard(sid, lang)));
 }
 
 export function setMaxAge(n) {
@@ -298,8 +349,18 @@ export const people = (v) => {
   return [...(c.narrator || []), ...(c.cast || []).map((x) => x.name), ...[c.director, c.adaptation, c.music, c.songs, c.soundDesign].flatMap(splitNames)];
 };
 export const peopleByVersion = new Map();
+export const versionsByPerson = new Map();
 export function refreshPeople() {
-  for (const v of allVersions) peopleByVersion.set(v.id, people(v));
+  versionsByPerson.clear();
+  for (const v of allVersions) {
+    const ps = people(v);
+    peopleByVersion.set(v.id, ps);
+    for (const name of new Set(ps)) {
+      let b = versionsByPerson.get(name);
+      if (!b) versionsByPerson.set(name, (b = []));
+      b.push(v);
+    }
+  }
 }
 
 export function bestVersion(storyId, ratings = {}, all = false) {
@@ -324,13 +385,11 @@ export function duplicateMap(vs) {
   return findDuplicates(vs, peopleByVersion);
 }
 
-// --- Search index built incrementally off the frame ---
-let searchState = null, searchJob = null;
-function prepareSearch() {
-  set({ searchReady: false });
-  const own = (searchJob = searchIndexer(allVersions, {
-    storyById, sourceById, collectionOf, peopleByVersion, label, ENUMS,
-  }));
+// --- Search index built off-thread in a Worker when available, else incrementally off the frame ---
+let searchState = null, searchJob = null, searchWorker = null, searchSeq = 0, reqSeq = 0;
+const pendingQueries = new Map();
+
+function prepareSearchIncremental(own) {
   const step = () => {
     for (const end = performance.now() + 10; searchJob === own && performance.now() < end;) {
       const r = own.next();
@@ -345,7 +404,63 @@ function prepareSearch() {
   setTimeout(step);
 }
 
+function startWorkerSearch(seq, fallback) {
+  if (typeof globalThis.Worker === 'undefined') return false;
+  try {
+    searchWorker ||= new Worker(new URL('./workers/searchWorker.js', import.meta.url), { type: 'module' });
+  } catch { return false; }
+  searchWorker.onmessage = (e) => {
+    const msg = e.data;
+    if (msg?.type === 'ready' && msg.seq === searchSeq) {
+      searchJob = null;
+      set({ searchReady: true });
+    } else if (msg?.type === 'result') {
+      const cb = pendingQueries.get(msg.reqId);
+      if (cb) {
+        pendingQueries.delete(msg.reqId);
+        cb(msg.entries ? new Map(msg.entries) : null);
+      }
+    }
+  };
+  searchWorker.onerror = () => {
+    searchWorker?.terminate?.();
+    searchWorker = null;
+    if (searchJob === fallback) prepareSearchIncremental(fallback);
+  };
+  searchWorker.postMessage({
+    type: 'build',
+    seq,
+    versions: allVersions,
+    stories: [...storyById.entries()],
+    sources: [...sourceById.entries()],
+    collectionOf: [...collectionOf.entries()],
+    peopleByVersion: [...peopleByVersion.entries()],
+  });
+  return true;
+}
+
+export function prepareSearch() {
+  set({ searchReady: false });
+  const seq = ++searchSeq;
+  const own = (searchJob = searchIndexer(allVersions, {
+    storyById, sourceById, collectionOf, peopleByVersion, label, ENUMS,
+  }));
+  if (!startWorkerSearch(seq, own)) prepareSearchIncremental(own);
+}
+
 export function search(q) {
   if (searchJob || !searchState) return null;
   return runSearch(searchState, q);
+}
+
+export function searchAsync(q) {
+  if (searchJob) return Promise.resolve(null);
+  if (searchWorker) {
+    return new Promise((resolve) => {
+      const reqId = ++reqSeq;
+      pendingQueries.set(reqId, resolve);
+      searchWorker.postMessage({ type: 'search', reqId, q });
+    });
+  }
+  return Promise.resolve(search(q));
 }

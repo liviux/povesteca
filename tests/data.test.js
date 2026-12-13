@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { packMain } from '../src/catalog-codec.js';
+import { shardOf } from '../src/catalog-logic.js';
 
 const sampleRaw = {
   stories: [
@@ -97,16 +98,29 @@ test('data.js handles load errors, retries, hydration, Settings toggles, details
     assert.ok(data.loadError);
     assert.equal(store.state.mainError, true);
 
-    // Retry loadMain succeeds and hydrates packed main
+    // Retry loadMain succeeds via __MAIN_FETCH__ and hydrates packed main
     const packedMain = packMain(sampleRaw);
+    const s1ShardUrl = `/mock/shard/ro-${shardOf('s1')}.json`;
+    globalThis.__CATALOG_URLS__.shardBase = '/mock/shard/';
     globalThis.fetch = async (url) => {
       if (url === '/mock/main.json') return { ok: true, json: async () => packedMain };
       if (url === '/mock/common.json') return { ok: true, json: async () => commonFixture };
       if (url === '/mock/browse.json') return { ok: true, json: async () => browseFixture };
       if (url === '/mock/ro.json') return { ok: true, json: async () => roFixture };
       if (url === '/mock/en.json') return { ok: true, json: async () => enFixture };
+      if (url === s1ShardUrl) {
+        return {
+          ok: true,
+          json: async () => ({
+            stories: { s1: { characters: ['Capra'], themes: ['animale'], summary: { ro: 'O capră pleacă.' } } },
+            versions: { v1: commonFixture.versions.v1 },
+            wiki: { stories: commonFixture.wiki.stories, people: commonFixture.wiki.people },
+          }),
+        };
+      }
       return { ok: false, status: 404 };
     };
+    globalThis.__MAIN_FETCH__ = Promise.resolve({ ok: true, json: async () => packedMain });
 
     await data.loadMain();
     assert.equal(data.loadError, null);
@@ -119,8 +133,18 @@ test('data.js handles load errors, retries, hydration, Settings toggles, details
     // Second call resolves immediately via mainReady guard
     await data.loadMain();
 
-    // loadBrowse error + retry recovery
+    // Story shard failure + retry recovery + collection shards
     const origFetchSaved = globalThis.fetch;
+    globalThis.fetch = async () => ({ ok: false, status: 503 });
+    await assert.rejects(() => data.loadStoryShard('s1', 'ro'));
+    globalThis.fetch = origFetchSaved;
+    await data.loadStoryShard('s1', 'ro');
+    assert.ok(store.state.shardRev >= 1);
+    assert.ok(data.versionsByPerson.get('Ion Vova')?.some((v) => v.id === 'v1'));
+    await data.loadStoryShard('s1', 'ro'); // cached shard fast path
+    await data.loadCollectionShards('missing-col', 'ro');
+
+    // loadBrowse error + retry recovery
     globalThis.fetch = async () => ({ ok: false, status: 500 });
     await assert.rejects(() => data.loadBrowse());
     globalThis.fetch = origFetchSaved;
@@ -141,6 +165,35 @@ test('data.js handles load errors, retries, hydration, Settings toggles, details
     assert.equal(store.state.searchReady, true);
     assert.ok(data.search('mancare')?.has('v1'));
     assert.ok(data.search('invasion')?.has('v3'));
+    assert.ok((await data.searchAsync('mancare'))?.has('v1'));
+    // After full details loaded, loadStoryShard & loadCollectionShards short-circuit cleanly
+    await data.loadStoryShard('s2', 'ro');
+    await data.loadCollectionShards('col1', 'en');
+    delete globalThis.__CATALOG_URLS__.shardBase;
+
+    // Exercise Worker path + onerror fallback in prepareSearch & searchAsync
+    const origWorker = globalThis.Worker;
+    let lastWorker = null;
+    globalThis.Worker = class MockWorker {
+      constructor() { lastWorker = this; }
+      postMessage(msg) {
+        if (msg.type === 'build') setTimeout(() => this.onmessage?.({ data: { type: 'ready', seq: msg.seq } }), 2);
+        else if (msg.type === 'search') {
+          const entries = msg.q === 'mancare' ? [['v1', 10]] : null;
+          setTimeout(() => this.onmessage?.({ data: { type: 'result', reqId: msg.reqId, entries } }), 2);
+        }
+      }
+      terminate() {}
+    };
+    data.prepareSearch();
+    for (let i = 0; i < 20 && !store.state.searchReady; i++) await new Promise((r) => setTimeout(r, 5));
+    assert.equal(store.state.searchReady, true);
+    assert.ok((await data.searchAsync('mancare'))?.has('v1'));
+    assert.equal(await data.searchAsync('si cu de'), null);
+    // Trigger onerror fallback -> rebuilds incrementally on main thread
+    lastWorker.onerror();
+    for (let i = 0; i < 20 && !store.state.searchReady; i++) await new Promise((r) => setTimeout(r, 5));
+    globalThis.Worker = origWorker;
 
     // Settings filters: maxAge & hideYoutube
     data.setMaxAge(6);

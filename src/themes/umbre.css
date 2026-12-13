@@ -21,10 +21,13 @@
   --font-head: 'Fraunces', Georgia, serif;
 }
 /* the screen, lit from the middle; the scene from src/fx paints over it */
-[data-theme='umbre'] body {
+html[data-theme='umbre'] { background: var(--bg); }
+[data-theme='umbre'] body { background: transparent; }
+html[data-theme='umbre']::before {
+  content: ''; position: fixed; inset: 0; z-index: -2; pointer-events: none;
   background:
-    radial-gradient(70% 60% at 50% 45%, #ffe3a8 0%, rgb(255 210 140 / 0%) 60%) fixed,
-    radial-gradient(130% 100% at 50% 45%, #f6b462 0%, #ec9e4c 55%, #dc8a3d 100%) fixed;
+    radial-gradient(70% 60% at 50% 45%, #ffe3a8 0%, rgb(255 210 140 / 0%) 60%),
+    radial-gradient(130% 100% at 50% 45%, #f6b462 0%, #ec9e4c 55%, #dc8a3d 100%);
 }
 /* black text with a halo of lamp light, so a shadow passing behind it never hides it */
 [data-theme='umbre'] main { text-shadow: 0 0 2px var(--screen), 0 0 6px var(--screen), 0 0 12px var(--screen); }
@@ -141,7 +144,7 @@
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 
 /* without the moving scene (no WebGL), still a row of hills and a castle along the bottom of the screen */
-[data-theme='umbre'] body:not(:has(> canvas.fx))::before {
+[data-theme='umbre'] body:not(.fx-live)::before {
   content: ''; position: fixed; z-index: -1; left: 0; right: 0; bottom: 0; height: 90px; pointer-events: none;
   background:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 90'%3E%3Cpath fill='%231c0e05' d='M18 90V52h-8l12-22 12 22h-8v8h20V44h-6l15-26 15 26h-6v16h16v-8h-8l12-22 12 22h-8v38z'/%3E%3C/svg%3E") right 24px bottom 18px / 120px 90px no-repeat,

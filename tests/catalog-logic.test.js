@@ -4,6 +4,7 @@ import {
   fitsAge, fitsYoutube, fitsRecording, filterLinks, partsOf,
   applyFilters, sortVersions, similarStories, duplicateMap, score,
   buildSearchStateSync, runSearch, spanOf, savedPartPos, savedOffset,
+  SHARD_COUNT, shardOf,
 } from '../src/catalog-logic.js';
 import { label, ENUMS } from '../src/i18n.js';
 
@@ -172,4 +173,11 @@ test('applyFilters, sortVersions, search cache, nearWord, and similarStories edg
 
   // duplicateMap with ORIGINAL_MODERN and same source skipped
   assert.equal(duplicateMap([sampleVersions[0], sampleVersions[2]], peopleByVersion).size, 0);
+
+  // shardOf maps story IDs deterministically across SHARD_COUNT buckets
+  assert.equal(SHARD_COUNT, 32);
+  const sA = shardOf('capra-cu-trei-iezi');
+  assert.equal(sA, shardOf('capra-cu-trei-iezi'));
+  assert.ok(sA >= 0 && sA < SHARD_COUNT);
+  assert.ok(shardOf('') >= 0 && shardOf('') < SHARD_COUNT);
 });

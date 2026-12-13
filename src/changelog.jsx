@@ -41,7 +41,11 @@ export function Changelog({ onClose }) {
   const ref = useRef();
   const [releases, setReleases] = useState(null); // null = loading, false = failed
   const [shown, setShown] = useState(PAGE);
-  useEffect(() => { ref.current.showModal(); }, []);
+  useEffect(() => {
+    document.body.classList.add('modal-open');
+    ref.current.showModal();
+    return () => document.body.classList.remove('modal-open');
+  }, []);
   useEffect(() => {
     FILES[lang]().then((m) => setReleases(m.default.split(/(?=^## \[)/m).filter((x) => x.startsWith('## ['))), () => setReleases(false));
   }, [lang]);

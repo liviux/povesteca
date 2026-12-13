@@ -6,7 +6,7 @@
 // the knob tunes to the next city, a tap on the eye makes it blink. The radio makes no sound of its own.
 // The space for it is kept free under the menu by themes/radio.css (--band); the rest of the page sits on top.
 import {
-  Scene, PerspectiveCamera, OrthographicCamera, Group, Mesh, Sprite, Points, Shape, Path, Vector2, Color,
+  Scene, PerspectiveCamera, OrthographicCamera, Group, Mesh, InstancedMesh, Object3D, Sprite, Points, Shape, Path, Vector2, Color,
   MeshStandardMaterial, MeshBasicMaterial, ShaderMaterial, SpriteMaterial, PointsMaterial,
   LatheGeometry, CylinderGeometry, BoxGeometry, PlaneGeometry, CircleGeometry, RingGeometry, ExtrudeGeometry, BufferGeometry, BufferAttribute,
   CanvasTexture, PMREMGenerator, AmbientLight, DirectionalLight, AdditiveBlending, DoubleSide, BackSide, RepeatWrapping, SRGBColorSpace,
@@ -320,10 +320,18 @@ export function start() {
       const K = Math.min(sideR * 0.34, H * 0.3);
       knob = new Group(); knob.position.set(W / 2 - sideR / 2, 0, K * 0.4);
       const body = new Mesh(new CylinderGeometry(K, K * 1.08, K * 0.8, 48), mat.knob); body.rotation.x = Math.PI / 2; knob.add(body);
+      const ridgeGeo = new BoxGeometry(K * 0.1, K * 0.14, K * 0.78);
+      const ridges = new InstancedMesh(ridgeGeo, mat.knob, 30);
+      const dummy = new Object3D();
       for (let k = 0; k < 30; k++) {
-        const a = (k / 30) * Math.PI * 2, rid = new Mesh(new BoxGeometry(K * 0.1, K * 0.14, K * 0.78), mat.knob);
-        rid.position.set(Math.cos(a) * K * 1.02, Math.sin(a) * K * 1.02, 0); rid.rotation.z = a; knob.add(rid);
+        const a = (k / 30) * Math.PI * 2;
+        dummy.position.set(Math.cos(a) * K * 1.02, Math.sin(a) * K * 1.02, 0);
+        dummy.rotation.set(0, 0, a);
+        dummy.updateMatrix();
+        ridges.setMatrixAt(k, dummy.matrix);
       }
+      ridges.instanceMatrix.needsUpdate = true;
+      knob.add(ridges);
       const cap = new Mesh(new CylinderGeometry(K * 0.72, K * 0.72, K * 0.1, 48), mat.brass); cap.rotation.x = Math.PI / 2; cap.position.z = K * 0.42; knob.add(cap);
       const mark = new Mesh(new BoxGeometry(K * 0.12, K * 0.55, K * 0.05), mat.cream); mark.position.set(0, K * 0.6, K * 0.42); knob.add(mark);
       part.add(knob);
@@ -363,7 +371,9 @@ export function start() {
       m.material.color = ink();
     }
   }
+  let sparksDirty = false;
   function burst(x, y, n = 36) {
+    sparksDirty = true;
     for (let k = 0; k < n; k++) {
       const i = sp.next = (sp.next + 1) % NS, a = Math.random() * Math.PI * 2, v = 80 + Math.random() * 260;
       sp.pos[i * 3] = x; sp.pos[i * 3 + 1] = -y; sp.vel[i * 2] = Math.cos(a) * v; sp.vel[i * 2 + 1] = Math.sin(a) * v + 80; sp.life[i] = 0.7 + Math.random() * 0.7;
@@ -372,21 +382,39 @@ export function start() {
 
   // ---------- state ----------
   const startedAt = performance.now() / 1000;
-  let bandRect = null, bandH = 0, bandGap = 14, last = 0, needleP = 0.08, knobOff = 0, blink = 0, eyeOpen = 1.2, noteClock = 0, tuneClock = 0;
-  const readBand = () => {
+  let bandRect = null, bandMetrics = null, dockBarRect = null, bandH = 0, bandGap = 14, last = 0, needleP = 0.08, knobOff = 0, blink = 0, eyeOpen = 1.2, noteClock = 0, tuneClock = 0;
+  let lastNight = null;
+  const tmpColor = new Color();
+
+  const updateMetrics = () => {
     const cs = getComputedStyle(root);
     bandH = parseFloat(cs.getPropertyValue('--band')) || 0;
     bandGap = parseFloat(cs.getPropertyValue('--band-gap')) || 14;
-  };
-  readBand();
-  stage.onResize(readBand);
-  function measure() {
     const head = document.querySelector('.site-head'), inner = head?.querySelector('.head-inner');
-    if (!inner || !bandH) return null;
-    const r = inner.getBoundingClientRect(), hr = head.getBoundingClientRect(), cs = getComputedStyle(inner);
-    const x = r.left + parseFloat(cs.paddingLeft), w = r.width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-    return { x: Math.round(x), y: Math.round(hr.bottom + 7 + bandGap), w: Math.round(w), h: Math.round(bandH) }; // 7: the brass strip under the menu
-  }
+    if (!inner || !bandH) {
+      bandMetrics = null;
+    } else {
+      const r = inner.getBoundingClientRect(), hr = head.getBoundingClientRect(), ics = getComputedStyle(inner);
+      const x = r.left + parseFloat(ics.paddingLeft), w = r.width - parseFloat(ics.paddingLeft) - parseFloat(ics.paddingRight);
+      bandMetrics = { x: Math.round(x), docBottom: hr.bottom + scrollY, w: Math.round(w), h: Math.round(bandH) };
+    }
+    const bar = document.querySelector('.dock.open .dock-bar');
+    dockBarRect = bar ? bar.getBoundingClientRect() : null;
+  };
+  updateMetrics();
+  stage.onResize(updateMetrics);
+  const headEl = document.querySelector('.site-head');
+  const dockEl = document.querySelector('.dock');
+  const layoutRo = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(updateMetrics) : null;
+  if (layoutRo && headEl) layoutRo.observe(headEl);
+  if (layoutRo && dockEl) layoutRo.observe(dockEl);
+  const dockMo = dockEl ? new MutationObserver(updateMetrics) : null;
+  if (dockMo && dockEl) dockMo.observe(dockEl, { attributes: true, attributeFilter: ['class'] });
+  document.fonts?.ready.then(updateMetrics, () => {});
+
+  const currentBandRect = () => (
+    bandMetrics ? { x: bandMetrics.x, y: Math.round(bandMetrics.docBottom - scrollY + 7 + bandGap), w: bandMetrics.w, h: bandMetrics.h } : null
+  );
   // the needle crosses the whole dial while the radio scrolls out of sight, so the tuning is always seen
   const scrollP = () => (bandRect ? Math.min(1, Math.max(0, scrollY / Math.max(1, bandRect.y + bandRect.h + scrollY))) : 0);
   const target = () => ((0.06 + scrollP() * 0.88 + knobOff) % 1 + 1) % 1;
@@ -421,7 +449,7 @@ export function start() {
     renderer.setClearColor(0x000000, 0);
     renderer.clear();
 
-    const b = (bandRect = measure());
+    const b = (bandRect = currentBandRect());
     if (b && b.w > 120 && b.h > 30 && (b.w !== built.w || b.h !== built.h)) build(b.w, b.h);
     const on = playing();
 
@@ -460,9 +488,9 @@ export function start() {
         const flick = still ? 1 : 0.9 + 0.06 * Math.sin(t * 13 + tb.seed) + 0.04 * Math.sin(t * 37.7 + tb.seed * 3);
         const heat = ((on ? 1.25 : 0.8) + tb.warm * 0.7) * flick;
         tb.heat = heat;
-        const c = new Color().setRGB(1, 0.42 + tb.warm * 0.35, 0.12 + tb.warm * 0.25);
-        tb.slit.material.color.copy(c).multiplyScalar(0.7 + heat * 0.6);
-        tb.halo.material.color.copy(c); tb.halo.material.opacity = Math.min(1, 0.35 + heat * 0.45);
+        tmpColor.setRGB(1, 0.42 + tb.warm * 0.35, 0.12 + tb.warm * 0.25);
+        tb.slit.material.color.copy(tmpColor).multiplyScalar(0.7 + heat * 0.6);
+        tb.halo.material.color.copy(tmpColor); tb.halo.material.opacity = Math.min(1, 0.35 + heat * 0.45);
         tb.halo.scale.setScalar(tb.r * (3.6 + heat * 2.2));
         tb.pool.material.opacity = 0.1 + heat * 0.16;
         tb.glass.forEach((m) => { m.uniforms.uHeat.value = heat * 0.6; });
@@ -507,17 +535,25 @@ export function start() {
       m.scale.setScalar(8 + k * u.max);
       m.material.opacity = u.t < 0 ? 0 : (1 - k) * (night ? 0.7 : 0.5);
     }
-    sparks.material.color = night ? new Color(0xffcf7a) : new Color(0xc2561d);
-    for (let i = 0; i < NS; i++) {
-      if (sp.life[i] <= 0) { sp.pos[i * 3 + 1] = 9999; continue; }
-      sp.life[i] -= dt;
-      sp.vel[i * 2 + 1] -= 420 * dt;
-      sp.pos[i * 3] += sp.vel[i * 2] * dt; sp.pos[i * 3 + 1] += sp.vel[i * 2 + 1] * dt;
+    if (night !== lastNight) {
+      lastNight = night;
+      sparks.material.color.setHex(night ? 0xffcf7a : 0xc2561d);
     }
-    sparkGeo.attributes.position.needsUpdate = true;
+    if (sparksDirty) {
+      let alive = false;
+      for (let i = 0; i < NS; i++) {
+        if (sp.life[i] <= 0) { sp.pos[i * 3 + 1] = 9999; continue; }
+        alive = true;
+        sp.life[i] -= dt;
+        sp.vel[i * 2 + 1] -= 420 * dt;
+        sp.pos[i * 3] += sp.vel[i * 2] * dt; sp.pos[i * 3 + 1] += sp.vel[i * 2 + 1] * dt;
+      }
+      sparkGeo.attributes.position.needsUpdate = true;
+      sparksDirty = alive;
+    }
     if (on && !still) {
       tuneClock -= dt;
-      const bar = document.querySelector('.dock.open .dock-bar')?.getBoundingClientRect();
+      const bar = dockBarRect;
       if (tuneClock <= 0 && bar) {
         tuneClock = 0.45 + Math.random() * 0.5;
         const s = floating.find((x) => !x.visible);
@@ -549,6 +585,8 @@ export function start() {
   document.fonts?.load(`600 16px Oswald`).then(() => { tuned = -2; once(); }, () => {});
 
   return () => {
+    layoutRo?.disconnect();
+    dockMo?.disconnect();
     root.removeAttribute('data-radio-live');
     freeGroup(part); freeGroup(band); freeGroup(over);
     Object.values(mat).forEach((m) => m.dispose());

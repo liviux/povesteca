@@ -6,6 +6,7 @@ import { defineConfig } from 'vite';
 import preact from '@preact/preset-vite';
 import { label } from './src/i18n.js';
 import { packMain } from './src/catalog-codec.js';
+import { SHARD_COUNT, shardOf } from './src/catalog-logic.js';
 
 // The catalog ships apart from the code, as plain JSON the browser parses off the main thread and keeps
 // in its own cache. The first file has what lists, cards, filters and the player need; the long texts,
@@ -25,12 +26,17 @@ const COMMON = {
   stories: ['characters', 'themes'],
   versions: ['estimated', 'credits'],
 };
+const NON_CLASSIC_THEMES = [
+  'plastilina', 'caiet', 'galerie', 'afis', 'harta', 'cosmos',
+  'jeleu', 'vinil', 'hartie', 'abtibild', 'ie', 'umbre', 'radio',
+];
 const DEV_URLS = {
   main: '/__catalog/main.json',
   common: '/__catalog/common.json',
   browse: '/__catalog/browse.json',
   ro: '/__catalog/ro.json',
   en: '/__catalog/en.json',
+  shardBase: '/__catalog/shard/',
 };
 const catalogPath = (n) => fileURLToPath(new URL(`./catalog/${n}.json`, import.meta.url));
 const hash = (s) => createHash('sha256').update(s).digest('hex').slice(0, 8);
@@ -82,7 +88,33 @@ function buildData() {
   const lang = (l) => ({
     stories: Object.fromEntries(c.stories.map((s) => [s.id, { summary: { [l]: s.summary?.[l] ?? '' } }])),
   });
-  return { main: packMain(main), common, browse: { filters }, ro: lang('ro'), en: lang('en') };
+  const shards = { ro: [], en: [] };
+  for (const l of ['ro', 'en']) {
+    const arr = Array.from({ length: SHARD_COUNT }, () => ({ stories: {}, versions: {}, wiki: { stories: {}, people: {} } }));
+    const peopleSeen = Array.from({ length: SHARD_COUNT }, () => new Set());
+    for (const s of c.stories) {
+      const k = shardOf(s.id);
+      const entry = { summary: { [l]: s.summary?.[l] ?? '' } };
+      if (s.characters?.length) entry.characters = s.characters;
+      if (s.themes?.length) entry.themes = s.themes;
+      arr[k].stories[s.id] = entry;
+      if (c.wiki.stories[s.id]) arr[k].wiki.stories[s.id] = c.wiki.stories[s.id];
+      for (const a of authorsOf(s)) peopleSeen[k].add(a);
+    }
+    for (const v of c.versions) {
+      const k = shardOf(v.storyId);
+      const pv = pick(v, COMMON.versions, true);
+      if (Object.keys(pv).length) arr[k].versions[v.id] = pv;
+      for (const n of peopleOf(v)) peopleSeen[k].add(n);
+    }
+    for (let k = 0; k < SHARD_COUNT; k++) {
+      for (const name of peopleSeen[k]) {
+        if (c.wiki.people[name]) arr[k].wiki.people[name] = c.wiki.people[name];
+      }
+      shards[l][k] = arr[k];
+    }
+  }
+  return { main: packMain(main), common, browse: { filters }, ro: lang('ro'), en: lang('en'), shards };
 }
 
 function catalog() {
@@ -98,12 +130,26 @@ function catalog() {
       if (dev) return;
       const data = buildData();
       urls = {};
-      for (const [name, value] of Object.entries(data)) {
-        const source = JSON.stringify(value);
+      for (const name of ['main', 'common', 'browse', 'ro', 'en']) {
+        const source = JSON.stringify(data[name]);
         const fileName = `assets/catalog-${name}-${hash(source)}.json`;
         this.emitFile({ type: 'asset', fileName, source });
         urls[name] = '/' + fileName;
       }
+      const shardPayloads = [];
+      const h = createHash('sha256');
+      for (const l of ['ro', 'en']) {
+        for (let k = 0; k < SHARD_COUNT; k++) {
+          const source = JSON.stringify(data.shards[l][k]);
+          h.update(source);
+          shardPayloads.push({ key: `${l}-${k}`, source });
+        }
+      }
+      const shardsHash = h.digest('hex').slice(0, 8);
+      for (const { key, source } of shardPayloads) {
+        this.emitFile({ type: 'asset', fileName: `assets/shard-${shardsHash}/${key}.json`, source });
+      }
+      urls.shardBase = `/assets/shard-${shardsHash}/`;
     },
     resolveId: (id) => (id === 'virtual:catalog-urls' ? '\0' + id : null),
     load(id) {
@@ -111,26 +157,68 @@ function catalog() {
       FILES.forEach((n) => this.addWatchFile(catalogPath(n)));
       return `export default ${JSON.stringify(urls || DEV_URLS)};`;
     },
-    // the JSON addresses, for the preload in index.html
+    // the JSON addresses, split theme CSS URLs, font preloads and main preload in index.html
     transformIndexHtml: {
       order: 'post',
-      handler: (html) => {
+      handler: (html, ctx) => {
         const u = urls || DEV_URLS;
-        const head = `<script>window.__CATALOG_URLS__=${JSON.stringify(u)}</script>
+        const themeCss = {};
+        const fonts = {};
+        if (ctx?.bundle) {
+          for (const item of Object.values(ctx.bundle)) {
+            if (item.type !== 'asset') continue;
+            const fn = item.fileName;
+            if (fn.endsWith('.css')) {
+              for (const t of NON_CLASSIC_THEMES) {
+                if (fn.startsWith(`assets/${t}-`) || item.names?.includes(`${t}.css`)) themeCss[t] = '/' + fn;
+              }
+            } else if (fn.endsWith('.woff2')) {
+              if (fn.startsWith('assets/nunito-latin-ext-')) fonts.nunitoExt = '/' + fn;
+              else if (fn.startsWith('assets/nunito-latin-')) fonts.nunito = '/' + fn;
+              else if (fn.startsWith('assets/baloo-2-latin-ext-')) fonts.balooExt = '/' + fn;
+              else if (fn.startsWith('assets/baloo-2-latin-')) fonts.baloo = '/' + fn;
+            }
+          }
+        } else {
+          for (const t of NON_CLASSIC_THEMES) themeCss[t] = `/src/themes/${t}.css`;
+        }
+        const head = `<script>window.__CATALOG_URLS__=${JSON.stringify(u)};window.__THEME_CSS__=${JSON.stringify(themeCss)};window.__PRELOAD_FONTS__=${JSON.stringify(fonts)}</script>
     <link rel="preload" as="fetch" crossorigin href="${u.main}">`;
         return html.replace('__CATALOG_HEAD__', head);
       },
     },
-    // `npm run dev` serves the JSON files from the catalog sources, with the Vercel function
+    // `npm run dev` serves the split & sharded JSON files from the catalog sources, cached until any catalog file changes
     configureServer(server) {
+      let cache = null;
+      const invalidate = (file) => {
+        if (FILES.some((n) => file === catalogPath(n))) cache = null;
+      };
       FILES.forEach((n) => server.watcher.add(catalogPath(n)));
+      server.watcher.on('change', invalidate);
+      server.watcher.on('add', invalidate);
+      const getCache = () => (cache ||= buildData());
       server.middlewares.use('/__catalog', (req, res, next) => {
-        const name = (req.url || '').replace(/^\//, '').replace(/\.json.*$/, '');
+        const clean = (req.url || '').split('?')[0].replace(/^\//, '');
+        const shardMatch = clean.match(/^shard\/(ro|en)-(\d+)\.json$/);
+        if (shardMatch) {
+          const k = +shardMatch[2];
+          if (k >= 0 && k < SHARD_COUNT) {
+            try {
+              res.setHeader('content-type', 'application/json; charset=utf-8');
+              res.setHeader('cache-control', 'no-store');
+              return res.end(JSON.stringify(getCache().shards[shardMatch[1]][k]));
+            } catch (e) {
+              return next(e);
+            }
+          }
+          return next();
+        }
+        const name = clean.replace(/\.json$/, '');
         if (!['main', 'common', 'browse', 'ro', 'en'].includes(name)) return next();
         try {
           res.setHeader('content-type', 'application/json; charset=utf-8');
           res.setHeader('cache-control', 'no-store');
-          res.end(JSON.stringify(buildData()[name]));
+          res.end(JSON.stringify(getCache()[name]));
         } catch (e) {
           next(e);
         }

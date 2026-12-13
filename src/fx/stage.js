@@ -6,6 +6,7 @@ import { WebGLRenderer } from 'three';
 
 export const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 export const dark = () => document.documentElement.hasAttribute('data-dark');
+export const coarse = () => matchMedia('(pointer: coarse)').matches;
 
 // what counts as "the page's own": a tap there is never the scene's
 const OWN = 'a, button, input, select, textarea, label, summary, [role="button"], [role="listbox"], .card, .vrow, .dock, .theme-pop, .search, dialog, .night, iframe, .yt-frame, .yt-note';
@@ -22,7 +23,8 @@ export function makeStage({ alpha = true } = {}) {
     return null; // the theme's CSS alone still looks finished
   }
   document.body.prepend(canvas);
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  document.body.classList.add('fx-live');
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, coarse() ? 1.5 : 2));
 
   const size = { w: innerWidth, h: innerHeight };
   // x, y in CSS pixels from the top left; nx, ny from -1 to 1 (ny up); still: no pointer seen yet
@@ -33,6 +35,7 @@ export function makeStage({ alpha = true } = {}) {
 
   const resize = () => {
     size.w = innerWidth; size.h = innerHeight;
+    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, coarse() ? 1.5 : 2));
     renderer.setSize(size.w, size.h, false);
     resizers.forEach((f) => f(size));
   };
@@ -48,9 +51,10 @@ export function makeStage({ alpha = true } = {}) {
   });
 
   let loopFn = null;
-  const start = () => renderer.setAnimationLoop(loopFn && !calm() ? (t) => loopFn(t / 1000) : null);
+  const start = () => renderer.setAnimationLoop(loopFn && !calm() && !document.hidden ? (t) => loopFn(t / 1000) : null);
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   on(motion, 'change', () => { start(); loopFn?.(performance.now() / 1000); });
+  on(document, 'visibilitychange', () => { start(); if (!document.hidden && calm()) loopFn?.(performance.now() / 1000); });
 
   const stage = {
     canvas, renderer, size, pointer,
@@ -64,6 +68,7 @@ export function makeStage({ alpha = true } = {}) {
       off.forEach((f) => f());
       renderer.dispose();
       renderer.forceContextLoss(); // browsers keep only a few contexts; switching themes often must not run out
+      document.body.classList.remove('fx-live');
       canvas.remove();
     },
   };
