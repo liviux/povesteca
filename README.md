@@ -8,6 +8,21 @@ Povesteca e o bibliotecă de povești audio de calitate în limba română: teat
 
 Nu are conturi, reclame sau AI și nu găzduiește fișiere audio.
 
+<table>
+  <tr>
+    <td width="73%" valign="top">
+      <img src="docs/preview-desktop.webp" alt="Povesteca pe desktop — «Cei trei mușchetari» în tema 3D Radio cu lămpi" width="100%" />
+    </td>
+    <td width="27%" valign="top">
+      <img src="docs/preview-mobile.webp" alt="Povesteca pe mobil — «Povestea lui Harap-Alb» în tema 3D Ie" width="100%" />
+    </td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Desktop · „Cei trei mușchetari” (tema <em>Radio cu lămpi</em>)</sub></td>
+    <td align="center"><sub>Mobil · „Povestea lui Harap-Alb” (tema <em>Ie</em>)</sub></td>
+  </tr>
+</table>
+
 ## Ce fel de povești găsești
 
 Doar producții făcute ca să fie ascultate: teatru radiofonic, discuri de povești cu actori, muzică și efecte, povești spuse de un actor. Lecturile cu voce sintetică și canalele care urcă în masă înregistrări de proveniență neclară nu intră în catalog. Toate poveștile sunt în limba română, au cel puțin 3 minute, sunt potrivite pentru copii de până la 14 ani și fără povești cu subiect religios.
