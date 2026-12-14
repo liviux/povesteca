@@ -19,7 +19,7 @@ export const state = {
   shardRev: 0, // incremented when a 32-way detail shard arrives
   searchReady: false, // the search index is built (prepareSearch in data.js)
   filtersReady: false, // the sorted filter lists have arrived (loadBrowse in data.js)
-  player: { id: null, status: 'idle', time: 0, duration: 0, sleepAt: 0, sleepEnd: false, night: false, part: 0, link: 0 },
+  player: { id: null, status: 'idle', time: 0, duration: 0, sleepAt: 0, sleepEnd: false, night: false, part: 0, link: 0, cast: false, castNote: null },
 };
 // the oldest age shown, 3 to 14; 14 shows everything (every story is for 14 or younger). 0 was "every age" before 1.32.5
 if (!(state.maxAge >= 3 && state.maxAge <= 14)) state.maxAge = 14;

@@ -217,6 +217,9 @@ const RO = {
   roleNames: { author: 'Autor', narrator: 'Narațiune', cast: 'Roluri', director: 'Regie', adaptation: 'Dramatizare', music: 'Muzică', songs: 'Cântece', soundDesign: 'Realizarea sunetului' },
   aboutBook: 'Despre carte', photo: 'Foto', publicDomain: 'domeniu public', attribution: 'cu menționarea sursei',
   openAt: 'Deschide la sursă', onYT: 'pe YouTube', onIA: 'pe Internet Archive',
+  cast: 'Trimite la difuzor', castStop: 'Înapoi la telefon', castUnavailable: 'Redarea pe difuzor nu merge în browserul ăsta',
+  castErr: 'Povestea nu a pornit pe difuzor. Încearcă din nou.', castNoSpeed: 'Viteza nu se schimbă cât timp asculți pe difuzor',
+  ytMusic: 'Deschide în YouTube Music', ytMusicShort: 'YouTube Music',
   switchSource: 'Schimbă sursa', switchShort: 'Altă sursă', otherMirrors: 'Disponibilă și din',
   switchPart: 'Alege partea', prevPart: 'Partea anterioară', nextPart: 'Partea următoare',
   possibleDup: (src) => `Posibil duplicat · ca pe ${src}`, active: 'activă',
@@ -297,8 +300,8 @@ const RO = {
 };
 
 const EN = {
-  ytNote: 'YouTube stories only: they pause when you minimise the app',
   ...RO,
+  ytNote: 'YouTube stories only: they pause when you minimise the app',
   skip: 'Skip to content',
   explore: 'Browse', mine: 'My stuff', night: 'Good night', theme: 'Theme', otherLang: 'Română',
   themes: { clasic: 'Classic', plastilina: 'Clay', caiet: 'Notebook', galerie: 'Gallery', afis: 'Playbill', harta: 'Map', cosmos: 'Space', jeleu: 'Jelly', vinil: 'Vinyl', hartie: 'Paper', abtibild: 'Stickers', ie: 'Embroidery', umbre: 'Shadow play', radio: 'Valve radio' },
@@ -369,6 +372,9 @@ const EN = {
   roleNames: { author: 'Author', narrator: 'Narration', cast: 'Roles', director: 'Directing', adaptation: 'Adaptation', music: 'Music', songs: 'Songs', soundDesign: 'Sound design' },
   aboutBook: 'About the book', photo: 'Photo', publicDomain: 'public domain', attribution: 'Attribution',
   openAt: 'Open at source', onYT: 'on YouTube', onIA: 'on the Internet Archive',
+  cast: 'Cast to a speaker', castStop: 'Back to the phone', castUnavailable: "Casting doesn't work in this browser",
+  castErr: "The story didn't start on the speaker. Try again.", castNoSpeed: 'The speed stays the same while casting',
+  ytMusic: 'Open in YouTube Music', ytMusicShort: 'YouTube Music',
   switchSource: 'Switch source', switchShort: 'Other source', otherMirrors: 'Also available from',
   switchPart: 'Choose part', prevPart: 'Previous part', nextPart: 'Next part',
   possibleDup: (src) => `Possible duplicate · matches ${src}`, active: 'active',

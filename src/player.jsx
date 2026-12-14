@@ -62,8 +62,40 @@ export function useClock() {
 }
 
 const isAudio = (t) => t === 'archive' || t === 'audio';
+const castable = (l) => isAudio(l?.type);
 const isHls = (url) => /\.m3u8(\?|$)/i.test(url || '');
 const isPlayable = (l) => isAudio(l?.type) || l?.type === 'youtube';
+const playhead = () => clock.time;
+let castMod = null, castLoad = null, castReqGen = 0;
+const isCasting = () => Boolean(castMod?.isCasting());
+function loadCast() {
+  return (castLoad ||= import('./cast.js').then((m) => {
+    m.bindPlayer({ tick, finish, savePos, applyVolume, stopEngines, play, playhead });
+    castMod = m;
+    return m;
+  }, (e) => {
+    castLoad = null;
+    throw e;
+  }));
+}
+async function startCast(v, partIdx, linkIdx, at) {
+  const gen = ++castReqGen;
+  try {
+    const m = await loadCast();
+    if (gen !== castReqGen) return;
+    return m.startCasting(v, partIdx, linkIdx, at);
+  } catch {
+    setPlayer({ castNote: 'castErr' });
+    setTimeout(() => { if (state.player.castNote === 'castErr') setPlayer({ castNote: null }); }, 4000);
+  }
+}
+function abortCast() {
+  castReqGen++;
+  castMod?.castAbort();
+}
+function stopCast() {
+  castMod?.stopCasting();
+}
 const playbackError = (status) => status === 408 || status === 429 || (status >= 500 && status < 600)
   ? 'sourceUnavailable' : 'playErr';
 const engineType = () => (
@@ -78,6 +110,7 @@ const fadeFactor = () => {
 function applyVolume(ytTarget = yt, fade = fadeFactor()) {
   const muted = state.muted || state.volume === 0;
   const v = muted ? 0 : Math.max(0, Math.min(100, state.volume * fade));
+  if (isCasting()) castMod.castVolume(muted, v);
   if (audio) {
     audio.muted = muted;
     audio.volume = v / 100;
@@ -98,6 +131,7 @@ function applyVolume(ytTarget = yt, fade = fadeFactor()) {
 export function play(id, from, linkIdx = 0, partIdx = null) {
   const v = versionById.get(id);
   if (!v) return;
+  abortCast(); // this story is the listener's choice now: a cast attempt still waiting on the device list must let go
   const ps = partsOf(v);
   const clampLink = (p, l) => Math.max(0, Math.min(l, (ps[p]?.links?.length || 1) - 1));
   let pIdx, idx, start;
@@ -190,6 +224,10 @@ function startLink(v, partIdx, i, at) {
   if (!isPlayable(l)) return setPlayer({ status: 'error' });
   activeLink = l;
   setPlayer({ part: partIdx, link: i, status: 'loading' });
+  if (isCasting()) {
+    if (castable(l)) { castMod.recast(v, partIdx, i, at); mediaSession(v, partIdx); return; }
+    stopCast(); // YouTube cannot be cast: the phone sings again
+  }
   (isAudio(l.type) ? startAudio : startYouTube)(v, l, at);
   mediaSession(v, partIdx);
 }
@@ -467,18 +505,23 @@ function stopEngines() {
 function pauseEngines() {
   if (audioActive && audio) audio.pause();
   yt?.pauseVideo?.();
+  castMod?.castPause();
 }
 
 export function toggle() {
   const p = state.player;
   if (p.status === 'error') return;
+  if (isCasting()) return p.status === 'ended' ? play(p.id, state.pos[p.id] ? undefined : 'start', p.link) : castMod.castToggle();
   if (p.status === 'ended') return play(p.id, state.pos[p.id] ? undefined : 'start');
   if (p.status === 'playing' || p.status === 'loading') return pauseEngines();
+  // the speaker's departure left the player paused with no engine under it: load the story anew
+  if (!audioActive && !audio?.src && !yt) return play(p.id, playhead(), p.link, p.part);
   applyVolume();
   if (isAudio(engineType())) audio.play().catch(() => {}); else yt?.playVideo?.();
 }
 export function seekTo(t) {
   pendingSeek = null;
+  if (isCasting()) { castMod.castSeek(t); tick(t); return; }
   if (isAudio(engineType()) && audio) audio.currentTime = t; else yt?.seekTo?.(t, true);
   tick(t);
 }
@@ -510,7 +553,9 @@ export const seekBy = (d) => {
 };
 export function closePlayer() {
   savePos(); stopEngines(); clearTimeout(sleepTimer);
-  setPlayer({ id: null, status: 'idle', sleepAt: 0, sleepEnd: false, night: false, part: 0, link: 0 });
+  abortCast(); // a cast attempt waiting on the device list loses its player: let it go
+  if (isCasting()) stopCast();
+  setPlayer({ id: null, status: 'idle', sleepAt: 0, sleepEnd: false, night: false, part: 0, link: 0, cast: false, castNote: null });
 }
 
 export function setSleep(min) {
@@ -590,8 +635,10 @@ function Progress({ big }) {
 }
 
 function RatePick() {
-  const rate = useStore((s) => s.rate);
+  const [rate, casting] = useStore((s) => [s.rate, s.player.cast]);
   const [t, lang] = useT();
+  // the default media receiver has no speed control: while casting, the speed shown is the phone's, not active
+  if (casting) return <span class="dock-rate cast-disabled" title={t.castNoSpeed} aria-label={t.castNoSpeed}>{rate.toLocaleString(lang) + '×'}</span>;
   return (
     <Pick label={t.speed} cls={'dock-rate' + (rate !== 1 ? ' on' : '')} value={rate} items={RATES.map((r) => [r, r.toLocaleString(lang) + '×'])} onPick={setRate}>
       {rate.toLocaleString(lang) + '×'}
@@ -681,6 +728,35 @@ function SleepChip({ multi }) {
   );
 }
 
+// the speaker is offered only by the links that can be fetched by it directly; a YouTube-only recording
+// goes one tap further, to the YouTube Music app, which is allowed to cast it
+function CastButton({ v, p, link, linkIdx, night = false }) {
+  const [t] = useT();
+  if (p.cast) return (
+    <button type="button" class={night ? 'chip cast-btn on' : 'icon-btn cast-btn on'} aria-pressed="true" aria-label={t.castStop} title={t.castStop}
+      onClick={() => {
+        const at = p.status === 'ended' ? spanOf(v, linkIdx, p.part).start : playhead();
+        stopCast();
+        play(p.id, at, linkIdx, p.part);
+      }}>
+      <Icon n="chromecast" />{night && <span>{t.castStop}</span>}
+    </button>
+  );
+  if (castable(link)) return (
+    <button type="button" class={night ? 'chip cast-btn' : 'icon-btn cast-btn'} aria-label={t.cast} title={t.cast}
+      onClick={() => startCast(v, p.part, linkIdx, p.status === 'ended' ? spanOf(v, linkIdx, p.part).start : playhead())}>
+      <Icon n="chromecast" />{night && <span>{t.cast}</span>}
+    </button>
+  );
+  if (link?.type === 'youtube' && link.id) return (
+    <a class={night ? 'chip cast-btn yt-music-night' : 'yt-music cast-btn'} href={`https://music.youtube.com/watch?v=${link.id}`} target="_blank" rel="noopener"
+      aria-label={t.ytMusic} title={t.ytMusic}>
+      <span>{night ? t.ytMusic : t.ytMusicShort}</span><Icon n="ext" size={16} />
+    </a>
+  );
+  return null;
+}
+
 export function Dock() {
   const [p, hideYoutube] = useStore((s) => [s.player, s.hideYoutube, s.mainReady]);
   const [t] = useT();
@@ -693,7 +769,7 @@ export function Dock() {
   const activeIdx = findActiveLinkIndex(curLinks, activeLink);
   const linkIdx = activeIdx >= 0 ? activeIdx : clampLinkIndex(curLinks, p.link);
   const link = curLinks[linkIdx];
-  const hasVideo = Boolean(v && !audioActive && link?.type === 'youtube' && !['idle', 'ended', 'error'].includes(p.status));
+  const hasVideo = Boolean(v && !audioActive && !p.cast && link?.type === 'youtube' && !['idle', 'ended', 'error'].includes(p.status));
   const mirrorName = link && curLinks.length > 1 ? linkLabel(link, sourceById.get(v.sourceId), curLinks) : null;
   const sub = p.status === 'loading' ? t.loading
     : multi ? `${curPart?.title} (${p.part + 1}/${curParts.length})${mirrorName ? ` · ${mirrorName}` : ''}`
@@ -742,6 +818,7 @@ export function Dock() {
     <div ref={dockRef} class={'dock' + (v ? ' open' : '') + (hasVideo ? ' has-video' : '') + (playing ? ' playing' : '')} aria-hidden={!v}>
       <div class="yt-frame" ref={(el) => { ytHost = el; }} />
       {hasVideo && <p class="yt-note">{t.ytNote}</p>}
+      {v && p.castNote && <p class="cast-note" role="status">{t[p.castNote]}</p>}
       {v && (
         <div class="dock-bar" role="region" aria-label={t.nowPlaying}>
           <a class="dock-info" href={`/inregistrare/${v.id}`}>
@@ -770,6 +847,7 @@ export function Dock() {
               <SourcePick v={v} p={{ ...p, link: linkIdx }} links={curLinks} cls="dock-switch">{`${linkIdx + 1}/${curLinks.length}`}<span class="sw-txt">{` · ${t.switchShort}`}</span></SourcePick>
             )}
             <SleepChip multi={multi} />
+            {(p.status !== 'error' || p.cast) && <CastButton v={v} p={p} link={link} linkIdx={linkIdx} />}
             {p.status !== 'error' && <VolumeControl />}
             <span class="dock-d-only dock-d-rate"><RatePick /></span>
             <button type="button" class="icon-btn dock-d-only" aria-label={t.night} title={t.night} onClick={() => setPlayer({ night: true })}><Icon n="moon" /></button>
@@ -840,6 +918,12 @@ export function Night() {
               </p>
             )}
             {p.status === 'error' ? <p role="alert">{t[p.error] || t.playErr}</p> : <><Controls big /><Progress big /><VolumeControl big /></>}
+            {(p.status !== 'error' || p.cast) && (p.cast || castable(curLinks[linkIdx]) || (curLinks[linkIdx]?.type === 'youtube' && curLinks[linkIdx]?.id)) && (
+              <div class="night-cast">
+                <CastButton v={v} p={p} link={curLinks[linkIdx]} linkIdx={linkIdx} night />
+                {p.castNote && <p class="muted small" role="status">{t[p.castNote]}</p>}
+              </div>
+            )}
             <div class="night-timer">
               <p class="label">{t.stopAfter}</p>
               {controllable ? (

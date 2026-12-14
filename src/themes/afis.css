@@ -61,7 +61,9 @@
 [data-theme='afis'] .detail-hero h1 { font-size: clamp(34px, 5vw, 60px); }
 [data-theme='afis'] .site-foot { background: var(--band); color: var(--band-ink); border: 0; }
 [data-theme='afis'] .site-foot :focus-visible { outline-color: var(--accent); }
-[data-theme='afis'] .dock-vol { border-radius: 0; border: 1.5px solid var(--ink); background: var(--surface); }
+[data-theme='afis'] .dock-vol,
+[data-theme='afis'] :is(.yt-music, .cast-note) { border-radius: 0; }
+[data-theme='afis'] .dock-vol { border: 1.5px solid var(--ink); background: var(--surface); }
 [data-theme='afis'] .dock-vol .vol-range::-webkit-slider-runnable-track,
 [data-theme='afis'] .dock-vol .vol-range::-moz-range-track,
 [data-theme='afis'] .dock-vol .vol-range::-webkit-slider-thumb,

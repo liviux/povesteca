@@ -1,0 +1,12 @@
+services:
+  povesteca:
+    build:
+      context: ..
+      dockerfile: selfhost/Dockerfile
+    image: povesteca-selfhost
+    ports:
+      - "${POVESTECA_PORT:-8080}:8080"
+    volumes:
+      # Phase 2 local audio mirror lives here (empty for now); read-only to nginx
+      - ./media:/usr/share/nginx/media:ro
+    restart: unless-stopped

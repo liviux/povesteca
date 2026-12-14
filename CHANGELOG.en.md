@@ -2,6 +2,16 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.55.0] - 2026-12-14
+
+### Added
+- First external GitHub pull request from a contributor (`@radu-mereuta`, PR #1), adapted to the current codebase:
+  - A Cast button in the player and Good night mode to play stories on Google Nest or Chromecast speakers while keeping your phone or computer as the remote (pause, 15 and 30 second skips, volume, sleep timer, multi-part playback, and handback to the phone where you left off). YouTube-only stories open in YouTube Music instead.
+  - A Docker and Nginx self-hosting setup (`selfhost/`) for running Povesteca on a home server or NAS.
+
+### Fixed
+- From the same PR (`@radu-mereuta`, PR #1): the note under the player for YouTube stories showed Romanian text in the English interface.
+
 ## [1.54.3] - 2026-12-13
 
 ### Fixed

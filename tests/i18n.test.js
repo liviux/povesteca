@@ -56,6 +56,13 @@ test('DICT.ro and DICT.en share keys, invoke all dynamic formatters, and use com
   assert.equal(DICT.en.ageRange(5, 10), '5–10 years');
   assert.equal(DICT.en.ageRange(10, 10), '10 years');
 
+  // Ensure EN.ytNote isn't overwritten by RO.ytNote and all cast keys exist in both languages
+  assert.notEqual(DICT.en.ytNote, DICT.ro.ytNote);
+  for (const k of ['cast', 'castStop', 'castUnavailable', 'castErr', 'castNoSpeed', 'ytMusic', 'ytMusicShort']) {
+    assert.ok(DICT.ro[k], `Missing DICT.ro.${k}`);
+    assert.ok(DICT.en[k], `Missing DICT.en.${k}`);
+  }
+
   // Ensure Romanian text uses comma-below ș/ț, never cedilla ş/ţ
   const roText = JSON.stringify(DICT.ro);
   assert.equal(/[şţŞŢ]/.test(roText), false, 'Found cedilla ş/ţ in DICT.ro');

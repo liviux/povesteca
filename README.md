@@ -83,6 +83,7 @@ O poveste poate avea mai multe înregistrări, iar pe pagina poveștii le compar
 - **Povești asemănătoare**: fiecare pagină de poveste și de înregistrare recomandă alte povești apropiate ca teme, personaje, autor sau vârstă.
 - **Pagină pentru fiecare autor**: apasă pe numele autorului pe pagina poveștii sau a înregistrării ca să îi vezi toate poveștile.
 - **Asculți în pagină.** Playerul rămâne jos cât timp navighezi și ține minte unde ai rămas. Viteza se schimbă de la 0,5× la 2×.
+- **Trimiți povestea la difuzor**: butonul Cast din player pune povestea pe un difuzor Google Nest sau Chromecast, iar telefonul rămâne telecomanda — pauză, sărituri de 15 și 30 de secunde, volum și oprire, care ia povestea înapoi de unde ai rămas. Poveștile care există doar pe YouTube se deschid în YouTube Music, căreia i se permite să le redea.
 - **„Surprinde-mă!”** alege o poveste la întâmplare și nu o repetă până nu le-a dat pe toate. În Explorează alege doar dintre rezultatele filtrelor tale.
 - **Noapte bună**: ecran întunecat și temporizator de 10, 20 sau 30 de minute sau până la finalul poveștii. Nu pornește singur povestea următoare.
 - **Ale mele**: poveștile, înregistrările, oamenii, sursele și discurile puse la favorite și istoricul, toate păstrate doar în browser, fără cont. Butonul „Surprinde-mă din favorite” pornește o înregistrare la întâmplare din tot ce ai acolo.
@@ -107,12 +108,15 @@ Ce s-a schimbat de la o versiune la alta e în [CHANGELOG.md](CHANGELOG.md) (în
 
 Când o înregistrare are mai multe linkuri, alegi din player pe care îl asculți. Dacă un link nu mai pornește, playerul încearcă alt link al aceleiași înregistrări. Când nu mai are niciunul, arată butonul spre sursă.
 
+Butonul Cast trimite difuzorului doar adresa fișierului audio, iar difuzorul îl descarcă și îl redă singur; telefonul rămâne telecomanda și își ține poziția, ca să ia povestea înapoi de unde ai rămas când oprești difuzarea. Merge în Google Chrome și Microsoft Edge, pe telefon sau desktop; în Chrome de pe Linux butonul apare, dar difuzarea nu pornește pentru că îi lipsește componenta de Cast, iar aplicația îți spune asta și lasă povestea pe telefon. Cât timp asculți pe difuzor, viteza de redare nu se schimbă: ea ține de playerul telefonului, nu de cel al difuzorului.
+
 ## Ce date se păstrează
 
 - Favoritele, istoricul, poziția din fiecare poveste, viteza de redare, tema, limba și vârsta maximă stau doar în browserul tău. Nu sunt trimise nicăieri și dispar dacă ștergi datele site-ului.
 - Pentru voturi se păstrează doar suma și numărul lor pentru fiecare înregistrare. Ca să limiteze voturile repetate, serverul ține un hash al IP-ului, care se șterge singur după cel mult 24 de ore.
 - Nu există conturi sau cookie-uri proprii.
 - Fonturile vin chiar de pe site-ul Povesteca, nu de la Google. Copertele mari (Discogs, Libsyn, CloudFront, eteatru, SRR, Radio Moldova, Radio Târgu Mureș, MiniPovești, Poveștile Cristinei) sunt redimensionate de `wsrv.nl` înainte să ajungă în pagină; cererea către acel serviciu conține adresa imaginii și IP-ul tău, ca orice cerere web, iar Povesteca nu le stochează. Copertele de pe YouTube și Internet Archive și fotografiile oamenilor se încarcă direct de la sursă; Wikimedia își servește propriile miniaturi. Sunetul și playerul video se încarcă de la Internet Archive, YouTube și sursele audio directe din catalog.
+- Componenta Google Cast se încarcă de la Google abia la prima apăsare pe butonul Cast, niciodată înainte.
 
 ## Voturi
 
@@ -173,6 +177,8 @@ npm run fonts   # regenerează fonturile subsetate (necesită Python, fonttools 
 
 Fonturile din `src/fonts/subset` sunt tăiate la literele catalogului plus cele mai comune litere europene. După ce adaugi un nume cu litere noi, rulează `npm run fonts` și verifică rezultatul.
 
+Pentru rulare pe un server propriu sau NAS cu Docker și Nginx, vezi [selfhost/SELFHOST.md](selfhost/SELFHOST.md).
+
 ## Structura codului
 
 ```
@@ -185,6 +191,7 @@ src/catalog-codec.js   compresia fără pierderi a catalogului principal
 src/catalog-logic.js   filtrare, căutare, similaritate și poziții de redare
 src/data.js            indexuri, stare catalog și căutare incrementală
 src/player.jsx         playerul (audio direct, HLS și YouTube), modul Noapte bună
+src/cast.js            difuzarea pe Google Nest și Chromecast (încărcat la cerere)
 src/pages.jsx          paginile
 src/ui.jsx             carduri, butoane, iconițe
 src/i18n.js            textele RO/EN
@@ -192,6 +199,7 @@ src/store.js           preferințe locale, rutare, voturi
 src/styles.css         stilurile de bază și tema clasică
 src/themes/            toate celelalte 13 teme (încărcate la cerere)
 src/fx/                scenele 3D ale temelor Ie, Teatru de umbre și Radio cu lămpi (three.js)
+selfhost/              configurația Docker și Nginx pentru găzduire proprie
 ```
 
 Vite + Preact. Catalogul ajunge în browser comprimat și separat de cod, ca o actualizare a aplicației să nu-l mai descarce încă o dată: listele și cardurile vin odată cu pagina fără să blocheze afișarea, listele lungi de filtre doar în Explore, iar rezumatele, creditele, fotografiile și linkurile oamenilor imediat după (vezi `vite.config.js`). Stilurile temelor se încarcă doar când alegi o temă, `hls.js` doar pentru fluxurile HLS, iar `three.js` doar pentru temele cu scenă 3D.

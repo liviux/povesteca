@@ -574,7 +574,14 @@ dialog.age-gate::backdrop {
 /* YouTube's smallest allowed player (200×200), floating above the bar: it has to stay on screen, with nothing on top */
 .dock.has-video .yt-frame { display: block; position: absolute; right: 16px; bottom: calc(100% + 12px); width: 200px; height: 200px; border-radius: 14px; overflow: hidden; background: #000; box-shadow: var(--shadow-hover); }
 .yt-note { position: absolute; right: 16px; bottom: calc(100% + 216px); width: 200px; margin: 0; padding: 2px 6px; border-radius: 8px; background: var(--surface); color: var(--muted); font-size: 9.5px; font-weight: 700; line-height: 1.25; text-align: center; text-wrap: balance; box-shadow: var(--shadow-hover); }
-body.night-open .yt-note { display: none; }
+body.night-open .yt-note, body.night-open .cast-note { display: none; }
+.cast-note {
+  position: absolute; left: 50%; bottom: calc(100% + 12px); transform: translateX(-50%);
+  width: max-content; max-width: calc(100% - 24px); margin: 0; padding: 6px 14px;
+  border-radius: 999px; background: var(--surface); border: 1.5px solid var(--line);
+  box-shadow: var(--shadow-hover); color: var(--ink); font-size: 13px; font-weight: 700;
+  text-align: center; text-wrap: balance; pointer-events: none;
+}
 @media (hover: hover) and (pointer: fine) { .yt-note { display: none; } } /* desktop keeps playing when minimised */
 .yt-frame iframe { width: 100%; height: 100%; display: block; border: 0; }
 body.dock-video { padding-bottom: calc(var(--dock-h) + 248px); }
@@ -603,13 +610,32 @@ body.dock-video { padding-bottom: calc(var(--dock-h) + 248px); }
 .dock-switch:hover, .dock-part:hover { border-color: var(--ink); }
 /* phones: the title needs the room; the other sources stay on the recording page and in Good night */
 @container (max-width: 480px) { .dock-switch { display: none; } }
+.yt-music {
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  min-width: 44px; min-height: 44px; padding: 0 10px; border-radius: 12px;
+  border: 1.5px solid var(--line); background: var(--surface-2); color: var(--ink);
+  font-size: 13px; font-weight: 800; text-decoration: none; white-space: nowrap;
+  transition: background-color .15s ease, border-color .15s ease;
+}
+.yt-music:hover { border-color: var(--ink); }
 /* a narrower computer: "2/3" alone (the button's name and tooltip say "Schimbă sursa"), so the right side fits its share */
-@container (max-width: 720px) { .sw-txt { display: none; } }
-@container (min-width: 1100px) and (max-width: 1449px) { .sw-txt { display: none; } }
+@container (max-width: 720px) {
+  .sw-txt, .yt-music span { display: none; }
+  .yt-music { padding-inline: 0; border-color: transparent; background: none; }
+  .yt-music:hover { background: var(--surface-2); border-color: transparent; }
+}
+@container (min-width: 1100px) and (max-width: 1449px) {
+  .sw-txt, .yt-music span { display: none; }
+  .yt-music { padding-inline: 0; border-color: transparent; background: none; }
+  .yt-music:hover { background: var(--surface-2); border-color: transparent; }
+}
 @container (max-width: 360px) { .dock-bar { column-gap: 6px; } .dock-side { gap: 2px; } }
 .dock-rate { min-width: 44px; height: 44px; padding: 0 6px; border: 0; border-radius: 12px; background: none; color: var(--ink); font: inherit; font-size: 14px; font-weight: 800; text-align: center; -webkit-appearance: none; appearance: none; cursor: pointer; }
 .dock-rate:hover { background: var(--surface-2); }
 .dock-rate.on { background: var(--surface-2); box-shadow: inset 0 0 0 1.5px var(--line); }
+.dock-rate.cast-disabled { display: inline-grid; place-items: center; opacity: .55; cursor: default; }
+.dock-rate.cast-disabled:hover { background: none; }
+.icon-btn.cast-btn.on { background: var(--surface-2); box-shadow: inset 0 0 0 1.5px var(--primary); color: var(--primary); }
 .controls { display: flex; align-items: center; gap: 4px; }
 .controls-mid, .controls-end { display: inline-flex; align-items: center; gap: inherit; }
 .controls .skip, .controls .part-nav { display: none; }
@@ -749,6 +775,8 @@ body.night-open .dock-bar { display: none; }
 .night-timer .chips { justify-content: center; }
 .night .chip { background: var(--surface); border-color: var(--line); color: var(--ink); min-height: 44px; }
 .night .chip[aria-pressed='true'] { background: var(--primary); border-color: var(--primary); color: var(--primary-ink); }
+.night-cast { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.yt-music-night { text-decoration: none; }
 .night .btn.primary { white-space: normal; text-align: left; }
 .night-picks h3 { margin-bottom: 12px; font-size: 20px; }
 .night-picks ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }

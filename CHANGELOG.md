@@ -2,6 +2,16 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.55.0] - 2026-12-14
+
+### Added
+- Prima cerere externă de modificare din partea unui utilizator GitHub (`@radu-mereuta`, PR #1), adaptată la aplicația actuală:
+  - Buton de difuzare (Cast) în player și în „Noapte bună” pentru difuzoare Google Nest și Chromecast, cu telefonul sau calculatorul pe post de telecomandă (pauză, sărituri de 15 și 30 de secunde, volum, temporizator de somn, redare pe părți și preluare înapoi pe telefon de unde ai rămas). Poveștile care există doar pe YouTube se deschid în YouTube Music.
+  - Configurație Docker și Nginx (`selfhost/`) pentru găzduire proprie pe un server de acasă sau NAS.
+
+### Fixed
+- Din aceeași contribuție (`@radu-mereuta`, PR #1): nota de sub player pentru poveștile de pe YouTube afișa text în română și în interfața în engleză.
+
 ## [1.54.3] - 2026-12-13
 
 ### Fixed

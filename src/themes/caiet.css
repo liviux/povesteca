@@ -29,7 +29,8 @@
 [data-theme='caiet'] .brand { rotate: -2deg; }
 [data-theme='caiet'] .nav-link[aria-current='page'] { color: var(--ink); box-shadow: none; outline: 2px solid var(--focus); outline-offset: -4px; border-radius: var(--wobble); }
 /* pencil boxes and buttons */
-[data-theme='caiet'] :is(.btn, .chip, .fav-btn, .pick-btn, .tag, .mirror-btn, .dock-switch, .dock-part, .dock-vol) { border: 2px solid var(--ink); border-radius: var(--wobble); }
+[data-theme='caiet'] :is(.btn, .chip, .fav-btn, .pick-btn, .tag, .mirror-btn, .dock-switch, .dock-part, .dock-vol, .cast-note) { border: 2px solid var(--ink); border-radius: var(--wobble); }
+[data-theme='caiet'] .yt-music { border-radius: var(--wobble); }
 [data-theme='caiet'] .dock-vol { background: var(--surface); }
 [data-theme='caiet'] .dock-vol .vol-range::-webkit-slider-thumb { border: 2px solid var(--ink); }
 [data-theme='caiet'] .dock-vol .vol-range::-moz-range-thumb { border: 2px solid var(--ink); }
