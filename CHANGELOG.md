@@ -2,6 +2,11 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.55.1] - 2026-12-14
+
+### Changed
+- Butonul de difuzare (Cast / YouTube Music) din player este acum așezat imediat în stânga butonului de viteză (`1×`), atât pe telefon, cât și pe desktop.
+
 ## [1.55.0] - 2026-12-14
 
 ### Added

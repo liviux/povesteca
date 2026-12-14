@@ -665,7 +665,7 @@ function VolumeControl({ big }) {
   );
 }
 
-function Controls({ big }) {
+function Controls({ big, castBtn }) {
   const [id, status, part, hideYoutube] = useStore((s) => [s.player.id, s.player.status, s.player.part, s.hideYoutube]);
   const [t] = useT();
   const v = versionById.get(id);
@@ -675,7 +675,7 @@ function Controls({ big }) {
   void hideYoutube;
   return (
     <div class={'controls' + (big ? ' big' : '')}>
-      {!big && <span class="dock-m-only controls-start"><RatePick /></span>}
+      {!big && <span class="dock-m-only controls-start">{castBtn}<RatePick /></span>}
       <span class="controls-mid">
         {multi && !big && <button type="button" class="icon-btn part-nav" aria-label={t.prevPart} title={t.prevPart} disabled={part <= 0} onClick={() => switchPart(part - 1)}><Icon n="prevTrack" size={18} /></button>}
         <button type="button" class="icon-btn skip" aria-label={t.back15} onClick={() => seekBy(-15)}><Icon n="back" /><small>15</small></button>
@@ -770,6 +770,7 @@ export function Dock() {
   const linkIdx = activeIdx >= 0 ? activeIdx : clampLinkIndex(curLinks, p.link);
   const link = curLinks[linkIdx];
   const hasVideo = Boolean(v && !audioActive && !p.cast && link?.type === 'youtube' && !['idle', 'ended', 'error'].includes(p.status));
+  const castBtn = v && (p.status !== 'error' || p.cast) ? <CastButton v={v} p={p} link={link} linkIdx={linkIdx} /> : null;
   const mirrorName = link && curLinks.length > 1 ? linkLabel(link, sourceById.get(v.sourceId), curLinks) : null;
   const sub = p.status === 'loading' ? t.loading
     : multi ? `${curPart?.title} (${p.part + 1}/${curParts.length})${mirrorName ? ` · ${mirrorName}` : ''}`
@@ -838,7 +839,7 @@ export function Dock() {
                 </div>
               </div>
             )
-            : <div class="dock-main"><Controls /><Progress /></div>}
+            : <div class="dock-main"><Controls castBtn={castBtn} /><Progress /></div>}
           <div class="dock-side">
             {multi && (
               <PartPick v={v} p={p} cls="dock-part">{`${p.part + 1}/${curParts.length}`}</PartPick>
@@ -847,8 +848,8 @@ export function Dock() {
               <SourcePick v={v} p={{ ...p, link: linkIdx }} links={curLinks} cls="dock-switch">{`${linkIdx + 1}/${curLinks.length}`}<span class="sw-txt">{` · ${t.switchShort}`}</span></SourcePick>
             )}
             <SleepChip multi={multi} />
-            {(p.status !== 'error' || p.cast) && <CastButton v={v} p={p} link={link} linkIdx={linkIdx} />}
             {p.status !== 'error' && <VolumeControl />}
+            {castBtn && <span class="dock-d-only">{castBtn}</span>}
             <span class="dock-d-only dock-d-rate"><RatePick /></span>
             <button type="button" class="icon-btn dock-d-only" aria-label={t.night} title={t.night} onClick={() => setPlayer({ night: true })}><Icon n="moon" /></button>
             <button type="button" class="icon-btn" aria-label={t.closePlayer} onClick={closePlayer}><Icon n="close" /></button>

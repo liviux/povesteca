@@ -728,11 +728,11 @@ input[type='range']::-moz-range-thumb { width: 16px; height: 16px; border-radius
     column-gap: 0;
     width: 100%;
   }
-  .controls-start { justify-self: start; }
+  .controls-start { justify-self: start; gap: 4px; }
   .controls-mid { justify-self: center; gap: 4px; }
   .controls-end { justify-self: end; gap: 4px; }
 }
-@container (max-width: 390px) { .controls-mid, .controls-end { gap: 2px; } }
+@container (max-width: 390px) { .controls-start, .controls-mid, .controls-end { gap: 2px; } }
 /* one row from 1100 px: below that the bar would be too short, so the controls keep a row of their own */
 @media (min-width: 1100px) { body.dock-open { --dock-h: 96px; } }
 @container (min-width: 1100px) {
