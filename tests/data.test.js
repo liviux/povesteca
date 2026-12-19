@@ -152,6 +152,17 @@ test('data.js handles load errors, retries, hydration, Settings toggles, details
     assert.equal(data.catalogFilters.themes.length, 2);
     assert.equal(store.state.filtersReady, true);
 
+    // loadCommon: credits and photos only (no summaries, no search index), retried after a failure
+    globalThis.fetch = async () => ({ ok: false, status: 502 });
+    await assert.rejects(() => data.loadCommon());
+    const asked = [];
+    globalThis.fetch = (url) => { asked.push(url); return origFetchSaved(url); };
+    await data.loadCommon();
+    await data.loadCommon(); // cached
+    assert.deepEqual(asked, ['/mock/common.json']);
+    assert.equal(store.state.commonReady, true);
+    assert.equal(store.state.searchReady, false);
+
     // loadDetails failure + retry recovery (ro & en) + incremental search indexing
     globalThis.fetch = async () => ({ ok: false, status: 502 });
     await assert.rejects(() => data.loadDetails('ro'));

@@ -2,6 +2,23 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.56.0] - 2026-12-19
+
+### Changed
+- La prima deschidere, catalogul are cu un sfert mai puțin de descărcat, așa că poveștile apar mai repede, mai ales pe telefon.
+- O pagină deschisă dintr-un link (o poveste, o persoană, Explorează) își descarcă codul odată cu catalogul, nu după el.
+- Paginile de persoane și „Ale mele” nu mai descarcă rezumatele și indexul de căutare, de care nu au nevoie.
+- Căutarea se pregătește mai repede, iar pagina se blochează mai puțin cât timp o pregătește.
+- În Explorează, schimbarea ordinii sau a filtrelor răspunde mai repede, mai ales la listele lungi.
+- „Noapte bună” și „Noutăți” se deschid și se închid mai repede, iar butoanele de redare și setările fac mai puțină muncă la fiecare atingere.
+- Temele cu scene 3D (Ie, Teatru de umbre, Radio cu lămpi) își opresc animația cât e deschis ecranul „Noapte bună”, ca să consume mai puțină baterie.
+
+### Fixed
+- Fonturile și fișierele pregătite din timp pentru o poveste nu se mai descarcă de două ori.
+- Pe pauză sau după ce se termină o poveste de pe YouTube, aplicația nu mai salvează aceeași poziție iar și iar cât timp pagina stă deschisă.
+- Rareori, o pagină rămânea cu cardurile de încărcare până la următoarea atingere. Acum se actualizează imediat.
+- Tema Teatru de umbre nu mai ține memorie ocupată după ce alegi altă temă.
+
 ## [1.55.1] - 2026-12-14
 
 ### Changed

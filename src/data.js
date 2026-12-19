@@ -9,7 +9,7 @@ import {
   fitsRecording, score, byRecommended as byRec, norm, compareRo,
   DURATIONS, FILTER_KEYS, applyFilters, sortVersions as sortVer,
   similarStories as findSimilar, duplicateMap as findDuplicates,
-  searchIndexer, runSearch, shardOf,
+  searchIndexer, searchInput, runSearch, shardOf, titleRanks,
 } from './catalog-logic.js';
 
 export {
@@ -105,6 +105,7 @@ export function hydrateMain(raw) {
   collectionOf.clear();
   for (const c of collections) c.items.forEach((id, i) => collectionOf.set(id, { c, i }));
 
+  titleRank = null;
   randomRank = new Map(shuffle(allVersions).map((v, i) => [v.id, i]));
   randomStoryRank = new Map(shuffle(allStories).map((s, i) => [s.id, i]));
 
@@ -194,11 +195,22 @@ function mergeLanguage(lang, d) {
   detailsChanged = true;
 }
 
+// credits, characters, themes and photos, without the summaries or the search index: enough for people's pages
+export function loadCommon() {
+  return commonPromise ||= loadJson(getUrls().common).then((d) => {
+    mergeCommon(d);
+    set({ commonReady: true });
+  }).catch((e) => {
+    commonPromise = null;
+    throw e;
+  });
+}
+
 export function loadDetails(lang = 'ro') {
   const code = lang === 'en' ? 'en' : 'ro';
   const u = getUrls();
   const p = Promise.all([
-    commonPromise ||= loadJson(u.common).then(mergeCommon),
+    loadCommon(),
     langPromises[code] ||= loadJson(u[code]).then((d) => mergeLanguage(code, d)),
   ]).then(() => {
     if (detailsChanged) {
@@ -207,7 +219,6 @@ export function loadDetails(lang = 'ro') {
     }
   });
   return p.catch((e) => {
-    if (!commonLoaded) commonPromise = null;
     if (!loadedLangs.has(code)) langPromises[code] = null;
     throw e;
   });
@@ -367,11 +378,13 @@ export function refreshPeople() {
 
 export function bestVersion(storyId, ratings = {}, all = false) {
   const vs = (all ? allVersionsByStory : versionsByStory).get(storyId) || [];
-  return [...vs].sort(byRecommended(ratings))[0];
+  return vs.length < 2 ? vs[0] : [...vs].sort(byRecommended(ratings))[0];
 }
 
+let titleRank = null; // built on the first long sort (Explore, a big source), cleared by hydrateMain
 export function sortVersions(list, sort, ratings = {}, rel) {
-  return sortVer(list, sort, ratings, rel, { storyById, randomRank, hideYoutube: state.hideYoutube });
+  if (list.length > 300) titleRank ||= titleRanks(storyById);
+  return sortVer(list, sort, ratings, rel, { storyById, randomRank, hideYoutube: state.hideYoutube, titleRank });
 }
 
 export function similarStories(storyId, limit = 8) {
@@ -432,10 +445,7 @@ function startWorkerSearch(seq, fallback) {
   searchWorker.postMessage({
     type: 'build',
     seq,
-    versions: allVersions,
-    stories: [...storyById.entries()],
-    sources: [...sourceById.entries()],
-    collectionOf: [...collectionOf.entries()],
+    ...searchInput(allVersions, { storyById, sourceById, collectionOf }),
     peopleByVersion: [...peopleByVersion.entries()],
   });
   return true;

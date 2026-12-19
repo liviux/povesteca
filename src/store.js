@@ -16,6 +16,7 @@ export const state = {
   mainError: false, // catalog-main failed to fetch
   news: false, // the "What's new" dialog is open, from the footer or the About page
   details: false, // the catalog's long texts have arrived (loadDetails in data.js)
+  commonReady: false, // credits and photos have arrived (loadCommon in data.js)
   shardRev: 0, // incremented when a 32-way detail shard arrives
   searchReady: false, // the search index is built (prepareSearch in data.js)
   filtersReady: false, // the sorted filter lists have arrived (loadBrowse in data.js)
@@ -77,6 +78,7 @@ export function useStore(sel) {
       }
     };
     subs.add(f);
+    f(); // catch a set() made between this render and now (the effect runs a frame later)
     return () => subs.delete(f);
   }, []);
   return val;

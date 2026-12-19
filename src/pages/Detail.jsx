@@ -96,7 +96,7 @@ function names(v, t) {
 }
 
 function VersionRow({ v, best, dupOf }) {
-  const [pid, plink, pstatus] = useStore((s) => [s.player.id, s.player.link, s.player.status]);
+  const [pid, plink, pstatus] = useStore((s) => (s.player.id === v.id ? [s.player.id, s.player.link, s.player.status] : [null, null, null]));
   const [t, lang] = useT();
   const who = names(v, t);
   const src = sourceById.get(v.sourceId);
@@ -141,8 +141,8 @@ function VersionRow({ v, best, dupOf }) {
 
 // ---------- Version ----------
 export function VersionPage({ id }) {
-  const s = useStore((x) => [x.details, x.shardRev, x.maxAge, x.hideYoutube, x.ratings, x.mainReady, x.pos, x.player.id, x.player.part, x.player.link, x.player.status]);
-  const [details, shardRev, maxAge, hideYoutube, ratings, mainReady, pos, pid, ppart, plink, pstatus] = s;
+  const s = useStore((x) => [x.details, x.shardRev, x.maxAge, x.hideYoutube, x.ratings, x.mainReady, x.pos[id], x.player.id, x.player.part, x.player.link, x.player.status]);
+  const [details, shardRev, maxAge, hideYoutube, ratings, mainReady, savedPos, pid, ppart, plink, pstatus] = s;
   const [t, lang] = useT();
   const v = versionById.get(id);
   const [all, setAll] = useState(false);
@@ -174,7 +174,7 @@ export function VersionPage({ id }) {
   const est = (k) => v.estimated?.includes(k) && <abbr class="est" title={t.estimated}>≈</abbr>;
   const ps = partsOf(v);
   const multi = ps.length > 1;
-  const sp = savedPartPos(v, pos[v.id]);
+  const sp = savedPartPos(v, savedPos);
   const canResume = multi
     ? (sp.part > 0 || sp.offset > 10) && sp.totalOffset < v.duration - 20
     : sp.offset > 10 && sp.offset < v.duration - 20;
@@ -405,14 +405,14 @@ function photoSource(p) {
 const photoLicense = (lic, t) => (/^public domain$/i.test(lic) ? t.publicDomain : /^attribution$/i.test(lic) ? t.attribution : lic);
 
 export function PersonPage({ name }) {
-  const [details, shardRev, maxAge, hideYoutube, mainReady] = useStore((s) => [s.details, s.shardRev, s.maxAge, s.hideYoutube, s.mainReady]);
+  const [commonReady, shardRev, maxAge, hideYoutube, mainReady] = useStore((s) => [s.commonReady, s.shardRev, s.maxAge, s.hideYoutube, s.mainReady]);
   const [t, lang] = useT();
   const written = storiesByAuthor.get(name) || [];
-  const performedAll = useMemo(() => (versionsByPerson.get(name) || []).filter((v) => rolesIn(v, name).length), [name, details, shardRev, mainReady]);
+  const performedAll = useMemo(() => (versionsByPerson.get(name) || []).filter((v) => rolesIn(v, name).length), [name, commonReady, shardRev, mainReady]);
   const performed = performedAll.filter(fits);
   const [limit, setLimit] = useState({ s: PAGE_SIZE, v: PAGE_SIZE });
   useEffect(() => { name && setMeta({ title: name, canonical: personUrl(name) }); setLimit({ s: PAGE_SIZE, v: PAGE_SIZE }); }, [name, lang]);
-  const ready = details;
+  const ready = commonReady;
   const everyVs = useMemo(() => {
     const writtenVs = written.flatMap((st) => allVersionsByStory.get(st.id) || []);
     return [...new Set([...writtenVs, ...performedAll])];
@@ -534,7 +534,7 @@ export function CollectionPage({ id }) {
 // ---------- Mine ----------
 export function Mine() {
   const [favStories, favVersions, favPeople, favSources, favCols, history, pos] = useStore((s) => [
-    s.favStories, s.favVersions, s.favPeople, s.favSources, s.favCols, s.history, s.pos, s.details, s.maxAge, s.hideYoutube, s.mainReady,
+    s.favStories, s.favVersions, s.favPeople, s.favSources, s.favCols, s.history, s.pos, s.commonReady, s.maxAge, s.hideYoutube, s.mainReady,
   ]);
   const [t, lang] = useT();
   useEffect(() => setMeta({ title: t.mine, canonical: '/ale-mele' }), [lang]);

@@ -23,7 +23,8 @@ export function preconnectOrigin(url) {
     const link = document.createElement('link');
     link.rel = 'preconnect';
     link.href = o;
-    link.crossOrigin = 'anonymous';
+    // <audio>, <img> and the YouTube frame don't use CORS; only hls.js streams do
+    if (/\.m3u8(\?|$)/i.test(url)) link.crossOrigin = 'anonymous';
     document.head.appendChild(link);
   } catch {}
 }

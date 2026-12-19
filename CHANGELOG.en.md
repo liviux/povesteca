@@ -2,6 +2,23 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.56.0] - 2026-12-19
+
+### Changed
+- The catalog is a quarter smaller to download on first open, so stories show up sooner, especially on phones.
+- A page opened from a link (a story, a person, Browse) downloads its code together with the catalog, not after it.
+- People pages and “My stuff” no longer download the summaries and the search index, which they don't use.
+- Search gets ready sooner, and the page stalls less while it sets up.
+- In Browse, changing the order or the filters responds faster, especially on long lists.
+- Good night and What's new open and close faster, and play buttons and Settings do less work on every tap.
+- The themes with 3D scenes (Embroidery, Shadow play, Valve radio) pause their animation while the Good night screen is open, to save battery.
+
+### Fixed
+- Fonts and the files fetched ahead for a story are no longer downloaded twice.
+- When a story is paused, or after a YouTube story ends, the app no longer saves the same position over and over while the page stays open.
+- Rarely, a page kept its loading cards until your next tap. It now updates right away.
+- The Shadow play theme no longer holds on to memory after you pick another theme.
+
 ## [1.55.1] - 2026-12-14
 
 ### Changed

@@ -8,10 +8,10 @@ import { label } from './src/i18n.js';
 import { packMain } from './src/catalog-codec.js';
 import { SHARD_COUNT, shardOf } from './src/catalog-logic.js';
 
-// The catalog ships apart from the code, as plain JSON the browser parses off the main thread and keeps
-// in its own cache. The first file has what lists, cards, filters and the player need; the long texts,
-// credits and photos come in separate files, so new stories don't resend the code and an app update
-// doesn't resend the catalog:
+// The catalog ships apart from the code, as plain JSON that downloads alongside it and stays in the browser's
+// cache (parsing it still takes the main thread, so the first file is kept small). The first file has what
+// lists, cards, filters and the player need; the long texts, credits and photos come in separate files, so
+// new stories don't resend the code and an app update doesn't resend the catalog:
 //  - main: stories and recordings without summaries, credits, characters or themes.
 //  - common: the credits, characters, themes, "≈" marks and people/photos, shared by both languages.
 //  - browse: the sorted filter lists, needed only by Explore.

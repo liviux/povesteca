@@ -204,3 +204,71 @@ test('applyFilters, sortVersions, search cache, nearWord, and similarStories edg
   assert.ok(sA >= 0 && sA < SHARD_COUNT);
   assert.ok(shardOf('') >= 0 && shardOf('') < SHARD_COUNT);
 });
+
+test('searchInput keeps every field the search index reads', async () => {
+  const { readFileSync } = await import('node:fs');
+  const load = (n) => JSON.parse(readFileSync(new URL(`../catalog/${n}.json`, import.meta.url), 'utf8'));
+  const { searchInput } = await import('../src/catalog-logic.js');
+  const { people } = await import('../src/data.js');
+  const versions = load('versions'), stories = load('stories'), sources = load('sources'), collections = load('collections');
+  const storyById = new Map(stories.map((s) => [s.id, s]));
+  const sourceById = new Map(sources.map((s) => [s.id, s]));
+  const collectionOf = new Map();
+  for (const c of collections) c.items.forEach((id, i) => collectionOf.set(id, { c, i }));
+  const peopleByVersion = new Map(versions.map((v) => [v.id, people(v)]));
+  const full = buildSearchStateSync(versions, { storyById, sourceById, collectionOf, peopleByVersion, label, ENUMS });
+  // what the worker receives: the slim copy, after a structured clone
+  const msg = structuredClone(searchInput(versions, { storyById, sourceById, collectionOf }));
+  const slim = buildSearchStateSync(msg.versions, {
+    storyById: new Map(msg.stories), sourceById: new Map(msg.sources), collectionOf: new Map(msg.collectionOf), peopleByVersion, label, ENUMS,
+  });
+  assert.ok(full.vocab.length > 1000 && full.versionIds.length > 1000);
+  assert.deepEqual(slim.versionIds, full.versionIds);
+  assert.deepEqual(slim.vocab, full.vocab);
+  assert.deepEqual(slim.postings, full.postings);
+});
+
+// sortVersions as it was before keys were worked out once per recording: the order must not change
+function referenceSort(list, sort, ratings = {}, rel, { storyById, randomRank, hideYoutube = false }, { score, linkRank, compareRo }) {
+  let cache = null;
+  if (!sort || sort === 'recomandate' || !['relevanta', 'aleator', 'rating', 'scurte', 'lungi', 'titlu', 'recente'].includes(sort)) {
+    cache = new Map(list.map((v) => [v.id, [(ratings[v.id]?.[1] || 0) >= 3 ? score(ratings[v.id]) : 0, v.quality || 0, linkRank(v, hideYoutube)]]));
+  } else if (sort === 'rating') {
+    cache = new Map(list.map((v) => [v.id, score(ratings[v.id])]));
+  }
+  const rec = (a, b) => { const ra = cache.get(a.id), rb = cache.get(b.id); return rb[0] - ra[0] || rb[1] - ra[1] || ra[2] - rb[2]; };
+  const by = {
+    relevanta: (a, b) => (rel?.get(b.id) || 0) - (rel?.get(a.id) || 0),
+    aleator: (a, b) => (randomRank?.get(a.id) ?? 0) - (randomRank?.get(b.id) ?? 0),
+    recomandate: rec,
+    rating: (a, b) => cache.get(b.id) - cache.get(a.id),
+    scurte: (a, b) => a.duration - b.duration,
+    lungi: (a, b) => b.duration - a.duration,
+    titlu: (a, b) => compareRo(storyById.get(a.storyId)?.title, storyById.get(b.storyId)?.title),
+    recente: (a, b) => (b.addedAt || '').localeCompare(a.addedAt || ''),
+  }[sort] || rec;
+  return [...list].sort((a, b) => by(a, b) || compareRo(storyById.get(a.storyId)?.title, storyById.get(b.storyId)?.title));
+}
+
+test('sortVersions keeps the previous order in every mode, with or without titleRank', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { titleRanks, score, linkRank, compareRo } = await import('../src/catalog-logic.js');
+  const load = (n) => JSON.parse(readFileSync(new URL(`../catalog/${n}.json`, import.meta.url), 'utf8'));
+  const versions = load('versions'), stories = load('stories');
+  const storyById = new Map(stories.map((s) => [s.id, s]));
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const ratings = {}, rel = new Map();
+  for (const v of versions) {
+    if (rnd() < 0.3) ratings[v.id] = [Math.floor(rnd() * 40), 1 + Math.floor(rnd() * 8)];
+    if (rnd() < 0.5) rel.set(v.id, Math.floor(rnd() * 5));
+  }
+  const randomRank = new Map(versions.map((v) => [v.id, Math.floor(rnd() * 50)]));
+  const list = [...versions, { id: 'orphan', storyId: 'no-such-story', duration: 300 }];
+  const titleRank = titleRanks(storyById);
+  for (const sort of [undefined, 'recomandate', 'relevanta', 'aleator', 'rating', 'scurte', 'lungi', 'titlu', 'recente', 'other']) {
+    const want = referenceSort(list, sort, ratings, rel, { storyById, randomRank }, { score, linkRank, compareRo }).map((v) => v.id);
+    const ids = (ctx) => sortVersions(list, sort, ratings, rel, ctx).map((v) => v.id);
+    assert.deepEqual(ids({ storyById, randomRank }), want, String(sort));
+    assert.deepEqual(ids({ storyById, randomRank, titleRank }), want, String(sort) + ' with titleRank');
+  }
+});

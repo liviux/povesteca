@@ -120,33 +120,41 @@ export function applyFilters(list, f, { storyById, collectionById, peopleByVersi
   });
 }
 
-export function sortVersions(list, sort, ratings = {}, rel, { storyById, randomRank, hideYoutube = false }) {
-  let cache = null;
-  if (!sort || sort === 'recomandate' || !['relevanta', 'aleator', 'rating', 'scurte', 'lungi', 'titlu', 'recente'].includes(sort)) {
-    cache = new Map(list.map((v) => [
-      v.id,
-      [(ratings[v.id]?.[1] || 0) >= 3 ? score(ratings[v.id]) : 0, v.quality || 0, linkRank(v, hideYoutube)],
-    ]));
-  } else if (sort === 'rating') {
-    cache = new Map(list.map((v) => [v.id, score(ratings[v.id])]));
-  }
-  const by = {
-    relevanta: (a, b) => (rel?.get(b.id) || 0) - (rel?.get(a.id) || 0),
-    aleator: (a, b) => (randomRank?.get(a.id) ?? 0) - (randomRank?.get(b.id) ?? 0),
-    recomandate: (a, b) => {
-      const ra = cache.get(a.id), rb = cache.get(b.id);
-      return rb[0] - ra[0] || rb[1] - ra[1] || ra[2] - rb[2];
-    },
-    rating: (a, b) => cache.get(b.id) - cache.get(a.id),
-    scurte: (a, b) => a.duration - b.duration,
-    lungi: (a, b) => b.duration - a.duration,
-    titlu: (a, b) => compareRo(storyById.get(a.storyId)?.title, storyById.get(b.storyId)?.title),
-    recente: (a, b) => (b.addedAt || '').localeCompare(a.addedAt || ''),
-  }[sort] || ((a, b) => {
-    const ra = cache.get(a.id), rb = cache.get(b.id);
-    return rb[0] - ra[0] || rb[1] - ra[1] || ra[2] - rb[2];
+// Each story's place in A-Z order (equal titles share one): comparing two numbers orders exactly like compareRo on
+// the titles, without calling Intl in every comparison of a long sort.
+export function titleRanks(storyById) {
+  const byTitle = [...storyById.values()].sort((a, b) => compareRo(a.title, b.title));
+  const rank = new Map();
+  byTitle.forEach((s, i) => rank.set(s.id, i && compareRo(byTitle[i - 1].title, s.title) === 0 ? rank.get(byTitle[i - 1].id) : i));
+  return rank;
+}
+
+export function sortVersions(list, sort, ratings = {}, rel, { storyById, randomRank, hideYoutube = false, titleRank }) {
+  const rec = !['relevanta', 'aleator', 'rating', 'scurte', 'lungi', 'titlu', 'recente'].includes(sort); // also unknown values
+  // every key is worked out once per recording, not in each of the n·log n comparisons
+  const rows = list.map((v) => {
+    const r = ratings[v.id];
+    return {
+      v,
+      a: rec ? ((r?.[1] || 0) >= 3 ? score(r) : 0)
+        : sort === 'rating' ? score(r)
+        : sort === 'relevanta' ? rel?.get(v.id) || 0
+        : sort === 'aleator' ? randomRank?.get(v.id) ?? 0
+        : sort === 'recente' ? v.addedAt || ''
+        : v.duration,
+      b: rec ? v.quality || 0 : 0,
+      c: rec ? linkRank(v, hideYoutube) : 0,
+      // ties fall back to the title, or to its A-Z place when titleRank is given (a missing story first, like '')
+      t: titleRank ? titleRank.get(v.storyId) ?? -1 : storyById.get(v.storyId)?.title,
+    };
   });
-  return [...list].sort((a, b) => by(a, b) || compareRo(storyById.get(a.storyId)?.title, storyById.get(b.storyId)?.title));
+  const by = rec ? (x, y) => y.a - x.a || y.b - x.b || x.c - y.c
+    : sort === 'rating' || sort === 'relevanta' || sort === 'lungi' ? (x, y) => y.a - x.a
+    : sort === 'aleator' || sort === 'scurte' ? (x, y) => x.a - y.a
+    : sort === 'recente' ? (x, y) => y.a.localeCompare(x.a)
+    : () => 0;
+  const tie = titleRank ? (x, y) => x.t - y.t : (x, y) => compareRo(x.t, y.t);
+  return rows.sort((x, y) => by(x, y) || tie(x, y)).map((x) => x.v);
 }
 
 // --- Similar stories ---
@@ -333,6 +341,20 @@ export function* searchIndexer(allVersions, { storyById, sourceById, collectionO
     }
   }
   return { versionIds, vocab, postings, byCharLen, seen: new Map(), cache: new Map() };
+}
+
+// Only the fields searchIndexer reads, for the copy sent to the search worker: copying the whole catalog
+// (links, credits, covers) froze the page for a moment. tests/catalog-logic.test.js checks it against the indexer.
+const pick = (o, keys) => { const r = {}; for (const k of keys) if (o?.[k] !== undefined) r[k] = o[k]; return r; };
+const VERSION_KEYS = ['id', 'storyId', 'sourceId', 'title', 'year', 'kind', 'voices', 'sfx', 'music', 'moods'];
+const STORY_KEYS = ['id', 'title', 'altTitles', 'author', 'characters', 'summary', 'themes', 'genre', 'year', 'origin'];
+export function searchInput(allVersions, { storyById, sourceById, collectionOf }) {
+  return {
+    versions: allVersions.map((v) => ({ ...pick(v, VERSION_KEYS), ...(v.parts && { parts: v.parts.map((p) => ({ title: p.title })) }) })),
+    stories: [...storyById].map(([id, st]) => [id, pick(st, STORY_KEYS)]),
+    sources: [...sourceById].map(([id, src]) => [id, { name: src.name }]),
+    collectionOf: [...collectionOf].map(([id, x]) => [id, { c: x.c && { title: x.c.title, code: x.c.code } }]),
+  };
 }
 
 export function buildSearchStateSync(allVersions, ctx) {

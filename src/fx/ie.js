@@ -258,13 +258,14 @@ export function start() {
   scene.add(thread);
   const pFrom = new Vector3(), pMid = new Vector3(), pEye = new Vector3(), pTail = new Vector3();
   const curve = new CatmullRomCurve3([pFrom, pMid, pEye, pTail]);
-  const cPt = new Vector3(), cTan = new Vector3(), cNrm = new Vector3(), cBin = new Vector3(), cRef = new Vector3();
+  const cPt = new Vector3(), cTan = new Vector3(), cNrm = new Vector3(), cBin = new Vector3(), cRef = new Vector3(), cA = new Vector3(), cB = new Vector3();
   const updateThread = () => {
     const r = R * 0.55;
     for (let i = 0; i <= SEG; i++) {
       const u = i / SEG;
       curve.getPoint(u, cPt);
-      curve.getTangent(u, cTan);
+      // what curve.getTangent(u) does, minus the two Vector3 it allocates per call (58 a frame)
+      curve.getPoint(Math.max(0, u - 1e-4), cA); curve.getPoint(Math.min(1, u + 1e-4), cB); cTan.subVectors(cB, cA).normalize();
       cRef.set(Math.abs(cTan.z) < 0.9 ? 0 : 1, 0, Math.abs(cTan.z) < 0.9 ? 1 : 0);
       cNrm.crossVectors(cTan, cRef).normalize();
       cBin.crossVectors(cTan, cNrm).normalize();

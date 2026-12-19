@@ -179,8 +179,9 @@ export function start() {
   const { renderer, size, pointer } = stage;
   renderer.autoClear = false;
 
-  const pmrem = new PMREMGenerator(renderer);
-  const env = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  const pmrem = new PMREMGenerator(renderer), room = new RoomEnvironment();
+  const env = pmrem.fromScene(room, 0.04).texture;
+  pmrem.dispose(); room.dispose(); // only the finished environment map (env) stays on the GPU
   const glow = glowTex(), notes = [noteTex(false), noteTex(true)], wood = woodTex();
   const keep = [glow, ...notes, wood, env]; // textures to free at the end
 
@@ -591,7 +592,6 @@ export function start() {
     freeGroup(part); freeGroup(band); freeGroup(over);
     Object.values(mat).forEach((m) => m.dispose());
     keep.forEach((t) => t.dispose());
-    pmrem.dispose();
     stage.dispose();
   };
 }

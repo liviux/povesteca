@@ -39,11 +39,14 @@ function saveTime(v, partIdx, linkIdx, time) {
   if (hasParts(v)) {
     if (partIdx === 0 && rel <= 5) return;
     const canonical = spanOf(v, 0, partIdx).start + Math.floor(rel);
+    const cur = state.pos[v.id];
+    if (cur?.p === partIdx && cur?.t === canonical) return; // paused: nothing new to save or redraw
     set({ pos: { ...state.pos, [v.id]: { p: partIdx, t: canonical } } });
     return;
   }
   if (rel <= 5) return;
   const canonical = spanOf(v, 0, 0).start + Math.floor(rel);
+  if (state.pos[v.id] === canonical) return;
   set({ pos: { ...state.pos, [v.id]: canonical } });
 }
 function tick(time, duration) {
@@ -450,6 +453,7 @@ function savePos() {
   if (v) saveTime(v, part, link, clock.time);
 }
 function finish() {
+  if (state.player.status === 'ended') return; // the YouTube poll keeps seeing the end mark after the story stops
   const { id, part, sleepEnd } = state.player;
   const v = versionById.get(id);
   const ps = partsOf(v);
@@ -886,11 +890,11 @@ export function Night() {
     };
   }, []);
   const last = history.find((h) => versionById.has(h.id) && h.id !== p.id);
-  const sleepy = [
+  // picked once, when the screen opens
+  const [picks] = useState(() => shuffle([...new Set([
     ...favVersions.map((id) => versionById.get(id)).filter((x) => x && (x.moods.includes('somn') || x.moods.includes('linistitoare'))),
     ...versions.filter((x) => x.moods.includes('somn')),
-  ].filter((x, i, a) => x.id !== p.id && a.indexOf(x) === i);
-  const [picks] = useState(() => shuffle(sleepy).slice(0, 4));
+  ])].filter((x) => x.id !== p.id)).slice(0, 4));
   const controllable = isPlayable(curLinks[linkIdx]) && p.status !== 'error';
   const timers = [10, 20, 30];
   return (

@@ -6,7 +6,7 @@ import { useRoute, useStore, useT, set, setPlayer, loadRatings, state } from './
 import { Home } from './pages/Home.jsx';
 import { Dock, Night, surprise } from './player.jsx';
 import { Icon } from './ui.jsx';
-import { REPO, loadMain, loadDetails, setMaxAge, setHideYoutube, fitsYoutube, allStories, allVersions, allVersionsByStory } from './data.js';
+import { REPO, loadMain, loadDetails, loadCommon, setMaxAge, setHideYoutube, fitsYoutube, allStories, allVersions, allVersionsByStory } from './data.js';
 import { version } from '../package.json';
 import './styles.css';
 import plastilinaCss from './themes/plastilina.css?url';
@@ -87,9 +87,10 @@ function runFx(theme) {
   FX[theme]?.().then((m) => { if (fxTheme === theme) fxStop = m.start(); }, (e) => console.warn('fx:', e));
 }
 
-// pages needing the full catalog details & search index; Story/Version/Collection load their own 32-way shard
-const needsDetails = (path, query) =>
-  /^\/(persoana|autor|ale-mele|explorare)(\/|$)/.test(path) || /[?&]q=./.test(query);
+// Explore and searches need the summaries and the search index; people and "Mine" pages only the credits and
+// photos (common); Story/Version/Collection load their own 32-way shard
+const needsDetails = (path, query) => /^\/explorare(\/|$)/.test(path) || /[?&]q=./.test(query);
+const needsCommon = (path) => /^\/(persoana|autor|ale-mele)(\/|$)/.test(path);
 
 const MAX_AGE = 14;
 const AGES = [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14];
@@ -111,10 +112,11 @@ function Settings() {
     hideYoutube && t.hideYoutubeOn,
   ].filter(Boolean);
   const label = activeNotes.length ? `${t.settings} · ${activeNotes.join(' · ')}` : t.settings;
-  const ageHidV = mainReady ? allVersions.filter((v) => v.age > maxAge).length : 0;
-  const ageHidS = mainReady ? allStories.filter((st) => !(allVersionsByStory.get(st.id) || []).some((v) => (v.age || 0) <= maxAge)).length : 0;
-  const ytHidV = mainReady ? allVersions.filter((v) => !fitsYoutube(v)).length : 0;
-  const ytHidS = mainReady ? allStories.filter((st) => !(allVersionsByStory.get(st.id) || []).some(fitsYoutube)).length : 0;
+  const count = open && mainReady; // the counts show only in the open menu
+  const ageHidV = count ? allVersions.filter((v) => v.age > maxAge).length : 0;
+  const ageHidS = count ? allStories.filter((st) => !(allVersionsByStory.get(st.id) || []).some((v) => (v.age || 0) <= maxAge)).length : 0;
+  const ytHidV = count ? allVersions.filter((v) => !fitsYoutube(v)).length : 0;
+  const ytHidS = count ? allStories.filter((st) => !(allVersionsByStory.get(st.id) || []).some(fitsYoutube)).length : 0;
   return (
     <div class="theme-menu">
       <button type="button" class="icon-btn" aria-expanded={open} aria-haspopup="true" aria-label={label} title={label} onClick={() => setOpen(!open)}>
@@ -282,7 +284,7 @@ function Footer({ path }) {
 
 function App() {
   const url = useRoute();
-  const [theme, lang, mainReady, mainError, news, night, ageAsked] = useStore((s) => [s.theme, s.lang, s.mainReady, s.mainError, s.news, s.player.night, s.ageAsked]);
+  const [theme, lang, mainReady, mainError, ageAsked] = useStore((s) => [s.theme, s.lang, s.mainReady, s.mainError, s.ageAsked]);
   const [t] = useT();
   useEffect(() => { loadRatings(); }, []);
   useEffect(() => {
@@ -292,7 +294,11 @@ function App() {
     runFx(theme);
   }, [theme, lang]);
   const [path, query = ''] = url.split('?');
-  useEffect(() => { if (mainReady && needsDetails(path, query)) details(); }, [path, query, lang, mainReady]);
+  useEffect(() => {
+    if (!mainReady) return;
+    if (needsDetails(path, query)) details();
+    else if (needsCommon(path)) loadCommon().catch(() => {});
+  }, [path, query, lang, mainReady]);
   const first = useRef(true);
   useEffect(() => {
     if (first.current) { first.current = false; return; }
@@ -319,11 +325,16 @@ function App() {
       {page}
       <Footer path={path} />
       <Dock />
-      {news && <Changelog onClose={() => set({ news: false })} />}
-      {night && <Night />}
+      <Overlays />
       {mainReady && !ageAsked && <AgeGate />}
     </>
   );
+}
+
+// on their own, so opening one doesn't re-render the page under it; they stay right after the Dock (CSS: .dock ~ .night)
+function Overlays() {
+  const [news, night] = useStore((s) => [s.news, s.player.night]);
+  return <>{news && <Changelog onClose={() => set({ news: false })} />}{night && <Night />}</>;
 }
 
 function MainSkeleton() {
@@ -363,4 +374,10 @@ const details = () => loadDetails(state.lang).then(() => {
 }, () => {});
 globalThis.__CATALOG_URLS__ ||= urls;
 loadMain().catch(() => {});
+// the code of the page opened from a link downloads alongside the catalog, not after it (the browser keeps one copy
+// of a module, so lazy()'s own import() later gets this same download)
+const route = location.pathname.split('/')[1];
+if (route === 'explorare') import('./pages/Explore.jsx').catch(() => {});
+else if (/^(poveste|inregistrare|persoana|autor|surse|sursa|colectie|ale-mele)$/.test(route)) import('./pages/Detail.jsx').catch(() => {});
+else if (route === 'despre') import('./pages/AboutPage.jsx').catch(() => {});
 render(<App />, document.getElementById('app'));

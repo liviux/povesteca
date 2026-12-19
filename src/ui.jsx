@@ -141,13 +141,14 @@ function warmAudio(v) {
     if (warmedOrigins.has(o)) return;
     warmedOrigins.add(o);
     const el = document.createElement('link');
-    el.rel = 'preconnect'; el.href = o; el.crossOrigin = 'anonymous';
+    el.rel = 'preconnect'; el.href = o;
+    if (/\.m3u8(\?|$)/i.test(u)) el.crossOrigin = 'anonymous'; // only hls.js streams use CORS
     document.head.append(el);
   } catch {}
 }
 
 export function PlayButton({ v, cls = 'play-btn', label: text, from }) {
-  const [pid, pstatus] = useStore((s) => [s.player.id, s.player.status]);
+  const [pid, pstatus] = useStore((s) => (s.player.id === v.id ? [s.player.id, s.player.status] : [null, null]));
   const [t] = useT();
   const story = storyById.get(v.storyId);
   const firstLink = linksOf(v, 0)[0];

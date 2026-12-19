@@ -4,6 +4,28 @@
 
 const LINK_TYPES = ['audio', 'youtube', 'archive', 'link'];
 
+// Ids the browser can rebuild exactly are left out: most story ids are the slug of the title, most
+// recording ids are the story id plus a suffix. The slug uses a fixed table, not normalize(), so every
+// browser gets the same result, 5x faster; a title it can't slug back to its id keeps the id.
+const FOLD = new Uint8Array(0x250); // char code -> a-z/0-9 code, 0 = word break
+for (let c = 48; c <= 57; c++) FOLD[c] = c;
+for (let c = 97; c <= 122; c++) FOLD[c] = FOLD[c - 32] = c;
+for (const [chars, to] of [['ăâáàäĂÂÁÀÄ', 'a'], ['îíÎÍ', 'i'], ['șşȘŞ', 's'], ['țţȚŢ', 't'], ['éèëÉÈË', 'e'], ['óöőÓÖŐ', 'o'], ['úüűÚÜŰ', 'u'], ['çÇ', 'c'], ['ñÑ', 'n']]) {
+  for (const ch of chars) FOLD[ch.charCodeAt(0)] = to.charCodeAt(0);
+}
+function slug(title) {
+  const out = [];
+  let gap = false;
+  for (let i = 0; i < title.length; i++) {
+    const c = title.charCodeAt(i), f = c < 0x250 ? FOLD[c] : 0;
+    if (!f) { gap = true; continue; }
+    if (gap && out.length) out.push(45); // '-'
+    out.push(f);
+    gap = false;
+  }
+  return String.fromCharCode(...out);
+}
+
 function interner() {
   const map = new Map();
   const list = [];
@@ -101,7 +123,7 @@ export function packMain({ stories, versions, sources, collections }) {
   const packedStories = stories.map((s) => {
     const author = Array.isArray(s.author) ? s.author.map(a.idx) : a.idx(s.author);
     return trim([
-      s.id,
+      typeof s.title === 'string' && slug(s.title) === s.id ? 0 : s.id,
       s.title,
       author,
       g.idx(s.genre),
@@ -132,12 +154,20 @@ export function packMain({ stories, versions, sources, collections }) {
 
   const packCover = (c) => (c === false ? 0 : typeof c === 'string' ? packUrl(c) : null);
 
+  // story and collection references are stored as the step from the previous one: recordings mostly
+  // follow their stories in order, so most steps are 1 and cost next to nothing compressed
+  let prevStory = 0;
   const packedVersions = versions.map((ver) => {
     const stTitle = storyTitleById.get(ver.storyId);
+    const sid = ver.storyId;
+    const si = storyIdxById.get(sid);
+    const storyRef = si == null ? sid : si - prevStory;
+    if (si != null) prevStory = si;
     return trim([
-      ver.id,
-      storyIdxById.get(ver.storyId) ?? ver.storyId,
-      ver.title === stTitle ? null : ver.title,
+      // valid ids never start with '-', so '-suffix' can only mean "the story id + suffix"
+      typeof ver.id !== 'string' || !sid ? ver.id : ver.id === sid ? 0 : ver.id.startsWith(sid + '-') ? ver.id.slice(sid.length) : ver.id,
+      storyRef,
+      ver.title === stTitle ? null : stTitle && ver.title?.startsWith(stTitle) ? [ver.title.slice(stTitle.length)] : ver.title,
       sourceIdxById.get(ver.sourceId) ?? ver.sourceId,
       ver.duration,
       k.idx(ver.kind),
@@ -158,13 +188,22 @@ export function packMain({ stories, versions, sources, collections }) {
     ]);
   });
 
-  const packedCollections = collections.map((c) => ({
-    ...c,
-    items: (c.items || []).map((id) => (versionIdxById.has(id) ? versionIdxById.get(id) : id)),
-  }));
+  const packedCollections = collections.map((c) => {
+    let prev = 0;
+    return {
+      ...c,
+      items: (c.items || []).map((id) => {
+        const i = versionIdxById.get(id);
+        if (i == null) return id;
+        const step = i - prev;
+        prev = i;
+        return step;
+      }),
+    };
+  });
 
   return {
-    v: 2,
+    v: 3,
     t: {
       a: a.list,
       g: g.list,
@@ -186,7 +225,7 @@ export function packMain({ stories, versions, sources, collections }) {
 }
 
 export function unpackMain(data) {
-  if (!data || data.v !== 2) return data;
+  if (!data || data.v !== 3) return data;
   const tbl = data.t || {};
   const { a = [], g = [], o = [], k = [], v: vT = [], x = [], m = [], d = [], t = [], w = [], p = [] } = tbl;
   const sources = data.sources || [];
@@ -195,7 +234,7 @@ export function unpackMain(data) {
   const stories = data.stories.map((row) => {
     const [id, title, authorRaw, genreIdx, originIdx, year, altTitles] = row;
     const s = {
-      id,
+      id: id === 0 ? slug(title) : id,
       title,
       author: Array.isArray(authorRaw) ? authorRaw.map((i) => a[i]) : a[authorRaw],
     };
@@ -244,6 +283,7 @@ export function unpackMain(data) {
     return out;
   };
 
+  let prevStory = 0;
   const versions = data.versions.map((row) => {
     const [
       id, storyIdx, titleRaw, sourceIdx, duration,
@@ -251,12 +291,13 @@ export function unpackMain(data) {
       age, quality, year, addedAtIdx, castCount,
       coverRaw, linksRaw, partsRaw, start, end,
     ] = row;
-    const st = typeof storyIdx === 'number' ? stories[storyIdx] : null;
+    const st = typeof storyIdx === 'number' ? stories[(prevStory += storyIdx)] : null;
     const src = typeof sourceIdx === 'number' ? sources[sourceIdx] : null;
+    const storyId = st ? st.id : storyIdx;
     const ver = {
-      id,
-      storyId: st ? st.id : storyIdx,
-      title: titleRaw == null ? (st?.title || '') : titleRaw,
+      id: id === 0 ? storyId : id?.[0] === '-' ? storyId + id : id,
+      storyId,
+      title: titleRaw == null ? (st?.title || '') : Array.isArray(titleRaw) ? (st?.title || '') + titleRaw[0] : titleRaw,
       sourceId: src ? src.id : sourceIdx,
     };
     if (linksRaw != null) ver.links = linksRaw.map(unpackLink);
@@ -279,10 +320,13 @@ export function unpackMain(data) {
     return ver;
   });
 
-  const collections = (data.collections || []).map((c) => ({
-    ...c,
-    items: (c.items || []).map((it) => (typeof it === 'number' ? versions[it]?.id : it)).filter(Boolean),
-  }));
+  const collections = (data.collections || []).map((c) => {
+    let prev = 0;
+    return {
+      ...c,
+      items: (c.items || []).map((it) => (typeof it === 'number' ? versions[(prev += it)]?.id : it)).filter(Boolean),
+    };
+  });
 
   return { stories, versions, sources, collections };
 }

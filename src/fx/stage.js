@@ -4,7 +4,8 @@
 // A tap on an empty spot of the page (not on a link, button, card or field) goes to the scene.
 import { WebGLRenderer } from 'three';
 
-export const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduced = matchMedia('(prefers-reduced-motion: reduce)'); // asked every frame, so the query is made once
+export const calm = () => reduced.matches;
 export const dark = () => document.documentElement.hasAttribute('data-dark');
 export const coarse = () => matchMedia('(pointer: coarse)').matches;
 
@@ -51,10 +52,14 @@ export function makeStage({ alpha = true } = {}) {
   });
 
   let loopFn = null;
-  const start = () => renderer.setAnimationLoop(loopFn && !calm() && !document.hidden ? (t) => loopFn(t / 1000) : null);
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  on(motion, 'change', () => { start(); loopFn?.(performance.now() / 1000); });
+  const tick = (t) => loopFn(t / 1000);
+  // no frames while the tab is hidden or the opaque Good night screen covers the scene
+  const start = () => renderer.setAnimationLoop(loopFn && !calm() && !document.hidden && !document.body.classList.contains('night-open') ? tick : null);
+  on(reduced, 'change', () => { start(); loopFn?.(performance.now() / 1000); });
   on(document, 'visibilitychange', () => { start(); if (!document.hidden && calm()) loopFn?.(performance.now() / 1000); });
+  const classes = new MutationObserver(start);
+  classes.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  off.push(() => classes.disconnect());
 
   const stage = {
     canvas, renderer, size, pointer,

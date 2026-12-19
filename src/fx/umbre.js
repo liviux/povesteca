@@ -583,6 +583,8 @@ export function start() {
     all().forEach((p) => p.dispose());
     main.traverse((o) => o.geometry !== PLANE && o.geometry?.dispose());
     paper.rt?.dispose();
+    // shared by every visit to this theme: disposing them detaches this renderer, which they would otherwise keep alive
+    [INK, RED, TEAL, GOLD, ROD, SCENERY].forEach((m) => m.dispose());
     st.dispose();
   };
 }

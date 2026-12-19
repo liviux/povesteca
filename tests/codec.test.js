@@ -23,7 +23,7 @@ test('packMain / unpackMain round-trips the full catalog losslessly and shrinks 
   const packedJson = JSON.stringify(packed);
   const unpacked = unpackMain(JSON.parse(packedJson));
 
-  assert.equal(packed.v, 2);
+  assert.equal(packed.v, 3);
   assert.ok(packedJson.length < rawJson.length * 0.6, `expected >40% shrink, got ${packedJson.length} vs ${rawJson.length}`);
   assert.deepEqual(unpacked, main);
 });
@@ -65,4 +65,30 @@ test('packMain / unpackMain handles external links, part start/end, multi-author
   };
   const unpacked = unpackMain(JSON.parse(JSON.stringify(packMain(synthetic))));
   assert.deepEqual(unpacked, synthetic);
+});
+
+test('packMain leaves out ids the browser rebuilds, and keeps the rest', () => {
+  const synthetic = {
+    stories: [
+      { id: 'stefan-cel-mare-si-sfant', title: 'Ștefan cel Mare și Sfânt', author: 'A' },
+      { id: 'skazka', title: 'Сказка', author: 'B' },
+      { id: 'alt-id', title: 'Alt titlu', author: 'C' },
+    ],
+    versions: [
+      { id: 'stefan-cel-mare-si-sfant', storyId: 'stefan-cel-mare-si-sfant', title: 'Ștefan cel Mare și Sfânt', sourceId: 's', duration: 200, moods: [], castCount: 0, links: [] },
+      { id: 'stefan-cel-mare-si-sfant-disc', storyId: 'stefan-cel-mare-si-sfant', title: 'Ștefan cel Mare și Sfânt, citește X', sourceId: 's', duration: 200, moods: [], castCount: 0, links: [] },
+      { id: 'skazka-1', storyId: 'skazka', title: 'Сказка', sourceId: 's', duration: 200, moods: [], castCount: 0, links: [] },
+      { id: 'other', storyId: 'alt-id', title: 'Cu totul altceva', sourceId: 's', duration: 200, moods: [], castCount: 0, links: [] },
+      { id: 'lost-1', storyId: 'lost', title: 'Fără poveste', sourceId: 's', duration: 200, moods: [], castCount: 0, links: [] },
+    ],
+    sources: [{ id: 's', name: 'S', type: 'audio', url: 'https://example.com' }],
+    collections: [{ id: 'c', title: 'C', type: 'series', sourceId: 's', items: ['stefan-cel-mare-si-sfant-disc', 'missing', 'other', 'stefan-cel-mare-si-sfant'] }],
+  };
+  const packed = packMain(synthetic);
+  assert.deepEqual(packed.stories.map((r) => r[0]), [0, 'skazka', 'alt-id']);
+  assert.deepEqual(packed.versions.map((r) => r[0]), [0, '-disc', '-1', 'other', '-1']);
+  assert.deepEqual(packed.versions.map((r) => r[1]), [0, 0, 1, 1, 'lost']);
+  assert.deepEqual(packed.versions.map((r) => r[2]), [null, [', citește X'], null, 'Cu totul altceva', 'Fără poveste']);
+  assert.deepEqual(packed.collections[0].items, [1, 'missing', 2, -3]);
+  assert.deepEqual(unpackMain(JSON.parse(JSON.stringify(packed))), synthetic);
 });

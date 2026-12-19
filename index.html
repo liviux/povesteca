@@ -31,7 +31,7 @@
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/icon-192.png" />
     <link rel="preconnect" href="https://wsrv.nl" />
-    <link rel="preconnect" href="https://i.ytimg.com" crossorigin />
+    <link rel="preconnect" href="https://i.ytimg.com" />
     <script>
       (function () {
         var p = {};
@@ -69,19 +69,20 @@
         var f = window.__PRELOAD_FONTS__;
         if (f) {
           [f.nunito, f.nunitoExt, f.baloo, f.balooExt].forEach(function (href) {
-            if (href) document.head.append(Object.assign(document.createElement('link'), { rel: 'preload', as: 'font', type: 'font/woff2', crossorigin: '', href: href }));
+            if (href) document.head.append(Object.assign(document.createElement('link'), { rel: 'preload', as: 'font', type: 'font/woff2', crossOrigin: '', href: href }));
           });
         }
-        // Start main catalog & ratings fetches immediately in parallel with JS download;
-        // Explore preloads common/browse/lang and direct Story pages preload their 32-way shard.
+        // Start main catalog & ratings fetches immediately in parallel with JS download.
+        // Explore preloads common/browse/lang only when it opens on a search or a credits filter, and at low
+        // priority so the main catalog comes first; direct Story pages preload their 32-way shard.
         var u = window.__CATALOG_URLS__;
         if (u && u.main) window.__MAIN_FETCH__ = fetch(u.main);
         window.__RATINGS_FETCH__ = fetch('/api/ratings');
         var lang = p.lang === 'en' ? 'en' : 'ro';
         var path = location.pathname;
-        if (/^\/explorare(\/|$)/.test(path) && u) {
+        if (/^\/explorare(\/|$)/.test(path) && /[?&](q|char|person|theme)=./.test(location.search) && u) {
           [u.common, u.browse, u[lang]].forEach(function (href) {
-            if (href) document.head.append(Object.assign(document.createElement('link'), { rel: 'preload', as: 'fetch', crossorigin: '', href: href }));
+            if (href) document.head.append(Object.assign(document.createElement('link'), { rel: 'preload', as: 'fetch', crossOrigin: '', fetchPriority: 'low', href: href }));
           });
         } else if (/^\/poveste\//.test(path) && u && u.shardBase) {
           var sid = '';
@@ -90,7 +91,7 @@
             var h = 2166136261;
             for (var i = 0; i < sid.length; i++) { h ^= sid.charCodeAt(i); h = Math.imul(h, 16777619); }
             var shardHref = u.shardBase + lang + '-' + ((h >>> 0) % 32) + '.json';
-            document.head.append(Object.assign(document.createElement('link'), { rel: 'preload', as: 'fetch', crossorigin: '', href: shardHref }));
+            document.head.append(Object.assign(document.createElement('link'), { rel: 'preload', as: 'fetch', crossOrigin: '', href: shardHref }));
           }
         }
       })();

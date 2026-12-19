@@ -71,7 +71,7 @@ function Combo({ id, legend, value, items, onPick }) {
   const field = useRef();
   const ul = useRef();
   const open = q != null;
-  const indexed = useMemo(() => items.map(([v, txt, n]) => [v, txt, n, normWords(txt)]), [items]);
+  const indexed = useMemo(() => (open ? items.map(([v, txt, n]) => [v, txt, n, normWords(txt)]) : []), [items, open]); // only once it opens
   const cur = items.find(([v]) => v === value)?.[1] || '';
   const nq = q == null ? '' : normWords(q);
   const list = q == null ? [] : [['', t.any], ...(!nq.trim() ? indexed : indexed.filter(([, , , nw]) => nw.includes(nq)))];
