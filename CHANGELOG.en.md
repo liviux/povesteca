@@ -2,6 +2,11 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.56.1] - 2026-12-19
+
+### Fixed
+- The Sources page opens again. It had been blank since version 1.54.0.
+
 ## [1.56.0] - 2026-12-19
 
 ### Changed

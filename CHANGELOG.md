@@ -2,6 +2,11 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.56.1] - 2026-12-19
+
+### Fixed
+- Pagina Surse se deschide din nou. Din versiunea 1.54.0 rămânea goală.
+
 ## [1.56.0] - 2026-12-19
 
 ### Changed
