@@ -2,6 +2,11 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.57.1] - 2026-12-19
+
+### Changed
+- Serverul rulează acum în Frankfurt, mai aproape de voi, iar nota ascultătorilor se citește tot de acolo, așa că paginile se deschid mai repede.
+
 ## [1.57.0] - 2026-12-19
 
 ### Changed

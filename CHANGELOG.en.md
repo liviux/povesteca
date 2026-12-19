@@ -2,6 +2,11 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.57.1] - 2026-12-19
+
+### Changed
+- The server now runs in Frankfurt, closer to you, and listener ratings are read from there too, so pages open faster.
+
 ## [1.57.0] - 2026-12-19
 
 ### Changed

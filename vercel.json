@@ -1,4 +1,5 @@
 {
+  "regions": ["fra1"],
   "functions": {
     "api/page.js": {
       "includeFiles": "{dist/index.html,dist/_seo/*.json}"
