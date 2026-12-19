@@ -65,10 +65,11 @@
         apply();
         mq.addEventListener('change', apply);
         new MutationObserver(apply).observe(document.head, { childList: true });
-        // Preload latin + latin-ext base fonts in parallel
-        var f = window.__PRELOAD_FONTS__;
-        if (f) {
-          [f.nunito, f.nunitoExt, f.baloo, f.balooExt].forEach(function (href) {
+        // Preload the latin + latin-ext fonts the theme uses: Nunito for text, Baloo 2 for titles. Jeleu uses the
+        // device's own fonts, and the themes with their own title font need only Nunito.
+        var f = window.__PRELOAD_FONTS__, own = /^(abtibild|afis|caiet|galerie|hartie|ie|radio|umbre)$/.test(p.theme);
+        if (f && p.theme !== 'jeleu') {
+          [f.nunito, f.nunitoExt].concat(own ? [] : [f.baloo, f.balooExt]).forEach(function (href) {
             if (href) document.head.append(Object.assign(document.createElement('link'), { rel: 'preload', as: 'font', type: 'font/woff2', crossOrigin: '', href: href }));
           });
         }

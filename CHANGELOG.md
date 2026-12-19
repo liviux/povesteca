@@ -2,6 +2,19 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.57.0] - 2026-12-19
+
+### Changed
+- La prima deschidere, catalogul are de descărcat cu încă o cincime mai puțin: linkurile către paginile surselor vin acum odată cu detaliile poveștii.
+- Paginile de poveste și de înregistrare apar mai repede, iar „Povești asemănătoare” se aleg după ce pagina e deja pe ecran.
+- Pe pagina unei surse, „Arată mai multe” răspunde mai repede.
+- Tema Jeleu nu mai descarcă fonturi pe care nu le folosește, iar temele cu font propriu pentru titluri descarcă mai puțin.
+- Serverul răspunde mai repede la prima cerere după o pauză, iar paginile și nota ascultătorilor vin mai des din cache.
+
+### Fixed
+- Câteva adrese greșite de poveste sau de persoană dădeau o eroare de server în loc de pagina „Pagina asta nu există”.
+- O poveste împărțită în mai multe videoclipuri YouTube nu mai poate sări peste o parte.
+
 ## [1.56.1] - 2026-12-19
 
 ### Fixed

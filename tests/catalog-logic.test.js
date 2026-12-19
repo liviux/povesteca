@@ -4,7 +4,7 @@ import {
   fitsAge, fitsYoutube, fitsRecording, filterLinks, partsOf,
   applyFilters, sortVersions, similarStories, duplicateMap, score,
   buildSearchStateSync, runSearch, spanOf, savedPartPos, savedOffset,
-  SHARD_COUNT, shardOf, findActiveLinkIndex, clampLinkIndex,
+  SHARD_COUNT, shardOf, findActiveLinkIndex, clampLinkIndex, pagesOf, withoutPages, putPages, indexPeople,
 } from '../src/catalog-logic.js';
 import { label, ENUMS } from '../src/i18n.js';
 
@@ -271,4 +271,42 @@ test('sortVersions keeps the previous order in every mode, with or without title
     assert.deepEqual(ids({ storyById, randomRank }), want, String(sort));
     assert.deepEqual(ids({ storyById, randomRank, titleRank }), want, String(sort) + ' with titleRank');
   }
+});
+
+test('the links\' pages left out of the first file go back onto the same links', async () => {
+  const { readFileSync } = await import('node:fs');
+  const versions = JSON.parse(readFileSync(new URL('../catalog/versions.json', import.meta.url), 'utf8'));
+  let restored = 0;
+  for (const v of versions) {
+    const pages = pagesOf(v);
+    const back = structuredClone(withoutPages(v));
+    assert.ok(![...(back.links || []), ...(back.parts || []).flatMap((pt) => pt.links || [])].some((l) => 'page' in l));
+    if (pages) { putPages(back, pages); restored++; }
+    assert.deepEqual(back, v);
+  }
+  assert.ok(restored > 1000);
+  assert.equal(pagesOf({ links: [{ type: 'youtube', id: 'x' }] }), null);
+});
+
+test('indexPeople, shard by shard, ends where a full rebuild does, in catalog order', async () => {
+  const { readFileSync } = await import('node:fs');
+  const versions = JSON.parse(readFileSync(new URL('../catalog/versions.json', import.meta.url), 'utf8'));
+  const people = (v) => [...(v.credits?.narrator || []), ...(v.credits?.cast || []).map((x) => x.name), ...(v.credits?.director ? [v.credits.director] : [])];
+  const full = new Map();
+  for (const v of versions) for (const n of new Set(people(v))) full.set(n, [...(full.get(n) || []), v.id]);
+  const maps = { order: new Map(versions.map((v, i) => [v.id, i])), peopleByVersion: new Map(), versionsByPerson: new Map() };
+  const shards = Array.from({ length: SHARD_COUNT }, (_, k) => versions.filter((v) => shardOf(v.storyId) === k));
+  for (const k of [7, 0, 31, 3, 7, ...Array.from({ length: SHARD_COUNT }, (_, i) => SHARD_COUNT - 1 - i)]) indexPeople(shards[k], people, maps);
+  indexPeople(versions, people, maps); // the details file after the shards: nothing moves
+  const ids = (m) => Object.fromEntries([...m].map(([n, vs]) => [n, vs.map((v) => v.id)]).sort(([a], [b]) => (a < b ? -1 : 1)));
+  assert.deepEqual(ids(maps.versionsByPerson), Object.fromEntries([...full].sort(([a], [b]) => (a < b ? -1 : 1))));
+  // a credit that changes moves the recording off the old name
+  const v = versions.find((x) => x.credits?.director);
+  const old = v.credits.director;
+  const changed = { ...v, credits: { ...v.credits, director: 'Nimeni Altcineva' } };
+  maps.order.set(changed.id, maps.order.get(v.id));
+  indexPeople([v], () => [], maps);
+  indexPeople([changed], people, maps);
+  assert.ok(!(maps.versionsByPerson.get(old) || []).some((x) => x.id === v.id));
+  assert.deepEqual(maps.versionsByPerson.get('Nimeni Altcineva').map((x) => x.id), [v.id]);
 });

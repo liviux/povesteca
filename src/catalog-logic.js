@@ -28,6 +28,23 @@ export const rawLinksOf = (v, partIdx = 0) => {
   return parts[Math.max(0, Math.min(partIdx, parts.length - 1))]?.links || [];
 };
 
+// The links' "open at" pages wait for the story's details (they are a fifth of the first file): the build takes
+// them out with withoutPages, ships pagesOf in the details, and the browser puts them back with putPages
+const allLinksOf = (v) => [...(v.links || []), ...(v.parts || []).flatMap((pt) => pt.links || [])];
+export function pagesOf(v) {
+  const pages = allLinksOf(v).map((l) => l.page ?? null);
+  return pages.some(Boolean) ? pages : null;
+}
+const noPage = ({ page, ...l }) => l;
+export const withoutPages = (v) => ({
+  ...v,
+  ...(v.links && { links: v.links.map(noPage) }),
+  ...(v.parts && { parts: v.parts.map((pt) => (pt.links ? { ...pt, links: pt.links.map(noPage) } : pt)) }),
+});
+export function putPages(v, pages) {
+  allLinksOf(v).forEach((l, i) => { if (pages[i]) l.page = pages[i]; });
+}
+
 export const hasParts = (v) => Boolean(v?.parts?.length > 1);
 export const hasNonYoutubeLink = (links) => Boolean(links?.some((l) => l?.type && l.type !== 'youtube'));
 export const findActiveLinkIndex = (links, activeLink) => (activeLink ? (links || []).indexOf(activeLink) : -1);
@@ -237,6 +254,38 @@ export const ORIGINAL_MODERN = new Set([
   'yt-minireactor', 'yt-teatrul-colibri', 'cutiuta-cu-povesti', 'pippin-cel-curios',
   'radio-moldova',
 ]);
+
+// Adds the people of recordings whose credits just arrived (the details, a story's shard) without going over the
+// whole catalog again; each person's list keeps catalog order (order: recording id -> its place in the catalog)
+export function indexPeople(vs, people, { order, peopleByVersion, versionsByPerson }) {
+  const place = (list, v) => {
+    const k = order.get(v.id);
+    if (!list.length || order.get(list[list.length - 1].id) < k) return list.length; // in catalog order: at the end
+    let lo = 0, hi = list.length;
+    while (lo < hi) { const mid = (lo + hi) >> 1; if (order.get(list[mid].id) < k) lo = mid + 1; else hi = mid; }
+    return lo;
+  };
+  for (const v of vs) {
+    const old = peopleByVersion.get(v.id) || [];
+    const ps = people(v);
+    peopleByVersion.set(v.id, ps);
+    if (old.length === ps.length && old.every((n, i) => n === ps[i])) continue; // the same credits again
+    const before = new Set(old), now = new Set(ps);
+    for (const n of before) {
+      if (now.has(n)) continue;
+      const list = versionsByPerson.get(n) || [];
+      const i = list.indexOf(v);
+      if (i >= 0) list.splice(i, 1);
+      if (!list.length) versionsByPerson.delete(n);
+    }
+    for (const n of now) {
+      if (before.has(n)) continue;
+      let list = versionsByPerson.get(n);
+      if (!list) versionsByPerson.set(n, (list = []));
+      list.splice(place(list, v), 0, v);
+    }
+  }
+}
 
 export function duplicateMap(vs, peopleByVersion) {
   const creditSet = (v) => new Set((peopleByVersion.get(v.id) || []).map((n) => norm(n)).filter((n) => n.length >= 4));

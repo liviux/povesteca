@@ -12,6 +12,18 @@ import { Icon, Cover, PlayButton, FavButton, Rating, Traits, VersionCard, StoryC
 import { PAGE_SIZE, cnt, find, stats, colItems, hiddenNote, HiddenGate, ext, PersonLink, Authors, More, setMeta, preconnectOrigin } from './shared.jsx';
 
 // ---------- Story ----------
+// worked out just after the page is on screen, so opening a story doesn't wait for it (the shelf comes a frame later)
+function useSimilar(storyId, ready, deps) {
+  const [sim, setSim] = useState(null);
+  useEffect(() => {
+    if (!storyId || !ready) return;
+    let timer;
+    const frame = requestAnimationFrame(() => { timer = setTimeout(() => setSim({ storyId, list: similarStories(storyId, 8) })); });
+    return () => { cancelAnimationFrame(frame); clearTimeout(timer); };
+  }, [storyId, ready, ...deps]);
+  return sim?.storyId === storyId ? sim.list : [];
+}
+
 export function StoryPage({ id }) {
   const [details, shardRev, maxAge, hideYoutube, ratings, mainReady] = useStore((s) => [s.details, s.shardRev, s.maxAge, s.hideYoutube, s.ratings, s.mainReady]);
   const [t, lang] = useT();
@@ -28,7 +40,7 @@ export function StoryPage({ id }) {
     const l = best && linksOf(best, 0)[0];
     if (l) preconnectOrigin(l.type === 'youtube' ? 'https://www.youtube.com' : l.url);
   }, [best?.id]);
-  const similar = useMemo(() => (story && ready ? similarStories(story.id, 8) : []), [id, ready, shardRev, maxAge, hideYoutube, ratings, mainReady]);
+  const similar = useSimilar(story?.id, ready, [shardRev, maxAge, hideYoutube, ratings, mainReady]);
   if (!story) return <NotFound />;
   const every = allVersionsByStory.get(id) || [];
   const hidden = all ? 0 : hiddenCount(every);
@@ -157,7 +169,7 @@ export function VersionPage({ id }) {
     const l = curLinks0[0];
     if (l) preconnectOrigin(l.type === 'youtube' ? 'https://www.youtube.com' : l.url);
   }, [v?.id]);
-  const similar = useMemo(() => (st && ready ? similarStories(st.id, 8) : []), [st?.id, ready, shardRev, maxAge, hideYoutube, ratings, mainReady]);
+  const similar = useSimilar(st?.id, ready, [shardRev, maxAge, hideYoutube, ratings, mainReady]);
   if (!v) return <NotFound />;
   if (!all && !fits(v)) {
     const reason = !fitsAge(v) && !fitsYoutube(v) ? 'both' : !fitsYoutube(v) ? 'yt' : 'age';
@@ -470,13 +482,14 @@ export function PersonPage({ name }) {
 
 // ---------- Source & collection ----------
 export function SourcePage({ id }) {
-  useStore((s) => [s.maxAge, s.hideYoutube, s.ratings, s.mainReady]);
+  const [maxAge, hideYoutube, ratings, mainReady] = useStore((s) => [s.maxAge, s.hideYoutube, s.ratings, s.mainReady]);
   const [t, lang] = useT();
   const src = sourceById.get(id);
   const [limit, setLimit] = useState(PAGE_SIZE);
   useEffect(() => { src && setMeta({ title: src.name, description: src.description[lang] || src.description.ro, canonical: `/sursa/${src.id}` }); setLimit(PAGE_SIZE); }, [id, lang]);
+  // sorted once, not again on every "Show more"
+  const vs = useMemo(() => sortVersions(versionsBySource.get(id) || [], 'titlu'), [id, maxAge, hideYoutube, ratings, mainReady]);
   if (!src) return <NotFound />;
-  const vs = sortVersions(versionsBySource.get(id) || [], 'titlu');
   const shown = vs.slice(0, limit);
   const cols = collections.filter((c) => c.sourceId === id && colItems(c).length);
   return (

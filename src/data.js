@@ -9,7 +9,7 @@ import {
   fitsRecording, score, byRecommended as byRec, norm, compareRo,
   DURATIONS, FILTER_KEYS, applyFilters, sortVersions as sortVer,
   similarStories as findSimilar, duplicateMap as findDuplicates,
-  searchIndexer, searchInput, runSearch, shardOf, titleRanks,
+  searchIndexer, searchInput, runSearch, shardOf, titleRanks, putPages, indexPeople,
 } from './catalog-logic.js';
 
 export {
@@ -94,6 +94,10 @@ export function hydrateMain(raw) {
   for (const s of allStories) storyById.set(s.id, s);
   versionById.clear();
   for (const v of allVersions) versionById.set(v.id, v);
+  versionOrder.clear();
+  allVersions.forEach((v, i) => versionOrder.set(v.id, i));
+  peopleByVersion.clear(); // the recordings are new objects: their people are indexed again as their credits arrive
+  versionsByPerson.clear();
   sourceById.clear();
   for (const s of sources) sourceById.set(s.id, s);
   collectionById.clear();
@@ -167,11 +171,19 @@ export function loadBrowse() {
   });
 }
 
+// a recording's credits and "≈" marks; `pages` goes back onto its links, in the order the build listed them
+function mergeVersion(id, { pages, ...x }) {
+  const v = versionById.get(id);
+  if (!v) return;
+  Object.assign(v, x);
+  if (pages) putPages(v, pages);
+}
+
 function applyCommonData(d) {
   for (const [id, x] of Object.entries(d.stories || {})) Object.assign(storyById.get(id) || {}, x);
-  for (const [id, x] of Object.entries(d.versions || {})) Object.assign(versionById.get(id) || {}, x);
+  for (const [id, x] of Object.entries(d.versions || {})) mergeVersion(id, x);
   if (d.wiki) wiki = d.wiki;
-  refreshPeople();
+  refreshPeople(d.versions);
 }
 
 function applyLangData(lang, d) {
@@ -235,12 +247,12 @@ function mergeShard(d) {
     if (x.themes) s.themes = x.themes;
     if (x.summary) s.summary = { ...(s.summary || {}), ...x.summary };
   }
-  for (const [id, x] of Object.entries(d.versions || {})) Object.assign(versionById.get(id) || {}, x);
+  for (const [id, x] of Object.entries(d.versions || {})) mergeVersion(id, x);
   if (d.wiki) {
     Object.assign(wiki.stories, d.wiki.stories);
     Object.assign(wiki.people, d.wiki.people);
   }
-  refreshPeople();
+  refreshPeople(d.versions);
 }
 
 export function loadStoryShard(storyId, lang = state.lang) {
@@ -363,18 +375,11 @@ export const people = (v) => {
 };
 export const peopleByVersion = new Map();
 export const versionsByPerson = new Map();
-export function refreshPeople() {
-  versionsByPerson.clear();
-  for (const v of allVersions) {
-    const ps = people(v);
-    peopleByVersion.set(v.id, ps);
-    for (const name of new Set(ps)) {
-      let b = versionsByPerson.get(name);
-      if (!b) versionsByPerson.set(name, (b = []));
-      b.push(v);
-    }
-  }
-}
+const versionOrder = new Map();
+const refreshPeople = (versionsData = {}) => indexPeople(
+  Object.keys(versionsData).map((id) => versionById.get(id)).filter(Boolean), people,
+  { order: versionOrder, peopleByVersion, versionsByPerson },
+);
 
 export function bestVersion(storyId, ratings = {}, all = false) {
   const vs = (all ? allVersionsByStory : versionsByStory).get(storyId) || [];

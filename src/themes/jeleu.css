@@ -40,8 +40,8 @@
 @media (max-width: 899px) {
   [data-theme='jeleu'] { --tab-h: calc(62px + env(safe-area-inset-bottom)); }
   [data-theme='jeleu'] body { padding-bottom: var(--tab-h); }
-  [data-theme='jeleu'] body:has(.dock.open) { padding-bottom: calc(var(--dock-h) + var(--tab-h)); }
-  [data-theme='jeleu'] body:has(.dock.has-video) { padding-bottom: calc(var(--dock-h) + var(--tab-h) + 212px); }
+  [data-theme='jeleu'] body.dock-open { padding-bottom: calc(var(--dock-h) + var(--tab-h)); }
+  [data-theme='jeleu'] body.dock-video { padding-bottom: calc(var(--dock-h) + var(--tab-h) + 212px); }
   [data-theme='jeleu'] .wordmark { display: block; }
   [data-theme='jeleu'] .head-inner { justify-content: flex-start; padding-block: 10px 4px; }
   [data-theme='jeleu'] .head-nav { position: fixed; z-index: 21; left: 0; right: 0; bottom: 0; gap: 0; padding: 3px 4px calc(3px + env(safe-area-inset-bottom)); background: var(--material); -webkit-backdrop-filter: saturate(1.8) blur(18px); backdrop-filter: saturate(1.8) blur(18px); border-top: 1px solid var(--line); }

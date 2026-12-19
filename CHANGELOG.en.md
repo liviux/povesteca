@@ -2,6 +2,19 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.57.0] - 2026-12-19
+
+### Changed
+- On first open, the catalog has another fifth less to download: the links to the sources' pages now come with the story's details.
+- Story and recording pages show up sooner, and “Similar stories” are picked once the page is already on screen.
+- On a source page, “Show more” responds faster.
+- The Jelly theme no longer downloads fonts it doesn't use, and themes with their own title font download less.
+- The server answers the first request after a quiet spell faster, and pages and listener ratings come from the cache more often.
+
+### Fixed
+- A few wrong story or person addresses gave a server error instead of the “This page doesn't exist” page.
+- A story split into several YouTube videos can no longer skip a part.
+
 ## [1.56.1] - 2026-12-19
 
 ### Fixed

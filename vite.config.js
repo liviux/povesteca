@@ -6,14 +6,14 @@ import { defineConfig } from 'vite';
 import preact from '@preact/preset-vite';
 import { label } from './src/i18n.js';
 import { packMain } from './src/catalog-codec.js';
-import { SHARD_COUNT, shardOf } from './src/catalog-logic.js';
+import { SHARD_COUNT, shardOf, pagesOf, withoutPages } from './src/catalog-logic.js';
 
 // The catalog ships apart from the code, as plain JSON that downloads alongside it and stays in the browser's
 // cache (parsing it still takes the main thread, so the first file is kept small). The first file has what
 // lists, cards, filters and the player need; the long texts, credits and photos come in separate files, so
 // new stories don't resend the code and an app update doesn't resend the catalog:
 //  - main: stories and recordings without summaries, credits, characters or themes.
-//  - common: the credits, characters, themes, "≈" marks and people/photos, shared by both languages.
+//  - common: the credits, characters, themes, "≈" marks, the links' pages and people/photos, shared by both languages.
 //  - browse: the sorted filter lists, needed only by Explore.
 //  - ro/en: the summaries, only for the language being read.
 // catalog/*.json stays the one source; this plugin splits it for the browser.
@@ -43,6 +43,7 @@ const hash = (s) => createHash('sha256').update(s).digest('hex').slice(0, 8);
 const pick = (x, keys, keep) => Object.fromEntries(Object.entries(x).filter(([k]) => keys.includes(k) === keep));
 const authorsOf = (s) => [].concat(s.author || []);
 const splitNames = (x) => (x ? x.split(/; |, | si | și /).filter(Boolean) : []);
+const withPages = (v, x) => { const pages = pagesOf(v); return pages ? { ...x, pages } : x; };
 const peopleOf = (v) => {
   const c = v.credits || {};
   return [...(c.narrator || []), ...(c.cast || []).map((x) => x.name), ...[c.director, c.adaptation, c.music, c.songs, c.soundDesign].flatMap(splitNames)];
@@ -56,7 +57,7 @@ function buildData() {
   const c = readCatalog();
   const main = {
     stories: c.stories.map((x) => pick(x, REMOVE.stories, false)),
-    versions: c.versions.map((x) => ({ ...pick(x, REMOVE.versions, false), castCount: x.credits?.cast?.length || 0 })),
+    versions: c.versions.map((x) => ({ ...withoutPages(pick(x, REMOVE.versions, false)), castCount: x.credits?.cast?.length || 0 })),
     sources: c.sources,
     collections: c.collections,
   };
@@ -82,7 +83,7 @@ function buildData() {
   };
   const common = {
     stories: Object.fromEntries(c.stories.map((s) => [s.id, pick(s, COMMON.stories, true)]).filter(([, x]) => Object.keys(x).length)),
-    versions: Object.fromEntries(c.versions.map((v) => [v.id, pick(v, COMMON.versions, true)]).filter(([, x]) => Object.keys(x).length)),
+    versions: Object.fromEntries(c.versions.map((v) => [v.id, withPages(v, pick(v, COMMON.versions, true))]).filter(([, x]) => Object.keys(x).length)),
     wiki: c.wiki,
   };
   const lang = (l) => ({
@@ -103,7 +104,7 @@ function buildData() {
     }
     for (const v of c.versions) {
       const k = shardOf(v.storyId);
-      const pv = pick(v, COMMON.versions, true);
+      const pv = withPages(v, pick(v, COMMON.versions, true));
       if (Object.keys(pv).length) arr[k].versions[v.id] = pv;
       for (const n of peopleOf(v)) peopleSeen[k].add(n);
     }

@@ -31,6 +31,24 @@ const safeDecode = (s) => {
   try { return decodeURIComponent(s); } catch { return s; }
 };
 
+// The SEO index ships as 32 shards keyed by id, so a cold start parses one to three of them instead of all 2.6 MB.
+// Same FNV-1a as shardOf in src/catalog-logic.js, which this function doesn't import: its Intl setup costs ~9 ms.
+export const SEO_SHARDS = 32;
+export function seoShard(id) {
+  const s = String(id);
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);
+  return (h >>> 0) % SEO_SHARDS;
+}
+// Used by scripts/seo-index.js: { kind: { id: row } } becomes SEO_SHARDS objects of the same shape
+export function splitSeo(index) {
+  const shards = Array.from({ length: SEO_SHARDS }, () => ({}));
+  for (const [kind, rows] of Object.entries(index)) {
+    for (const [id, row] of Object.entries(rows)) (shards[seoShard(id)][kind] ||= {})[id] = row;
+  }
+  return shards;
+}
+
 function buildHead({ title, description, canonical, image, imageSize, ogType = 'website', noindex = false, ld }) {
   const fullTitle = title ? `${title} · Povesteca` : 'Povesteca · povești audio pentru copii';
   const desc = (description || DEFAULT_DESC).slice(0, 200);
@@ -67,7 +85,7 @@ export function renderPage(rawPath, template, seo) {
   let noscriptText = 'Povesteca are nevoie de JavaScript ca să redea poveștile.';
 
   if (seg.length === 0) {
-    const [stN, vN, srcN] = seo?.stats || [0, 0, 0];
+    const [stN, vN, srcN] = seo('stats', '') || [0, 0, 0];
     meta = {
       title: null,
       description: `${DEFAULT_DESC} ${stN} de povești și ${vN} înregistrări din ${srcN} de surse gratuite.`,
@@ -120,9 +138,9 @@ export function renderPage(rawPath, template, seo) {
       imageSize: [512, 512],
       noindex: true,
     };
-  } else if (seg[0] === 'poveste' && seg[1] && seo?.stories?.[seg[1]]) {
+  } else if (seg[0] === 'poveste' && seg[1] && seo('stories', seg[1])) {
     const id = seg[1];
-    const [stTitle, authors, , year, summary, cover] = seo.stories[id];
+    const [stTitle, authors, , year, summary, cover] = seo('stories', id);
     const authorStr = (authors || []).join(', ');
     const canonical = `${BASE}/poveste/${encodeURIComponent(id)}`;
     const desc = summary || `${stTitle} de ${authorStr} — poveste audio în limba română pe Povesteca.`;
@@ -146,12 +164,12 @@ export function renderPage(rawPath, template, seo) {
       },
     };
     noscriptText = `${stTitle}${authorStr ? ` de ${authorStr}` : ''}. ${summary || ''} (Povesteca are nevoie de JavaScript ca să redea poveștile.)`.trim();
-  } else if (seg[0] === 'inregistrare' && seg[1] && seo?.versions?.[seg[1]]) {
+  } else if (seg[0] === 'inregistrare' && seg[1] && seo('versions', seg[1])) {
     const id = seg[1];
-    const [storyId, vTitle, srcId, dur, kind, , vCover] = seo.versions[id];
-    const st = seo.stories?.[storyId];
+    const [storyId, vTitle, srcId, dur, kind, , vCover] = seo('versions', id);
+    const st = seo('stories', storyId);
     const [stTitle, authors, , , summary, stCover] = st || ['', [], null, null, '', null];
-    const srcName = seo.sources?.[srcId]?.[0];
+    const srcName = seo('sources', srcId)?.[0];
     const canonical = `${BASE}/inregistrare/${encodeURIComponent(id)}`;
     const cover = vCover || stCover;
     const prefix = [KIND_RO[kind], dur ? fmtDur(dur) : null, srcName].filter(Boolean).join(' · ');
@@ -179,7 +197,7 @@ export function renderPage(rawPath, template, seo) {
     noscriptText = `${stTitle} (${vTitle}) · ${prefix}. ${summary || ''} (Povesteca are nevoie de JavaScript ca să redea poveștile.)`.trim();
   } else if ((seg[0] === 'persoana' || seg[0] === 'autor') && seg[1]) {
     const name = seg.slice(1).join('/');
-    const p = seo?.people?.[name];
+    const p = seo('people', name);
     if (p) {
       const [sCount, vCount, photo, wiki, gr] = p;
       const canonical = `${BASE}/persoana/${encodeURIComponent(name)}`;
@@ -204,9 +222,9 @@ export function renderPage(rawPath, template, seo) {
       };
       noscriptText = `${desc} (Povesteca are nevoie de JavaScript ca să redea poveștile.)`;
     }
-  } else if (seg[0] === 'sursa' && seg[1] && seo?.sources?.[seg[1]]) {
+  } else if (seg[0] === 'sursa' && seg[1] && seo('sources', seg[1])) {
     const id = seg[1];
-    const [name, descRo] = seo.sources[id];
+    const [name, descRo] = seo('sources', id);
     const canonical = `${BASE}/sursa/${encodeURIComponent(id)}`;
     meta = {
       title: name,
@@ -222,9 +240,9 @@ export function renderPage(rawPath, template, seo) {
         url: canonical,
       },
     };
-  } else if (seg[0] === 'colectie' && seg[1] && seo?.collections?.[seg[1]]) {
+  } else if (seg[0] === 'colectie' && seg[1] && seo('collections', seg[1])) {
     const id = seg[1];
-    const [cTitle, descRo] = seo.collections[id];
+    const [cTitle, descRo] = seo('collections', id);
     const canonical = `${BASE}/colectie/${encodeURIComponent(id)}`;
     meta = {
       title: cTitle,
@@ -264,15 +282,19 @@ export function renderPage(rawPath, template, seo) {
 }
 
 let cachedTemplate = null;
-let cachedSeo = null;
+const shards = [];
+// seo('stories', id) and the like: each shard is read from disk the first time a route needs it
+const seoFromDisk = (kind, id) => {
+  const n = seoShard(id);
+  const rows = (shards[n] ||= JSON.parse(readFileSync(join(process.cwd(), 'dist', '_seo', `${n}.json`), 'utf8')))[kind];
+  // own keys only: /poveste/constructor used to find Object.prototype.constructor and crash with a 500
+  return rows && Object.hasOwn(rows, id) ? rows[id] : undefined;
+};
 function loadAssets() {
   if (!cachedTemplate) {
     cachedTemplate = readFileSync(join(process.cwd(), 'dist', 'index.html'), 'utf8');
   }
-  if (!cachedSeo) {
-    cachedSeo = JSON.parse(readFileSync(join(process.cwd(), 'dist', '_seo.json'), 'utf8'));
-  }
-  return { template: cachedTemplate, seo: cachedSeo };
+  return { template: cachedTemplate, seo: seoFromDisk };
 }
 
 export function createHandler(load = loadAssets) {
@@ -283,11 +305,12 @@ export function createHandler(load = loadAssets) {
     const { status, html } = renderPage(targetPath, template, seo);
     res.statusCode = status;
     res.setHeader('content-type', 'text/html; charset=utf-8');
+    // Pages only change with a deploy, and each deploy has its own CDN cache key; Vercel drops s-maxage and swr for browsers
     res.setHeader(
       'cache-control',
       status === 200
-        ? 'public, max-age=0, s-maxage=3600, stale-while-revalidate=86400'
-        : 'no-store',
+        ? 'public, max-age=0, s-maxage=86400, stale-while-revalidate=604800'
+        : 'public, max-age=0, s-maxage=3600',
     );
     res.end(html);
   };

@@ -99,7 +99,8 @@ test('data.js handles load errors, retries, hydration, Settings toggles, details
     assert.equal(store.state.mainError, true);
 
     // Retry loadMain succeeds via __MAIN_FETCH__ and hydrates packed main
-    const packedMain = packMain(sampleRaw);
+    // the build leaves the links' pages out of the first file; they come back with the story's details
+    const packedMain = packMain({ ...sampleRaw, versions: sampleRaw.versions.map((v) => (v.id === 'v1' ? { ...v, links: v.links.map(({ page, ...l }) => l) } : v)) });
     const s1ShardUrl = `/mock/shard/ro-${shardOf('s1')}.json`;
     globalThis.__CATALOG_URLS__.shardBase = '/mock/shard/';
     globalThis.fetch = async (url) => {
@@ -113,7 +114,7 @@ test('data.js handles load errors, retries, hydration, Settings toggles, details
           ok: true,
           json: async () => ({
             stories: { s1: { characters: ['Capra'], themes: ['animale'], summary: { ro: 'O capră pleacă.' } } },
-            versions: { v1: commonFixture.versions.v1 },
+            versions: { v1: { ...commonFixture.versions.v1, pages: ['https://eteatru.ro/spectacole/capra', null] } },
             wiki: { stories: commonFixture.wiki.stories, people: commonFixture.wiki.people },
           }),
         };
@@ -138,8 +139,12 @@ test('data.js handles load errors, retries, hydration, Settings toggles, details
     globalThis.fetch = async () => ({ ok: false, status: 503 });
     await assert.rejects(() => data.loadStoryShard('s1', 'ro'));
     globalThis.fetch = origFetchSaved;
+    assert.equal(data.versionById.get('v1').links[0].page, undefined);
     await data.loadStoryShard('s1', 'ro');
     assert.ok(store.state.shardRev >= 1);
+    assert.equal(data.versionById.get('v1').links[0].page, 'https://eteatru.ro/spectacole/capra');
+    assert.equal(data.versionById.get('v1').links[1].page, undefined);
+    assert.equal(data.versionById.get('v1').pages, undefined);
     assert.ok(data.versionsByPerson.get('Ion Vova')?.some((v) => v.id === 'v1'));
     await data.loadStoryShard('s1', 'ro'); // cached shard fast path
     await data.loadCollectionShards('missing-col', 'ro');

@@ -73,7 +73,8 @@ export default async function handler(req, res) {
       const [sum, count] = (await redis([['HGETALL', 'rsum'], ['HGETALL', 'rcount']])).map(pairs);
       const out = {};
       for (const id in count) out[id] = [sum[id] || 0, count[id]];
-      return send(res, 200, out, 'public, max-age=30, s-maxage=30, stale-while-revalidate=300');
+      // Vercel keeps swr for its CDN and sends browsers max-age=30; a stale copy answers fast while a fresh one is fetched
+      return send(res, 200, out, 'public, max-age=30, s-maxage=30, stale-while-revalidate=86400');
     }
     if (req.method !== 'POST') return send(res, 405, { error: 'method' });
     const { id, stars } = await body(req);

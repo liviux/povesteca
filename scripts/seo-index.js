@@ -1,7 +1,8 @@
-// Writes dist/_seo.json after the build so api/page.js can inject per-route OG meta & JSON-LD.
+// Writes dist/_seo/<shard>.json after the build so api/page.js can inject per-route OG meta & JSON-LD.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { authorsOf, rawLinksOf, splitNames } from '../src/catalog-logic.js';
+import { SEO_SHARDS, splitSeo } from '../api/page.js';
 
 const load = (n) => JSON.parse(readFileSync(new URL(`../catalog/${n}.json`, import.meta.url), 'utf8'));
 const [stories, versions, sources, collections, wiki] = ['stories', 'versions', 'sources', 'collections', 'wiki'].map(load);
@@ -103,7 +104,7 @@ for (const n of allPeopleNames) {
 }
 
 const seo = {
-  stats: [stories.length, versions.length, sources.length],
+  stats: { '': [stories.length, versions.length, sources.length] }, // one row, keyed '' so it shards like the rest
   stories: storyMap,
   versions: versionMap,
   sources: sourceMap,
@@ -111,7 +112,11 @@ const seo = {
   people: peopleMap,
 };
 
-mkdirSync(fileURLToPath(new URL('../dist', import.meta.url)), { recursive: true });
-const out = JSON.stringify(seo);
-writeFileSync(fileURLToPath(new URL('../dist/_seo.json', import.meta.url)), out);
-console.log(`seo-index: ${(out.length / 1024).toFixed(1)} KB (${stories.length} stories, ${versions.length} versions, ${allPeopleNames.size} people)`);
+mkdirSync(fileURLToPath(new URL('../dist/_seo', import.meta.url)), { recursive: true });
+let size = 0;
+splitSeo(seo).forEach((shard, n) => {
+  const out = JSON.stringify(shard);
+  size += out.length;
+  writeFileSync(fileURLToPath(new URL(`../dist/_seo/${n}.json`, import.meta.url)), out);
+});
+console.log(`seo-index: ${(size / 1024).toFixed(1)} KB in ${SEO_SHARDS} shards (${stories.length} stories, ${versions.length} versions, ${allPeopleNames.size} people)`);

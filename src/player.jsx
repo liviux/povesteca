@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { versionById, storyById, sourceById, cover, audioUrl, linkUrl, linkLabel, versions, shuffle, partsOf, linksOf, hasParts, hasNonYoutubeLink } from './data.js';
+import { versionById, storyById, sourceById, cover, audioUrl, linkUrl, linkLabel, versions, shuffle, partsOf, linksOf, hasParts, hasNonYoutubeLink, loadStoryShard } from './data.js';
 import { spanOf as rawSpanOf, spanEnd as rawSpanEnd, savedPartPos as rawSavedPartPos, savedOffset as rawSavedOffset, findActiveLinkIndex, clampLinkIndex } from './catalog-logic.js';
 import { fmtDur, fmtTime } from './i18n.js';
 import { state, set, setPlayer, useStore, useT, addHistory, navigate } from './store.js';
@@ -17,6 +17,8 @@ let audio, hls, yt, ytHost, ytApi, poll, sleepTimer, lastSave = 0;
 let audioActive = false, pendingSeek = null, loadSeq = 0, activeLink = null;
 let lastVol = state.volume > 0 ? state.volume : 100;
 let ytReady = false, prevYtMuted = null, prevYtVol = null, ytStart = 0, ytCheckedStart = true;
+// the next part's video is loading in the same player: the old video's end and time must not finish that part too
+let ytSwitching = false;
 
 // time changes every second; keep it out of the main store so pages don't re-render
 const clock = { time: 0, duration: 0 };
@@ -171,6 +173,7 @@ export function play(id, from, linkIdx = 0, partIdx = null) {
   const { start: s0, end: e0 } = spanOf(v, idx, pIdx);
   const lim = e0 || (s0 + (ps[pIdx]?.duration || v.duration));
   setPlayer({ id, status: 'loading', part: pIdx, link: idx, error: null });
+  loadStoryShard(v.storyId).catch(() => {}); // the "open at" page of the link comes with the story's details
   clock.duration = lim;
   tick(start, lim);
   addHistory(id);
@@ -396,6 +399,7 @@ async function startYouTube(v, l, at) {
           if (seq !== loadSeq) return;
           const S = window.YT.PlayerState;
           if (e.data === S.PLAYING) {
+            ytSwitching = false;
             if (!ytCheckedStart) {
               ytCheckedStart = true;
               if ((e.target.getCurrentTime?.() || 0) < ytStart - 5) e.target.seekTo(ytStart, true);
@@ -404,7 +408,7 @@ async function startYouTube(v, l, at) {
           }
           if (e.data === S.PAUSED) { setPlayer({ status: 'paused' }); savePos(); }
           if (e.data === S.BUFFERING) setPlayer({ status: 'loading' });
-          if (e.data === S.ENDED) finish();
+          if (e.data === S.ENDED && !ytSwitching) finish();
         },
         onError: () => seq === loadSeq && nextLink(),
       },
@@ -414,7 +418,7 @@ async function startYouTube(v, l, at) {
   }
   clearInterval(poll);
   poll = setInterval(() => {
-    if (!yt?.getCurrentTime) return;
+    if (!yt?.getCurrentTime || ytSwitching) return;
     const t = yt.getCurrentTime();
     const st = yt.getPlayerState?.();
     if (state.player.status === 'loading' && st === window.YT.PlayerState.ENDED) return;
@@ -481,6 +485,7 @@ function finish() {
         tick(s0, lim);
         set({ pos: { ...state.pos, [id]: { p: nextPart, t: spanOf(v, 0, nextPart).start } } });
         mediaSession(v, nextPart);
+        ytSwitching = true;
         yt.loadVideoById({ videoId: nextLinkObj.id, startSeconds: Math.floor(s0), ...(e0 ? { endSeconds: e0 } : {}) });
         return;
       } catch {}
@@ -494,6 +499,7 @@ function finish() {
 }
 function stopEngines() {
   loadSeq++;
+  ytSwitching = false;
   audioActive = false;
   activeLink = null;
   pendingSeek = null;
@@ -762,7 +768,7 @@ function CastButton({ v, p, link, linkIdx, night = false }) {
 }
 
 export function Dock() {
-  const [p, hideYoutube] = useStore((s) => [s.player, s.hideYoutube, s.mainReady]);
+  const [p, hideYoutube] = useStore((s) => [s.player, s.hideYoutube, s.mainReady, s.shardRev, s.commonReady]);
   const [t] = useT();
   const dockRef = useRef();
   const v = versionById.get(p.id);

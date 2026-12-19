@@ -1,6 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { renderPage, createHandler } from '../api/page.js';
+import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import pageHandler, { renderPage, createHandler, seoShard, splitSeo, SEO_SHARDS } from '../api/page.js';
 
 function mockRes() {
   return {
@@ -152,6 +155,7 @@ test('api/ratings Redis REST pipeline mode handles success and upstream errors s
     await redisHandler({ method: 'GET', headers: {} }, res);
     assert.equal(res.statusCode, 200);
     assert.deepEqual(JSON.parse(res.body), { v1: [9, 2], 'v-only-count': [0, 1] });
+    assert.equal(res.headers['cache-control'], 'public, max-age=30, s-maxage=30, stale-while-revalidate=86400');
 
     // POST via single atomic Redis EVAL pipeline
     const seenCmds = [];
@@ -165,6 +169,7 @@ test('api/ratings Redis REST pipeline mode handles success and upstream errors s
     await redisHandler({ method: 'POST', body: { id: 'v1', stars: 5 }, headers: { 'x-forwarded-for': '9.8.7.6' } }, res);
     assert.equal(res.statusCode, 200);
     assert.deepEqual(JSON.parse(res.body), { rating: [14, 3] });
+    assert.equal(res.headers['cache-control'], 'no-store'); // the voter's fresh total is never cached
     assert.equal(seenCmds.length, 1);
     assert.equal(seenCmds[0][0][0], 'EVAL');
 
@@ -217,7 +222,7 @@ const TEMPLATE = `<!doctype html><html lang="ro"><head>
 </head><body><div id="app"></div><noscript>Default</noscript></body></html>`;
 
 const SEO = {
-  stats: [3707, 4406, 44],
+  stats: { '': [3707, 4406, 44] },
   stories: {
     'capra-iezi': ['Capra cu <trei> "iezi"', ['Ion Creangă'], 'basm', 1875, 'O capră pleacă în pădure.', 'https://img.example/capra.jpg', 2],
     'fara-coperta': ['Fără copertă', [], 'poveste', null, '', null, 1],
@@ -239,24 +244,26 @@ const SEO = {
     'Actor Fără Poză': [0, 4, null, null, null],
   },
 };
+const seo = (kind, id) => SEO[kind]?.[id];
 
 test('api/page renderPage generates dynamic OG, canonical, JSON-LD, noindex and 404 across all routes', () => {
   // Home
-  const home = renderPage('/', TEMPLATE, SEO);
+  const home = renderPage('/', TEMPLATE, seo);
   assert.equal(home.status, 200);
   assert.match(home.html, /<title>Povesteca · povești audio pentru copii<\/title>/);
+  assert.match(home.html, /3707 de povești și 4406 înregistrări din 44 de surse/);
   const homeLd = JSON.parse(home.html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1]);
   assert.equal(homeLd['@type'], 'WebSite');
 
   // Static pages
   for (const path of ['/explorare', '/surse', '/despre']) {
-    const r = renderPage(path + '?q=test#hash', TEMPLATE, SEO);
+    const r = renderPage(path + '?q=test#hash', TEMPLATE, seo);
     assert.equal(r.status, 200);
     assert.ok(!r.html.includes('noindex'));
   }
 
   // Story with cover + HTML escaping + year + summary
-  const st = renderPage('/poveste/capra-iezi', TEMPLATE, SEO);
+  const st = renderPage('/poveste/capra-iezi', TEMPLATE, seo);
   assert.equal(st.status, 200);
   assert.match(st.html, /<title>Capra cu &lt;trei&gt; &quot;iezi&quot; · Povesteca<\/title>/);
   assert.match(st.html, /<link rel="canonical" href="https:\/\/povesteca\.top\/poveste\/capra-iezi" \/>/);
@@ -266,12 +273,12 @@ test('api/page renderPage generates dynamic OG, canonical, JSON-LD, noindex and 
   assert.equal(stLd.datePublished, '1875');
 
   // Story without cover/summary/year
-  const st2 = renderPage('poveste/fara-coperta', TEMPLATE, SEO);
+  const st2 = renderPage('poveste/fara-coperta', TEMPLATE, seo);
   assert.equal(st2.status, 200);
   assert.match(st2.html, /icon-512\.png/);
 
   // Version falls back to story cover and builds AudioObject JSON-LD
-  const ver = renderPage('/inregistrare/capra-disc', TEMPLATE, SEO);
+  const ver = renderPage('/inregistrare/capra-disc', TEMPLATE, seo);
   assert.equal(ver.status, 200);
   assert.match(ver.html, /<meta property="og:image" content="https:\/\/img\.example\/capra\.jpg" \/>/);
   const verLd = JSON.parse(ver.html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1]);
@@ -280,61 +287,98 @@ test('api/page renderPage generates dynamic OG, canonical, JSON-LD, noindex and 
   assert.equal(verLd.alternateName, 'Capra cu trei iezi (1965)');
 
   // Long version >= 60 min where vTitle === stTitle omits alternateName
-  const verLong = renderPage('/inregistrare/long-rec', TEMPLATE, SEO);
+  const verLong = renderPage('/inregistrare/long-rec', TEMPLATE, seo);
   assert.equal(verLong.status, 200);
   const longLd = JSON.parse(verLong.html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1]);
   assert.equal(longLd.alternateName, undefined);
   assert.match(verLong.html, /1 h 10 min/);
 
   // /autor/:name canonicalizes to /persoana/:name
-  const person = renderPage('/autor/Ion%20Creang%C4%83', TEMPLATE, SEO);
+  const person = renderPage('/autor/Ion%20Creang%C4%83', TEMPLATE, seo);
   assert.equal(person.status, 200);
   assert.match(person.html, /<link rel="canonical" href="https:\/\/povesteca\.top\/persoana\/Ion%20Creang%C4%83" \/>/);
   assert.match(person.html, /<meta property="og:image" content="https:\/\/upload\.wikimedia\.org\/creanga\.jpg" \/>/);
 
   // Person with recordings only and no photo
-  const actor = renderPage('/persoana/Actor%20F%C4%83r%C4%83%20Poz%C4%83', TEMPLATE, SEO);
+  const actor = renderPage('/persoana/Actor%20F%C4%83r%C4%83%20Poz%C4%83', TEMPLATE, seo);
   assert.equal(actor.status, 200);
   assert.match(actor.html, /4 înregistrări/);
 
   // Sources & Collections (with and without description)
-  assert.equal(renderPage('/sursa/src1', TEMPLATE, SEO).status, 200);
-  assert.equal(renderPage('/sursa/src2', TEMPLATE, SEO).status, 200);
-  assert.equal(renderPage('/colectie/col1', TEMPLATE, SEO).status, 200);
-  assert.equal(renderPage('/colectie/col2', TEMPLATE, SEO).status, 200);
+  assert.equal(renderPage('/sursa/src1', TEMPLATE, seo).status, 200);
+  assert.equal(renderPage('/sursa/src2', TEMPLATE, seo).status, 200);
+  assert.equal(renderPage('/colectie/col1', TEMPLATE, seo).status, 200);
+  assert.equal(renderPage('/colectie/col2', TEMPLATE, seo).status, 200);
 
   // /ale-mele gets noindex
-  const mine = renderPage('/ale-mele', TEMPLATE, SEO);
+  const mine = renderPage('/ale-mele', TEMPLATE, seo);
   assert.equal(mine.status, 200);
   assert.match(mine.html, /<meta name="robots" content="noindex" \/>/);
 
   // Unknown route & malformed percent encoding return 404 + noindex
-  const missing = renderPage('/nu-exista/%E0%A4%A', TEMPLATE, SEO);
+  const missing = renderPage('/nu-exista/%E0%A4%A', TEMPLATE, seo);
   assert.equal(missing.status, 404);
   assert.match(missing.html, /<meta name="robots" content="noindex" \/>/);
 
   // Template fallback without SEO comments still works
-  const fallback = renderPage('/despre', '<title>X</title><noscript>Y</noscript>', SEO);
+  const fallback = renderPage('/despre', '<title>X</title><noscript>Y</noscript>', seo);
   assert.equal(fallback.status, 200);
   assert.match(fallback.html, /<title>Despre proiect · Povesteca<\/title>/);
 });
 
 test('api/page createHandler sets HTTP status, headers, and routes from query or URL', () => {
-  const handler = createHandler(() => ({ template: TEMPLATE, seo: SEO }));
+  const handler = createHandler(() => ({ template: TEMPLATE, seo }));
 
   let res = mockRes();
   handler({ url: '/api/page?path=/poveste/capra-iezi', query: { path: '/poveste/capra-iezi' } }, res);
   assert.equal(res.statusCode, 200);
   assert.equal(res.headers['content-type'], 'text/html; charset=utf-8');
-  assert.match(res.headers['cache-control'], /s-maxage=3600/);
+  assert.equal(res.headers['cache-control'], 'public, max-age=0, s-maxage=86400, stale-while-revalidate=604800');
 
   res = mockRes();
   handler({ url: '/api/page?path=/missing-route' }, res);
   assert.equal(res.statusCode, 404);
-  assert.equal(res.headers['cache-control'], 'no-store');
+  assert.equal(res.headers['cache-control'], 'public, max-age=0, s-maxage=3600');
 
   res = mockRes();
   handler({ url: '/surse' }, res);
   assert.equal(res.statusCode, 200);
   assert.match(res.body, /<title>Surse · Povesteca<\/title>/);
+});
+
+test('api/page splits the SEO index into shards and reads only the ones a route needs', () => {
+  const shards = splitSeo(SEO);
+  assert.equal(shards.length, SEO_SHARDS);
+  const merged = {};
+  for (const sh of shards) for (const [kind, rows] of Object.entries(sh)) Object.assign((merged[kind] ||= {}), rows);
+  assert.deepEqual(merged, SEO);
+  for (const [kind, rows] of Object.entries(SEO)) for (const id in rows) assert.equal(shards[seoShard(id)][kind][id], rows[id]);
+
+  const dir = mkdtempSync(join(tmpdir(), 'povesteca-seo-'));
+  const cwd = process.cwd();
+  try {
+    mkdirSync(join(dir, 'dist', '_seo'), { recursive: true });
+    writeFileSync(join(dir, 'dist', 'index.html'), TEMPLATE);
+    // only the shards these routes need exist, so reading any other one would throw
+    const needed = new Set(['', 'capra-disc', 'capra-iezi', 'src1', 'Ion Creangă', 'col1', 'constructor', '__proto__'].map(seoShard));
+    assert.ok(needed.size < SEO_SHARDS);
+    for (const n of needed) writeFileSync(join(dir, 'dist', '_seo', `${n}.json`), JSON.stringify(shards[n]));
+    process.chdir(dir);
+    for (const path of ['/', '/inregistrare/capra-disc', '/autor/Ion%20Creang%C4%83', '/colectie/col1', '/despre', '/nu-exista']) {
+      const res = mockRes();
+      pageHandler({ url: '/api/page?path=' + encodeURIComponent(path) }, res);
+      const want = renderPage(path, TEMPLATE, seo);
+      assert.equal(res.statusCode, want.status, path);
+      assert.equal(res.body, want.html, path);
+    }
+    // ids named like Object.prototype keys are plain 404s, not crashes
+    for (const path of ['/poveste/constructor', '/sursa/__proto__', '/persoana/constructor', '/inregistrare/__proto__', '/colectie/constructor']) {
+      const res = mockRes();
+      pageHandler({ url: '/api/page?path=' + encodeURIComponent(path) }, res);
+      assert.equal(res.statusCode, 404, path);
+    }
+  } finally {
+    process.chdir(cwd);
+    rmSync(dir, { recursive: true, force: true });
+  }
 });
