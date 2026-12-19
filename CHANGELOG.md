@@ -2,6 +2,16 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.57.2] - 2026-12-19
+
+### Changed
+- La prima deschidere, pagina de start arată imediat titlul, căutarea și butoanele, cu locuri goale pentru povești până sosește catalogul.
+- La temele Ie, Teatru de umbre și Radio cu lămpi, scena din spatele paginii pornește după ce apar poveștile, ca să nu le întârzie.
+- Pe ecranele de 120 sau 144 Hz, scena din spatele paginii desenează doar un cadru din două, așa că telefonul consumă mai puțină baterie.
+
+### Fixed
+- La tema Ie, motivele cusute nu mai dispar când ecranul își schimbă mărimea, de exemplu când telefonul ascunde bara de adrese sau când îl rotești.
+
 ## [1.57.1] - 2026-12-19
 
 ### Changed

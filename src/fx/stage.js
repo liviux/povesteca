@@ -51,8 +51,9 @@ export function makeStage({ alpha = true } = {}) {
     tappers.forEach((f) => f(e.clientX, e.clientY, e));
   });
 
-  let loopFn = null;
-  const tick = (t) => loopFn(t / 1000);
+  let loopFn = null, prev = 0;
+  // 120 and 144 Hz screens get every other frame (60 or 72 a second), close to what the scenes were made for
+  const tick = (t) => { if (t - prev < 9) return; prev = t; loopFn(t / 1000); };
   // no frames while the tab is hidden or the opaque Good night screen covers the scene
   const start = () => renderer.setAnimationLoop(loopFn && !calm() && !document.hidden && !document.body.classList.contains('night-open') ? tick : null);
   on(reduced, 'change', () => { start(); loopFn?.(performance.now() / 1000); });

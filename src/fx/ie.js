@@ -381,16 +381,20 @@ export function start() {
         add(m, Math.round(x), Math.round(y), 0.1 + (k++ % 12) * 0.22);
       }
     }
+    // what the child sewed stays, finished, at the same place on the screen
+    for (const [x, y, m] of sewn) for (const c of cellsOf(m, Math.round(x / cell), Math.round(y / cell))) { colour[c.i] = c.c; progress[c.i] = 1; write(c.i); }
     tex.needsUpdate = true;
   }
 
   // ---- sewing: a queue of motifs, one stitch at a time ----
+  const sewn = []; // [x, y, motif] of every tap, so a resize (a phone's address bar, a rotation) keeps them
   const jobs = [];
   let job = null; // { cells, k, t0, per }
   let motifTurn = 0;
   function sew(x, y) {
     const cx = Math.round(x / cell), cy = Math.round(y / cell);
     const m = MOTIFS[(motifTurn++ + (size.w < 600 ? 4 : 0)) % MOTIFS.length];
+    sewn.push([x, y, m]);
     // row by row, back and forth, like by hand
     const cells = cellsOf(m, cx, cy).sort((a, b) => a.y - b.y || (a.y % 2 ? b.x - a.x : a.x - b.x));
     for (const s of cells) { blooming.delete(s.i); }

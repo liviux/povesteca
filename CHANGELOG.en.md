@@ -2,6 +2,16 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.57.2] - 2026-12-19
+
+### Changed
+- On first open, the home page shows its title, search and buttons right away, with placeholders for the stories until the catalog arrives.
+- In the Embroidery, Shadow play and Valve radio themes, the scene behind the page starts once the stories are on screen, so it doesn't hold them up.
+- On 120 or 144 Hz screens, the scene behind the page draws every other frame, so the phone uses less battery.
+
+### Fixed
+- In the Embroidery theme, the motifs you sewed no longer disappear when the screen changes size, for example when the phone hides its address bar or turns sideways.
+
 ## [1.57.1] - 2026-12-19
 
 ### Changed

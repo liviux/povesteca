@@ -48,7 +48,7 @@ export function Home() {
   const [seed, setSeed] = useState(0);
   const discover = useMemo(() => shuffle(stories).slice(0, 8), [seed, maxAge, hideYoutube, mainReady]);
   useEffect(() => setMeta({ canonical: '/' }), []);
-  if (!versions.length) return <main id="main" tabindex="-1" class="wrap page"><p class="empty">{t.empty}</p></main>;
+  if (mainReady && !versions.length) return <main id="main" tabindex="-1" class="wrap page"><p class="empty">{t.empty}</p></main>;
 
   const p = homePicks();
   const staticRows = [
@@ -75,7 +75,11 @@ export function Home() {
           </div>
         </div>
       </section>
-      <div class="wrap shelves">
+      {!mainReady ? (
+        <div class="wrap shelves" aria-busy="true" aria-label={t.loading}>
+          <div class="shelf grid">{[0, 1, 2, 3, 4, 5].map((i) => <div key={i} class="card skeleton-card" aria-hidden="true"><span /><span /><span /></div>)}</div>
+        </div>
+      ) : <div class="wrap shelves">
         <ContinueShelf heading={t.sec.continue} />
         {staticRows.filter(([, list]) => list.length).map(([k, list, more], rowIdx) => (
           <Shelf key={k} id={'sec-' + k} heading={t.sec[k]} more={more}>
@@ -87,7 +91,7 @@ export function Home() {
           action={<button type="button" class="btn small ghost" onClick={() => setSeed(seed + 1)}><Icon n="shuffle" size={16} />{t.others}</button>}>
           {discover.map((x) => <StoryCard key={x.id} s={x} />)}
         </Shelf>
-      </div>
+      </div>}
     </main>
   );
 }

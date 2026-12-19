@@ -291,8 +291,9 @@ function App() {
     document.documentElement.dataset.theme = theme;
     document.documentElement.lang = lang;
     loadThemeCss(theme);
-    runFx(theme);
   }, [theme, lang]);
+  // three.js (585 kB) waits for the catalog instead of sharing the first download with it
+  useEffect(() => { if (mainReady || mainError) runFx(theme); }, [theme, mainReady, mainError]);
   const [path, query = ''] = url.split('?');
   useEffect(() => {
     if (!mainReady) return;
@@ -305,8 +306,9 @@ function App() {
     document.getElementById('main')?.focus({ preventScroll: true });
   }, [path]);
   const seg = path.split('/').filter(Boolean).map(decodeURIComponent);
+  // Home's title, search and buttons don't need the catalog: they show at once, the shelves wait for it
   const page = !mainReady
-    ? (mainError ? <LoadError /> : <MainSkeleton />)
+    ? (mainError ? <LoadError /> : !seg.length ? <Home /> : <MainSkeleton />)
     : !seg.length ? <Home />
     : seg[0] === 'explorare' ? <Explore query={query} />
     : seg[0] === 'poveste' && seg[1] ? <StoryPage id={seg[1]} />
